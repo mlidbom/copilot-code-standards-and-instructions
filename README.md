@@ -80,6 +80,10 @@ covers every shared skill, those adopted later included:
 .claude/skills/shared-* symlink=dir
 ```
 
+The session-start hook makes the links into the catalog again once it has attached it, so a checkout's first session
+start mends one that the attribute missed. One made by hand while its target was missing, as `ln -s` does then, the
+verify step reports.
+
 ### Windows prerequisites (one-time per machine)
 
 - Turn on **Developer Mode** (Settings > System > For developers) — symlink creation without elevation.
@@ -89,13 +93,13 @@ covers every shared skill, those adopted later included:
 ## Verifying
 
 The verifier checks that every symlink the consuming repository's committed tree (HEAD) carries under
-`.claude/` is a real, resolving symlink, and reports the broken ones otherwise — silent on success. Two
-implementations of the same check:
+`.claude/` is a real, resolving symlink, and on Windows, that one to a folder is no file symlink, and reports the
+broken ones otherwise — silent on success. Two implementations of the same check:
 
 - [git-scripts/verify-claude-symlinks.ps1](git-scripts/verify-claude-symlinks.ps1) — PowerShell, for Windows
   build/setup scripts (throws on failure).
-- [git-scripts/verify-claude-symlinks.sh](git-scripts/verify-claude-symlinks.sh) — POSIX sh + git, no
-  PowerShell dependency (exits non-zero with its message on stderr on failure).
+- [git-scripts/verify-claude-symlinks.sh](git-scripts/verify-claude-symlinks.sh) — POSIX sh + git, and cmd on
+  Windows, no PowerShell dependency (exits non-zero with its message on stderr on failure).
 
 Both report failures the build/CI way: non-zero exit + stderr. That is the wrong shape for a `SessionStart`
 hook, which reaches the agent ONLY via stdout on exit 0 — stderr on a non-zero exit goes to the user, never

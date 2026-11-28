@@ -158,6 +158,12 @@ must_have_committed_nothing_in() {
 branch_must_exist() { git -C "$machine_clone" show-ref --verify --quiet "refs/heads/$1" || went_wrong "the machine clone has no branch $1"; }
 branch_must_not_exist() { git -C "$machine_clone" show-ref --verify --quiet "refs/heads/$1" && went_wrong "the machine clone still has the branch $1"; }
 the_catalog_submodules_section_in_the_config_of() { git -C "$1" config --local --get-regexp '^submodule\.\.claude-shared\.' >/dev/null; }
+# Whether $1 is a symlink that Windows takes for a link to a file, whatever its target: one that cmd lists among its
+# folder's reparse points that aren't folders. Never elsewhere.
+is_a_file_symlink_on_windows() {
+   command -v cygpath >/dev/null 2>&1 || return 1
+   MSYS_NO_PATHCONV=1 cmd /c dir /b /a:l-d "$(cygpath -w "$(dirname -- "$1")")" 2>/dev/null | tr -d '\r' | grep -qxF "$(basename -- "$1")"
+}
 
 # ---- The cases ----
 
@@ -481,6 +487,34 @@ if git -C "$consumer" ls-tree HEAD -- .claude/the-shared-universal-rules | grep 
    git -C "$consumer" checkout --quiet -- .claude/the-shared-universal-rules
 else
    echo "  skipped $case_name (no symlink could be made here)"
+fi
+
+start_case 'A new checkout whose link into the catalog git made as a file symlink, the catalog missing: attaching the catalog makes it again, as a folder symlink'
+make_a_consumer "$scratch/linking"
+link_path='.claude/rules/01-universal-shared'
+git -C "$scratch/linking" update-index --add --cacheinfo "120000,$(printf '../../.claude-shared/rules/universal' | git -C "$scratch/linking" hash-object -w --stdin),$link_path"
+git -C "$scratch/linking" commit --quiet -m 'Links the universal rules, with no symlink=dir for them'
+git clone --quiet "$scratch/linking" "$scratch/linking-clone"
+link="$scratch/linking-clone/$link_path"
+if is_a_file_symlink_on_windows "$link"; then
+   start_a_session_in "$scratch/linking-clone"
+   must_not_say 'STOP'
+   is_a_file_symlink_on_windows "$link" && went_wrong "$link_path is still a file symlink"
+   [ -d "$link/" ] || went_wrong "$link_path doesn't lead to the catalog's folder"
+   must_have_committed_nothing_in "$scratch/linking-clone" 2
+   end_case
+
+   start_case 'A file symlink to a folder made in a checkout whose catalog is there: the hook tells the agent to stop, naming it and the fix'
+   rm "$link"
+   cmd //c mklink "$(cygpath -w "$link")" "$(cygpath -w "$scratch/linking-clone/.claude-shared/rules/universal")" >/dev/null
+   is_a_file_symlink_on_windows "$link" || went_wrong 'the test could not make a file symlink to a folder'
+   start_a_session_in "$scratch/linking-clone"
+   must_say 'STOP: this checkout is degraded'
+   must_say "$link_path — a file symlink to a folder"
+   must_say "delete it, then git restore --source=HEAD --worktree -- $link_path"
+   end_case
+else
+   echo "  skipped $case_name, and the one after it (git makes no file symlinks here)"
 fi
 
 start_case "pull.sh: rebases the checkout's commits and edits onto upstream main, and says what came in"

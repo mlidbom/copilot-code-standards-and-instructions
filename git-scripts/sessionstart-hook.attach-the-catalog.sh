@@ -1,6 +1,7 @@
 #!/bin/sh
 # Session-start step: makes the consuming checkout's .claude-shared a checkout of the machine clone
-# (catalog-checkouts.sh), and tells the agent what that meant for the session.
+# (catalog-checkouts.sh), makes the checkout's .claude symlinks into it again once it is there, and tells the agent what
+# that meant for the session.
 #
 # ~/.claude's .claude-shared is the machine clone itself. Every other checkout's is a git worktree of it, which this
 # step creates when the checkout has none: a new clone or worktree of a consuming repository, a cloud session, a new
@@ -29,6 +30,7 @@ main() {
       forget_the_submodule_once_the_branch_no_longer_mounts_it
       tell_when_the_catalog_is_not_ignored
       if [ "${SHARED_CLAUDE_CONFIG_WAS_JUST_CLONED:-}" = yes ]; then
+         remake_the_links_into_the_catalog
          tell_the_agent_to_read_every_always_on_rule "This machine had no clone of the shared Claude config, so this session started without the shared rules and skills. It is now cloned, at $machine_clone."
       fi
       return
@@ -60,6 +62,7 @@ main() {
       rmdir "$catalog"
    fi
    attach_a_worktree_of_the_machine_clone || return
+   remake_the_links_into_the_catalog
    forget_the_submodule_once_the_branch_no_longer_mounts_it
    tell_when_the_catalog_is_not_ignored
    tell_the_agent_to_read_every_always_on_rule "$how_the_session_started It now has one: a git worktree of the machine's clone, $machine_clone, $on_which_branch."
@@ -92,6 +95,24 @@ attach_a_worktree_of_the_machine_clone() {
       fi
       sleep "$attempt"
       attempt=$((attempt + 1))
+   done
+}
+
+# Makes each symlink that HEAD tracks under .claude, and that leads into the catalog, again, now that the catalog is
+# there. Each was made at checkout, before its target existed, and Git for Windows makes a link to a missing target a
+# file symlink, which Windows can't open, unless a symlink=dir attribute says it's a folder: one was missed in
+# ~/.claude's .gitattributes, and ten of its worktrees had such a link (2026-11-28). Git restores only what it finds
+# changed, and such a link looks unchanged to it, so each is deleted first. One that the checkout left as a plain file
+# is left for the verify step to report.
+remake_the_links_into_the_catalog() {
+   git -C "$consuming_checkout" ls-tree -r HEAD -- .claude | grep '^120000 ' | while IFS="$(printf '\t')" read -r mode_type_and_object path; do
+      case "$(git -C "$consuming_checkout" cat-file blob "${mode_type_and_object##* }")" in
+         *.claude-shared/*) ;;
+         *) continue ;;
+      esac
+      [ -L "$consuming_checkout/$path" ] || continue
+      rm -f "$consuming_checkout/$path"
+      git -C "$consuming_checkout" restore --source=HEAD --worktree -- "$path"
    done
 }
 
