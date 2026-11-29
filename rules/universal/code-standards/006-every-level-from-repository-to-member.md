@@ -17,6 +17,3 @@ tells the truth, holding only what belongs to that concept. Before adding to a p
 project's concept, as you would before adding a member to a type. If a concept doesn't clearly belong at any level of
 the tree, that branch splits: into the missing project, solution folder, solution or repository, as into the missing
 class.
-
-Several solutions in one repository can mark something that could, in principle, live in a repository of its own. Or
-they can be a deliberate way to work as a mono-repo within one repository, which may be fine.

@@ -19,6 +19,9 @@ could/should live in its own repository. Or a way to use more of a mono-repo thi
 consider OK. This is not all that much text, maybe staying almost this brief it could go into the standards?"
 
 He wrote the tree with "repository | Solution" above "Solution | Repository": a solution can stand where a repository
-would. The standard's last paragraph says that in words.
+would. The line in parentheses under the tree says that. A paragraph on several solutions in one repository, as a
+would-be repository or a deliberate mono-repo, said the same and was removed on his word.
+
+"SOLID" is the SOLID principles (Magnus, topic 379).
 
 Not yet seen in real use. If agents now split too eagerly, say so before adding a counterweight.
