@@ -12,15 +12,22 @@ This folder replaces CLAUDE.md. It's read by both humans and the agent; this fil
 *path-scoped* (note the `paths:` frontmatter above), so it loads only when you're actually touching a file
 under `.claude/rules/` — i.e. when editing the rules themselves — and costs nothing in a normal session.
 
+## What the rules are for
+
+The user, 2026-11-14, on what he wants of them: "Most important by far: How well you function as a whole. Hard to
+define, but hard adherence to the rules in every situation is probably NOT the most important thing. Solving your
+tasks with well designed code that adheres to the spirit of the code standards is about it." And: "Readability and
+maintainability for me. A far off second to the first."
+
 ## Writing and changing a rule
 
 Every always-on rule is read in every session, by a model that follows what it reads closely. A rule that is a little
 wrong does its harm each time it applies, and the user only sees the result. So:
 
 - **Judge a rule by what the rules are for,** which `000-global-speed-through-the-best-work-and-relentless-refactoring.md`
-  and `000-tell-me-when-a-rule-gets-in-the-way.md` give in the user's words: the project's speed over months and years,
-  through the best possible work and relentless refactoring; how well the agent works as a whole; and far behind that,
-  how readable and maintainable the rules are for him. A rule that gets followed and makes the work worse has failed.
+  and the section above give in the user's words: the project's speed over months and years, through the best possible
+  work and relentless refactoring; how well the agent works as a whole; and far behind that, how readable and
+  maintainable the rules are for him. A rule that gets followed and makes the work worse has failed.
 - **Before adding a rule, ask whether the agent would do this anyway.** If so, leave it unwritten. A rule is for what
   the agent can't know or wouldn't choose by itself. An agent's own account of what it would do without the rule is not
   evidence; what agents do in real use is (below).
@@ -68,15 +75,11 @@ wrong does its harm each time it applies, and the user only sees the result. So:
 - **Rules are discussed with the user before they're written or changed,** as code is. An agent that writes one unasked
   writes it long, and for the case in front of it.
 
-The always-on rule `000-tell-me-when-a-rule-gets-in-the-way.md` is how a rule that does harm gets noticed. How this
-came about is in its sidecar.
-
 ## Checking a change to a rule: in real use
 
-Make the change and work as usual; when something misfires, the user or an agent says so (the rule on telling him when
-a rule gets in the way). A few test prompts can't show how a rule changes an agent's behavior in practice (the user,
-2026-11-19), and each fresh session spends its whole loaded context out of his weekly quota. A changed rule reaches
-only the sessions started after it.
+Make the change and work as usual; when something misfires, the user or an agent says so. A few test prompts can't show
+how a rule changes an agent's behavior in practice (the user, 2026-11-19), and each fresh session spends its whole
+loaded context out of his weekly quota. A changed rule reaches only the sessions started after it.
 
 `rule-testing/replay-a-rule-change.py` in the catalog runs one prompt under several versions of the rules, or with none
 of ours (the skill what-our-rules-do-to-an-answer): useful for an answer free of our conventions, not as proof that a

@@ -48,8 +48,6 @@ a design rationale that breaks no rule.
 - **Whether an agent writes `rationale:violation-approved:` without the user's approval,** or takes an approval for
   more code than it was given for. No replay has such a case.
 - **Whether agents now make exceptions too readily.** Look first at the word "defaults".
-- **An exception also raises `### A RULE GOT IN THE WAY ###`,** as the two rules are worded. Left so: exceptions are
-  rare, and the heading tells the user that a standard didn't fit.
 
 Compze puts an approval for a whole member or type first in its body instead, as its doc comments are published.
 Magnus decided (2026-11-26) that this is Compze's rule, not one for every repository. Compze's rules on C# code hold
