@@ -13,8 +13,9 @@ not covered.
 - AI
   - Configuration
     - **ainstruction**: Any permanent instruction provided to guide a saigent's behavior
-    - **sairule**: An instruction given to an saigent on startup
-    - **pairule**: instruction given to an saigent when touching a file matching a path glob
+    - **airule**: An instruction given to a saigent automatically
+    - **sairule**: A airule given on startup
+    - **pairule**: an airule given when an agent touches a file matching a path glob
     - **aiskill**: an saigent skill as generally understood
   - Misc
     - **harness**: the program that runs hsessions, Claude Code, Codex etc.
