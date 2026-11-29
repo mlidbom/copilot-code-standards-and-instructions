@@ -5,19 +5,8 @@ Terms here wait for design before they move to `000-0-vocabulary.md`. This file 
 ## Agents and what runs them: a first model (topic 380, 2026-11-29)
 
 From the bottom up:
+ 
 
-- **harness**: the program, Claude Code or Codex.
-- **hprocess**: one OS process of a harness. A reload ends it and resumes the conversation in a new one; the tooling's
-  code handles these by pid.
-- **hsession**: one conversation as the harness keeps it, under the harness's own id: Claude Code's session, Codex's
-  thread. A resume or a compaction keeps it; a /clear or a fork starts a new one.
-- **aagent**: a member of the organisation: an LLM working through a harness, whom others reach by name, with an
-  address and topics. It lives in one hsession at a time. Every aagent is one of two kinds:
-  - **ragent**: a standing aagent defined by its folder, its ainstructions and memory. It outlives its hsessions: a
-    /clear moves it into a new one, with its name and topics.
-  - **hagent**: an aagent started for one task, which lives in exactly one hsession and ends with the task.
-- **subagent**: an LLM the harness runs inside an aagent's hsession. Not a member: no name, no topics, and it reports
-  only to that aagent. So not an aagent: a deliberate narrowing of "any LLM agent", since the code will model members.
 
 Relations: a harness runs many hprocesses; each hprocess runs one hsession; a hagent has exactly one hsession, a ragent
 a succession of them; a subagent lives inside an hsession.
