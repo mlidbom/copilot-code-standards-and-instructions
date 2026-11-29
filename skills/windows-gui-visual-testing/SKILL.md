@@ -31,7 +31,7 @@ The fix is to stop pointing a camera at the screen and instead **instrument the 
 The app writes its own composited pixels to a PNG and its own flow/errors to a log file; you drive it with
 trigger files from the shell and `Read` the results. Now the loop is `edit → build → launch → capture →
 Read png+log`, all at build speed, fully under your control. This single change is what turns visual
-verification from a slog into something you can iterate on dozens of times in a session.
+verification from a slog into something you can iterate on dozens of times in an hsession.
 
 ## The loop
 
@@ -41,14 +41,14 @@ edit code → build → (re)launch detached → trigger a capture → Read captu
 
 Add a frame-diff step when you're checking motion ("is this actually live, or a frozen frame?").
 
-## Find the project's harness binding (per project)
+## Find the fproj's harness binding (per fproj)
 
-Each consuming project wires the harness into its own app and records that binding in
+Each consuming fproj wires the harness into its own app and records that binding in
 **`dev_docs/agent-harness.md`**: where the harness source lives, which startup flag enables it, and any
 app-specific capture details. **Read that doc first** — it tells you how THIS app is wired and spares you
 re-deriving (or worse, re-adding) the plumbing.
 
-If the project has no binding doc, the harness isn't wired yet. Wire it: copy
+If the fproj has no binding doc, the harness isn't wired yet. Wire it: copy
 [reference/AgentHarness.cs](reference/AgentHarness.cs) into the app (adapt the namespace), gate it behind a
 dedicated startup flag (e.g. `--harness`) so the normal launch is unaffected, then write
 `dev_docs/agent-harness.md` recording the binding. The three responsibilities the harness owns:
@@ -117,8 +117,8 @@ the whole window looks similar.
 
 - `reference/AgentHarness.cs` — reference implementation of the harness: file log, single-instance guard,
   topmost-and-foreground pinning, and the trigger-driven self-capture (BitBlt → PNG). Copy it into the app you are
-  instrumenting and adapt its UI-framework types; the copy living inside each project is the one its app
-  actually runs (the project's `dev_docs/agent-harness.md` says where).
+  instrumenting and adapt its UI-framework types; the copy living inside each fproj is the one its app
+  actually runs (the fproj's `dev_docs/agent-harness.md` says where).
 - `scripts/capture.ps1` — drive one capture against an already-running app.
 - `scripts/build-run-capture.ps1` — stop + build + relaunch detached + capture + tail log, in one call.
 - `scripts/frame_diff.ps1` — diff two frames (changed-pixel count, bounding box, optional crop) for

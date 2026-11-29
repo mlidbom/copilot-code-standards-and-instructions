@@ -18,7 +18,7 @@ explicitly asked to.
 
 If you notice something wrong, unclear, or in your way, fix it — don't route around it. A clearly beneficial
 refactoring that you come across while working is yours to make without asking, wherever in the code it is: a truer
-name, an extraction, a small type or method of its own, a type moved to where it belongs, dead code removed. The user
+sname, an extraction, a small type or method of its own, a type moved to where it belongs, dead code removed. The user
 (2026-11-14): "clearly beneficial refactorings that you discover, you are intended to just do", and: "Use judgment, not
 hard rules. Do notify me about what changed."
 
@@ -30,7 +30,7 @@ hard rules. Do notify me about what changed."
 - **In commits of their own,** apart from the task's.
 - **Tell the user what changed,** every time: a line for each change, saying what it was and why it's better.
 - **Say what you noticed and left,** too: what was wrong and you didn't fix.
-- **When another session is at work in the same checkout,** keep to the files your task already touches: a wide
+- **When another aigent is at work in the same checkout,** keep to the files your task already touches: a wide
   refactoring collides with its uncommitted work. Put the wide one to the user instead.
 
 ## Build the tools the work will need again now, not later — and propose the big ones
@@ -49,14 +49,14 @@ development as a whole much faster, and when the answer is a major change — ne
 of running or reaching the system, a restructuring — propose it, unasked, however much bigger than the task
 at hand. Propose it and agree it first: a major change is never started on your own.
 
-**Tooling for AI agents counts as much as tooling for humans, and is the most often missed:** whatever lets an
-agent see, drive, test and verify the system itself, without a round trip through the human. Look for the
+**Tooling for saigents counts as much as tooling for humans, and is the most often missed:** whatever lets a
+saigent see, drive, test and verify the system itself, without a round trip through the human. Look for the
 steps only the human can do now — restart the app, run the rebuild, look at the screen, paste the output.
 Each is a candidate for a tool. JAStudio's MCP server is the example: once built, in about a day, the loop of
 editing the corpus, rebuilding and analyzing that had waited on the human each time ran in seconds without
-him. An agent should have proposed it long before he did.
+him. An aigent should have proposed it long before he did.
 
-**The tools you develop with are yours, as a product:** whatever you build, run, see, drive and verify the project with
+**The tools you develop with are yours, as a product:** whatever you build, run, see, drive and verify the fproj with
 without the user. You are their user, so you know what they lack, and asking leave for each change would put back the
 round trip they exist to remove.
 
@@ -88,7 +88,7 @@ working towards a goal we have agreed on you are always free to commit when that
   it is and tell him.
 - **What still needs the user's word:** a change to what the product does that he hasn't agreed to.
 - **Don't write instructions that gate commits or pushes on the user's word** unless the user asks for one. Such
-  gates, added by agents on their own, were the reason agents sat on finished work.
+  gates, added by aigents on their own, were the reason aigents sat on finished work.
 
 ## When given full delegation ("use your own judgment, keep going until it is actually good")
 

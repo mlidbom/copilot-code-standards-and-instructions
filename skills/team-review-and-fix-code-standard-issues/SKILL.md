@@ -1,7 +1,7 @@
 ---
 name: team-review-and-fix-code-standard-issues
 description: >-
-  Multi-agent hunt for violations of the project's own coding standards. One agent distills the standards
+  A hunt by many subagents for violations of the fproj's own coding standards. One subagent distills the standards
   (and their rationale sidecars) into actionable, searchable checks; a fleet of hunters each sweep the whole
   codebase for one check and propose fixes; a judge dedups and ranks; independent skeptics (validity /
   improvement / risk) try to kill each candidate before it survives. Produces a vetted refactor worklist;
@@ -14,15 +14,15 @@ description: >-
 
 > **todo: not usable on Magnus's machine, since 2026-11-17 (Magnus).** It runs through Claude Code's Workflow tool,
 > and workflows are off there (`"enableWorkflows": false` in `~/.claude/settings.json`), so the skill is turned off
-> too (`skillOverrides`, which `/skills` shows as off). Why: workflows cost every session about 2k tokens, none had
-> run since this skill was built, and building it was nothing but trouble with the script that connects its agents
-> (`review-workflow.js`). Agents working together, using their own judgment, are expected to do better than a script.
-> To use it again: rewrite it so that one session runs the hunters, the judge and the skeptics as ordinary agents
+> too (`skillOverrides`, which `/skills` shows as off). Why: workflows cost every hsession about 2k tokens, none had
+> run since this skill was built, and building it was nothing but trouble with the script that connects its subagents
+> (`review-workflow.js`). Saigents working together, using their own judgment, are expected to do better than a script.
+> To use it again: rewrite it so that one aigent runs the hunters, the judge and the skeptics as ordinary subagents
 > (the Agent tool), or turn workflows back on for the run.
 
-A structured, multi-agent pass that searches the codebase for violations of the project's own coding-standard
+A structured pass by many subagents that searches the codebase for violations of the fproj's own coding-standard
 rules and converges on a vetted set of fixes. It exists because a single read misses things and a single
-reviewer rubber-stamps: it turns the rules into concrete checks, fans the search out so each agent hunts one
+reviewer rubber-stamps: it turns the rules into concrete checks, fans the search out so each subagent hunts one
 violation shape hard, then makes independent skeptics try to *kill* each proposal before it survives.
 
 ## The shape (and why it is this shape)
@@ -30,16 +30,16 @@ violation shape hard, then makes independent skeptics try to *kill* each proposa
 **The organizing axis is the RULES, not the folders.** The codebase is the search space; each check is a
 query against it. Fan out where it is safe and additive — read-only search and adversarial critique. The one
 write phase (Apply) is serialized and build-gated. "Agreement" is a deterministic **judge + adversarial
-vet**, never agents negotiating rival rewrites.
+vet**, never subagents negotiating rival rewrites.
 
 Phases (all read-only until Apply):
 
-1. **Distill** — one agent turns the standards into a flat list of actionable, independently-searchable
+1. **Distill** — one subagent turns the standards into a flat list of actionable, independently-searchable
    checks, splitting compound rules into one-violation-shape-each checks (e.g. "avoid primitives" becomes
    separate checks for "≥2 primitive params" and "a raw id/handle where a domain type belongs"). The rule
-   text is already in every agent's context (auto-loaded); the agent reads the `.rationale.txt` sidecars
+   text is already in every subagent's context (auto-loaded); the subagent reads the `.rationale.txt` sidecars
    (which are *not* auto-loaded) for the load-bearing "why".
-2. **Hunt** — one agent per check, in parallel. Each *searches* the whole codebase for its one violation
+2. **Hunt** — one subagent per check, in parallel. Each *searches* the whole codebase for its one violation
    shape (grep/scan tuned to that rule, then reads candidates to confirm in context) and proposes a concrete
    fix for every hit. Search-driven, not read-everything.
 3. **Synthesize** — a judge dedups (same line flagged by several checks → one candidate naming all rules it
@@ -56,12 +56,12 @@ Run phases 1–4 first and present the worklist. That is the human checkpoint �
 These are not hypothetical — each one let a real violation slip past, or wasted a run. Bake the
 countermeasures in:
 
-- **Trust the loaded rules; don't re-teach them.** Every agent already has the rule bodies in context, so the
+- **Trust the loaded rules; don't re-teach them.** Every subagent already has the rule bodies in context, so the
   prompts must not waste effort restating them — the model's job is judgment, not being lectured the rules it
   can already see. The only things that genuinely must be read from disk are the `.rationale.txt` sidecars
   (not auto-loaded) and the source being audited.
 - **Distill is where compound rules become catchable.** A vague "be cohesive" check finds nothing; the
-  Distill agent must emit concrete, searchable violation *signatures*. If a rule yields no actionable check,
+  Distill subagent must emit concrete, searchable violation *signatures*. If a rule yields no actionable check,
   that is a problem with the distillation, not the rule.
 - **Convention is not a validity defense.** Skeptics must reject "it's the conventional purpose of such a
   file", "a framework/analyzer endorses it" (e.g. CA1060 blessing one `NativeMethods` bag), and "it's by
@@ -84,11 +84,11 @@ countermeasures in:
    args: { target, exclude, checksOverride, gate, includeJudgmentCalls } })` — the script sits beside this
    SKILL.md (e.g. `.claude/skills/shared-team-review-and-fix-code-standard-issues/review-workflow.js` in a
    consumer that links the skill from a `.claude-shared/` catalog). Every arg is optional:
-   - **The rules are not hardcoded anywhere.** Every agent already has the project standards in context; the
-     Distill agent finds the rule files from the paths shown to it and reads their rationale sidecars. Nothing
+   - **The rules are not hardcoded anywhere.** Every subagent already has the fproj's standards in context; the
+     Distill subagent finds the rule files from the paths shown to it and reads their rationale sidecars. Nothing
      about where the rules live is baked into the skill — it keeps working after the rules move, split, or
      migrate into CLAUDE.md, and after the reorg it recommends.
-   - `target`: source root to search (default: each agent finds the first-party root itself).
+   - `target`: source root to search (default: each subagent finds the first-party root itself).
    - `exclude`: extra paths to skip (legacy/vendored/build/generated are skipped by default).
    - `checksOverride`: pin the actionable-check list instead of distilling it — `[{ id, ruleId, ruleTitle,
      severity, signature, huntStrategy, fixPattern }]`. Escape hatch only; omit to let Distill do it.
@@ -100,7 +100,7 @@ countermeasures in:
 2. **Present the worklist** grouped into build-gated waves (cluster fixes that share one new API). Note
    anything dropped/borderline for transparency.
 3. **On approval, apply** wave by wave: edit → `dotnet build` + tests → commit per wave; cross-cutting
-   clusters land atomically. Finish with one independent reviewer agent over the cumulative diff (behaviour
+   clusters land atomically. Finish with one independent reviewer subagent over the cumulative diff (behaviour
    preservation + no new violations), then a clean full build + tests.
 
 ## Apply-wave protocol

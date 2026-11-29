@@ -14,7 +14,7 @@ is shared at once (the user, 2026-11-11):
    and pushes them there. With `--message '<what changed and why>'`, it first commits whatever edits are uncommitted,
    as one commit.
 
-Never leave an edit to the catalog unpushed: other repositories, and other sessions, would work from rules that are
+Never leave an edit to the catalog unpushed: other repositories, and other aigents, would work from rules that are
 out of date, and a later edit elsewhere would have to be merged with it. An edit left uncommitted is lost with its
 checkout, too: removing a worktree of the consuming repository removes the catalog's worktree in it, edits and all.
 

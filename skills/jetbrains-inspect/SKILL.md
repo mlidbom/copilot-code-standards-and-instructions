@@ -12,7 +12,7 @@ description: >-
 
 For .NET, Royder (`dotnet-analysis-and-refactoring`) inspects a trusted checkout on demand. Select it with an
 absolute source path or the full `.sln` or `.slnx` path in `solutionName`. Desktop Rider may be closed.
-- `inspect_code`: files, folders, project files, or the whole solution (pass none), with `minSeverity`
+- `inspect_code`: files, folders, sprojs, or the whole solution (pass none), with `minSeverity`
   `error` / `warning` / `suggestion` / `hint` and `inspectionIds` to filter. A whole solution takes seconds.
   The solution-wide inspections, such as `UnusedMember.Global`, are in when Rider's solution-wide analysis is
   on and complete; the answer says whether it was.
@@ -63,7 +63,7 @@ jb inspectcode $sln --project="<ProjName>" --include="**/<File>.cs" `
 Flags (easy to get wrong): values need **`=`** (`-o file` fails); `--severity` default `SUGGESTION`
 (`=HINT` includes the "use var" tier, `=WARNING` less noise, `=ERROR` errors only); `--no-build` reuses the
 build and avoids locking a running `.exe`; `--project` matches by wildcard **prefix** (`Foo` also matches
-`Foo.Tests`); omit `--include` to scan the whole project. Parse (severity is on `IssueType`, keyed by `Id`):
+`Foo.Tests`); omit `--include` to scan the whole sproj. Parse (severity is on `IssueType`, keyed by `Id`):
 
 ```powershell
 [xml]$xml = Get-Content $out -Raw

@@ -7,23 +7,23 @@ much easier for me than reading your free text description."
 
 ## Why a skill, and why so narrow a description
 
-It was a user-level rule until 2026-11-29, loaded by every session on the machine, when none of the 311 sessions active
+It was a user-level rule until 2026-11-29, loaded by every hsession on the machine, when none of the 311 hsessions active
 in the ten days before had written a `COMMITMESSAGE`. It moved into JAStudio's rule on committing that morning, and the
 same day became this skill, at Magnus's word (topic 381 of tooling-with-magnus): "Could we create a skill for it in
 claude-shared so that it is usable but pretty much requires me to say prepare a commit for it to be loaded in full?"
 
-So the description names only his asking. Every session reads it; the body loads only then.
+So the description names only his asking. Every hsession reads it; the body loads only then.
 
-`~/.claude` links it into its user-level `skills/`, so every session on the machine has it: Git Extensions is this
+`~/.claude` links it into its user-level `skills/`, so every hsession on the machine has it: Git Extensions is this
 machine's, and the repositories he commits in himself are more than JAStudio.
 
 ## What looks removable but isn't
 
 - **When it applies, first, in the body too.** Without it the rule said how and never when, and read as the way commits
-  are made. 2026-11-20, ClaudeSymbolLinker: a session (Opus 5.5) wrote docs, then wrote `COMMITMESSAGE` and waited
+  are made. 2026-11-20, ClaudeSymbolLinker: an aigent (Opus 5.5) wrote docs, then wrote `COMMITMESSAGE` and waited
   turns for Magnus to commit, though the collaboration rules it had loaded say to commit as you go. Magnus: "Nono. You
   commit as you go. Do not wait for me to do it."
-- **Nothing staged.** The agent (Claude Fable 5.2) had staged the files. Magnus: "My standard workflow is to select a
+- **Nothing staged.** The aigent (Claude Fable 5.2) had staged the files. Magnus: "My standard workflow is to select a
   file at a time and stage it with a shortcut if it looks good, then commit when all files are staged."
 - **The git folder, not `.git`.** For the catalog, then a submodule of JAStudio, the file was in
   `C:/Dev/JAStudio/.git/modules/.claude-shared`, and Git Extensions showed the message from there. JAStudio's corpus

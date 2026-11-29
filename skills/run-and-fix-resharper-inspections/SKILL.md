@@ -106,7 +106,7 @@ Change `public` to `internal` on the reported member. Watch for:
 
 - **Override methods**: If you make an `abstract` or `virtual` base method `internal`, **all overrides must also become `internal`**. The compiler enforces this (`CS0507`), so the build will catch it.
 - **Serialized properties**: Properties serialized by Newtonsoft (or similar) must have a `public` getter. Newtonsoft only serializes public properties by default. Making the getter `internal` causes silent data loss — the property deserializes as `null`/default. **The compiler will NOT catch this.** Only tests will. Note: private *setters* are fine — Newtonsoft uses reflection to write values regardless of setter accessibility.
-- **Solution completeness**: ReSharper analyzes at solution scope. Its analysis is only correct if the solution contains **all** projects that consume the code. Before running inspections, verify that no projects are missing from the solution file.
+- **Solution completeness**: ReSharper analyzes at solution scope. Its analysis is only correct if the solution contains **all** sprojs that consume the code. Before running inspections, verify that no sprojs are missing from the solution file.
 
 When a member must stay `public` despite ReSharper's suggestion, add a suppression comment:
 ```csharp

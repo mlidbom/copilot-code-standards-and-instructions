@@ -4,14 +4,14 @@ Magnus: "Compze is our/my set of tools and libraries, so I want them treated as 
 trigged a refactoring or addition etc in code in this project itself, I would like for you to prominently give me the
 recommendation that it should be added to compze." He agreed to the proposal this rule records, keeping the todo marker.
 
-What prompted it, in the same session:
+What prompted it, in the same hsession:
 - Compze's `Endpoint.DisposeAsync` awaits with `.caf()` and disposes the container in a `finally`, so in Deskmancer's
-  observation-endpoint launches the whole graph was torn down on a thread-pool thread. The agent (Opus 5.5) worked around
+  observation-endpoint launches the whole graph was torn down on a thread-pool thread. The aigent (Opus 5.5) worked around
   it in
   Deskmancer (`ApplicationBootstrapper.DisposeGraph` tears the application root down on the UI thread first) and raised
   the real fix, stopping the endpoint separately from disposing the container, only as "that's your call" near the end
   of a report.
-- Compze.Contracts has `True()` and no `False()`. The agent asserted a negation with `Contract.State.Assert(!flag, …)` and
+- Compze.Contracts has `True()` and no `False()`. The aigent asserted a negation with `Contract.State.Assert(!flag, …)` and
   never mentioned the gap.
 
 Before this rule, the only instruction about Compze was Deskmancer's local rule to explore it "like any nuget library",
@@ -24,7 +24,7 @@ Rider's `todo:` pattern lists it.
 
 ## Doing better than the BCL
 
-Added 2026-11-14, from Compze's own rule "Compze has only what improves on the BCL", which sessions in other repositories
+Added 2026-11-14, from Compze's own rule "Compze has only what improves on the BCL", which aigents in other repositories
 don't see. Magnus, in Compze: "Compze needs to improve on something available in the BCL for a Compze version to be worth
 it", and a better, more intuitive API is improvement enough, as Compze's `*Ordinal` string methods are.
 
@@ -38,8 +38,8 @@ them", and on the first wording, which said not to: "I don't think we should say
 going through a serious consideration of whether this is something that belongs in a library for general consumption is
 definitely appropriate." Compze.Internals.SystemCE is excepted on his word: small conveniences with almost no
 dependencies between them, near-zero maintenance. Compze's side of it is its rule 012, public types are designed for every
-consumer. The replay `a-consumer-asking-for-an-api-it-could-build-itself` tests Compze's side; this rule's side, a
-consumer's session deciding whether to recommend, is untested.
+consumer. The replay `a-consumer-asking-for-an-api-it-could-build-itself` tests Compze's side; this rule's side, an
+aigent of a consumer deciding whether to recommend, is untested.
 
 ## Unusual needs stay in the repository that has them
 
@@ -52,6 +52,6 @@ A second user is not the test, as the first could then never be written: whether
 
 ## Taken out
 
-"Near the top of the report", after the heading's name. Removed 2026-11-14 (JAStudio, Claude Fable 5.2): the agent had
+"Near the top of the report", after the heading's name. Removed 2026-11-14 (JAStudio, Claude Fable 5.2): the aigent had
 put a passing idea about Compze under the heading, near the top of a design report, where it would otherwise have been
 a line. The heading is what keeps a recommendation from being missed; where it goes follows from how much it matters.
