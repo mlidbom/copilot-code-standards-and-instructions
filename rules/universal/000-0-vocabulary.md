@@ -19,8 +19,7 @@ not covered.
   - Misc
     - **harness**: the program, Claude Code or Codex.
     - **hprocess**: the process running an hsession
-    - **hsession**: one conversation as the harness keeps it, under the harness's own id: Claude Code's session, Codex's
-      thread. A resume or a compaction keeps it; a /clear or a fork starts a new one.
+    - **hsession**: Claude Code's session, Codex's thread etc
     - **aagent**: a member of the organisation: an LLM a harness runs in hsessions, can communicate with aagents and the user
       - **ragent**: a standing aagent with permanent ainstructions and its own memory outliving hsessions.
       - **hagent**: a one task aagent, started by a ragent or user, dies with the hsession
