@@ -12,15 +12,16 @@ not covered.
   - **cfproj**: candidate fproj: could potentially be a fproj but lives in another fproj currently
 - AI
   - Configuration
-    - **ainstruction**: Any permanent instruction provided to guide an aigent behavior
-    - **sairule**: An instruction given to an agent on startup
-    - **pairule**: instruction given to an agent when touching a file matching a path glob
-    - **aiskill**: an agent skill as generally understood
+    - **ainstruction**: Any permanent instruction provided to guide a saigent's behavior
+    - **sairule**: An instruction given to an saigent on startup
+    - **pairule**: instruction given to an saigent when touching a file matching a path glob
+    - **aiskill**: an saigent skill as generally understood
   - Misc
     - **harness**: the program that runs hsessions, Claude Code, Codex etc.
     - **hprocess**: the process running an hsession
     - **hsession**: Claude Code's session, Codex's thread etc
-    - **aigent**: a member of the organisation: an LLM a harness runs in hsessions, can communicate with aigents and the user
+    - **saigent**: the standard meaning of agent: any LLM that a harness runs
+    - **aigent**: a saigent member of the organisation: can communicate with aigents and the user
       - **raigent**: a standing aigent with permanent ainstructions and its own memory outliving hsessions.
       - **haigent**: a one task aigent, started by a raigent or user, dies with the hsession
     - **subagent**: standard term
@@ -30,3 +31,4 @@ not covered.
 ## banned terms, use of the disambiguated term is required:
   - name
   - project
+  - agent
