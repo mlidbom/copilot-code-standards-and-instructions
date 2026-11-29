@@ -15,7 +15,7 @@ not covered.
     - **ainstruction**: Any permanent instruction provided to guide a saigent's behavior
     - **airule**: An instruction given to a saigent automatically
     - **sairule**: A airule given on startup
-    - **pairule**: an airule given when an agent touches a file matching a path glob
+    - **pairule**: an airule given when an saigent touches a file matching a path glob
     - **aiskill**: an saigent skill as generally understood
   - Misc
     - **harness**: the program that runs hsessions, Claude Code, Codex etc.
@@ -30,6 +30,10 @@ not covered.
 
 
 ## banned terms, use of the disambiguated term is required:
-  - name
-  - project
-  - agent
+  - name: when talking about anything that has a symbol anywhere in code
+  - project: whenever talking about our csproj files or repositories/projects
+  - when talking about AI
+    - agent
+    - session
+    - helper
+    - head
