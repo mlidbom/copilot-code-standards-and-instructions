@@ -6,6 +6,9 @@ too. Every time different words are used for the same thing, the reader must do 
 words for one concept is a modeling question, not one of style, and a rename applies everywhere, user-facing text
 included.
 
+It covers the whole development process, not just the code. The terms for how we work are in
+[the vocabulary](../000-0-vocabulary.md). A term used in a way apt to make it ambiguous gets fixed there.
+
 ## A word that other names use is no collision
 
 Only a fully qualified name has to mean one thing. A name is read with what qualifies it, as the `Importing` namespace
