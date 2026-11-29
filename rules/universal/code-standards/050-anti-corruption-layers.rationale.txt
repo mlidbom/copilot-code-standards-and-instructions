@@ -1,17 +1,17 @@
 # Provenance
 
-From the Vantage project, May and June 2026. The agents: most likely Opus 4.8, the latest Opus at the time (released
+From the Vantage fproj, May and June 2026. The aigents: most likely Opus 4.8, the latest Opus at the time (released
 2026-05-28), or else Opus 4.7.
 
 ## What is behind it
 
-- **2026-05-31:** a multi-agent review let bare `IntPtr` window handles flow through domain code. The wording then,
-  "when a domain type exists, take that", gave no reason to introduce a type. An agent cleared the handles because no
+- **2026-05-31:** a review by several subagents let bare `IntPtr` window handles flow through domain code. The wording then,
+  "when a domain type exists, take that", gave no reason to introduce a type. A subagent cleared the handles because no
   domain type existed yet, and because wrapping "would be circular".
 - **2026-06-02:** "the only code that should deal in IntPtr is the code that directly calls code we do not control"
   was read as leave for the callers of our own wrappers to hold the `IntPtr`. Hence "only in the exact signature an
   external API / ABI / serialization format dictates", and "one line in".
-- **It's applied beyond native code.** In JAStudio, November 2026, agents wrapped strings as they arrived in a tool,
+- **It's applied beyond native code.** In JAStudio, November 2026, aigents wrapped strings as they arrived in a tool,
   and kept a `bool?` at the storage edge only.
 
 ## What looks removable but isn't

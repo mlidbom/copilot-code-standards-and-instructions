@@ -10,7 +10,7 @@ paths:
 
 ## User-facing text speaks the ubiquitous language
 
-The labels, dialog copy, and error messages in these views are part of the project's
+The labels, dialog copy, and error messages in these views are part of the fproj's
 [ubiquitous language](../universal/code-standards/007-ubiquitous-language.md) (DDD): use the *same* word the
 code and domain use for a concept, never a UI-only synonym. When a concept is renamed, its on-screen text is
 renamed with it.

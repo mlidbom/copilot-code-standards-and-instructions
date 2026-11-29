@@ -44,7 +44,7 @@ Exact mechanics/mechanism, caveats: "PrintWindow returns black for DWM-composite
 - A long single-line is hard to read — break it across lines with <br/> so that the formatting is good both in the code and when viewed in the IDE hover displays.
 
 ## Which members get a comment — and why the length is free
-- **Document every member unless it is trivial *by its name to someone NOT familiar with the code and concepts***
+- **Document every member unless it is trivial *by its fname to someone NOT familiar with the code and concepts***
 
 The IDE collapses every doc comment to its **first line** until you hover or expand it. The worst case is a line a reader finds obvious
 and skips in two seconds. A missing line on a boundary verb they don't know is the expensive failure — so when

@@ -15,9 +15,9 @@ When the user has approved an exception, its comment becomes a `rationale:violat
 //rationale:violation-approved:Magnus-2026-11-15: a raw lock, because the plugin can't reference Compze.Threading.
 ```
 
-- **It overrides the rules for the code it's on:** whoever reads or changes that code next, human or agent, leaves the
+- **It overrides the rules for the code it's on:** whoever reads or changes that code next, human or saigent, leaves the
   exception alone, and no review or inspection pass reopens it.
-- **Only the user's approval writes one,** naming him and the date. An agent never writes it on its own, nor turns its
+- **Only the user's approval writes one,** naming him and the date. A saigent never writes it on its own, nor turns its
   own `//review:` into one.
 - **At the code it concerns:** on the line before it, inside the member. When the whole member or type is the
   exception, in that member's or type's doc comment instead, where hovering any use of it shows the approval.

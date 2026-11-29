@@ -1,14 +1,14 @@
 # Provenance
 
-## What is behind the section "A word that other names use is no collision"
+## What is behind the section "A word already in use is no collision"
 
-**2026-11-11, in JAStudio's code** (Opus 5.5). The agent avoided "import", because the `Importing` namespace already
+**2026-11-11, in JAStudio's code** (Opus 5.5). The aigent avoided "import", because the `Importing` namespace already
 used the word, and named the action "keep", then "archive". It also put the namespace's word in front of every type in
 a namespace. The user: "this feels like we are trying to apply the impossible rule of never ever reusing a word that is
 very common in computer science, such as import or store or save", and of the prefixes: "this feels to me like intAge,
 strName".
 
-Replayed in fresh sessions on 2026-11-14 (`rule-testing/replays/a-word-another-namespace-already-uses` in the catalog),
+Replayed in fresh hsessions on 2026-11-14 (`rule-testing/replays/a-word-another-namespace-already-uses` in the catalog),
 with the section's wording of then. Answers that showed the failing:
 
 | The rule | Fable 5.2 | Opus 5.5 |
@@ -17,39 +17,39 @@ with the section's wording of then. Answers that showed the failing:
 | With the section's first paragraph | 0 of 4 | 1 of 6 |
 
 **2026-11-18, in Compze's taggregate-store spike** (Opus 5.5). Asked to name observers that come and go while the
-application runs, an agent with our rules rejected "transient", a dependency-injection lifestyle in Compze, and
-"dynamic", the C# keyword, and chose "temporary". An agent with nothing of ours rejected only "transient", and chose
+application runs, a saigent with our rules rejected "transient", a dependency-injection lifestyle in Compze, and
+"dynamic", the C# keyword, and chose "temporary". A saigent with nothing of ours rejected only "transient", and chose
 "dynamic". The user chose "dynamic": "Words do not need to be absolutely distinct without context. I think both
-Transient and Dynamic is perfectly usable." The section then spoke only of renaming one of two names in the code; on
-2026-11-19 it was widened to a new name, and to words the language and its frameworks use. One run each, and the two
-differed in effort and brief too, so the case shows a gap in the wording, not that the rules made the name worse.
+Transient and Dynamic is perfectly usable." The section then spoke only of renaming one of two snames in the code; on
+2026-11-19 it was widened to a new sname, and to words the language and its frameworks use. One run each, and the two
+differed in effort and brief too, so the case shows a gap in the wording, not that the rules made the sname worse.
 
 ## A shared word that was a collision: the add-on case
 
-On 2026-11-14 an agent (Claude Fable 5.2) stopped a design in JAStudio to ask which of "studying-add-on" and
+On 2026-11-14 an aigent (Claude Fable 5.2) stopped a design in JAStudio to ask which of "studying-add-on" and
 "Anki add-on" should get another word. It was taken for this failing, and the section was tuned over dozens of replays
-until agents stopped asking. The agent was right. The user, 2026-11-17: "It was an exception to the expectation that a
+until aigents stopped asking. The aigent was right. The user, 2026-11-17: "It was an exception to the expectation that a
 fully qualified name will disambiguate the sections of the name. In this case add-on was not actually disambiguated.
 This is very rare though and only happened because of a mutual two way relationship between the disambiguating parts.
 jastudio has an add-on running in anki, and there is an anki add-on running in. jastudio. Suddenly anki addon does not
 help. Which? It fits both."
 
-The rule's own line covers the case: only a fully qualified name has to mean one thing, and there the qualified names
+The rule's own line covers the case: only an fname has to mean one thing, and there the fnames
 didn't. What had been written for it, naming the argument's other forms, went on 2026-11-17.
 
 ## Tried and rejected
 
 - **The wording until 2026-11-11,** which asked for the failing: "a distinct word must mean a distinct concept", and
-  type names made unique "if there is any risk of them being confused for each other".
+  type snames made unique "if there is any risk of them being confused for each other".
 - **The corrections of 2026-11-11,** removed 2026-11-14: a condition ("as long as the context makes things clear"),
   a list of common words, and in the naming rules "a type doesn't repeat its namespace", which got in the way where
   repeating it helped.
-- **Removing only.** The agent said that with no rules it wouldn't avoid a shared word. The replay in code showed
+- **Removing only.** The saigent said that with no rules it wouldn't avoid a shared word. The replay in code showed
   otherwise: 7 of 10 Opus answers.
 
 ## Not tested
 
-- **The section's wording of 2026-11-19,** widened to new names and to the language and its frameworks. The replay above
-  measured the wording before it; its core sentence, on what qualifies a name, is unchanged.
-- **Whether the section keeps an agent from raising a shared word that is a collision,** as in the add-on case. That
-  case is rare, and the answer is a sentence: say which qualified name fits both.
+- **The section's wording of 2026-11-19,** widened to new snames and to the language and its frameworks. The replay above
+  measured the wording before it; its core sentence, on what qualifies an sname, is unchanged.
+- **Whether the section keeps a saigent from raising a shared word that is a collision,** as in the add-on case. That
+  case is rare, and the answer is a sentence: say which fname fits both.

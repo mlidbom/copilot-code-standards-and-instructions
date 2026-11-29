@@ -8,10 +8,11 @@ Because of various limitations of the human mind, in order to be able to effecti
 
 * a [Ubiquitous Language](007-ubiquitous-language.md)
 * [Well encapsulated abstractions](031-everything-in-its-place.md)
-* Deep hierarchies of SOLID abstractions (project/slnx/csproj/namespace/type/member) with everything in its proper place
-* [Descriptive names](010-conceptual-coherence-and-naming.md) that make meaning clear without knowing the details
+* Deep hierarchies of SOLID abstractions (fproj/slnx/sproj/namespace/type/member) with everything in its proper place
+* [Descriptive fnames](010-conceptual-coherence-and-naming.md) that make meaning clear without knowing the details
 
-In these standards, a name means the fully qualified name: a type's with its namespace, a member's with its type.
+In these standards, a type or member is judged by how its fname reads: a type's with its namespace, a member's with its
+type. It is changed through its sname.
 
 These and the other instructions here are about writing code that allows a human to enter a ubiquitous language into long term memory, 
 enabling them to understand, maintain, and change large complex code bases.

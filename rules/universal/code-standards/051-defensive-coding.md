@@ -7,7 +7,7 @@ that "shouldn't happen," stop and ask the deciding question: **could we guarante
 effort?**
 
 - **Yes — so do it.** If a correct state is achievable by us (a precondition our code can honor, an
-  invariant we can maintain), then make it true and assert it with the project's contracts facility, so a
+  invariant we can maintain), then make it true and assert it with the fproj's contracts facility, so a
   violation fails loud and immediately. A *guard* here is bug-hiding — it turns our own bug into silent wrong behavior. Don't reach
   for the guard just because guaranteeing the invariant would take work; do the work.
 - **No — genuinely intractable.** Only when guaranteeing the state is truly out of reach — the API doesn't

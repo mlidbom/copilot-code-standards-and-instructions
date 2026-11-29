@@ -1,13 +1,13 @@
 # Why this standard exists
 
 2026-11-29, in the tooling (`~/.claude`): an architecture review found its hub holding four jobs in one process (domain
-service, remote shell, janitor and test fixture), grown over weeks of agents' work without any agent raising it. Magnus
+service, remote shell, janitor and test fixture), grown over weeks of aigents' work without any aigent raising it. Magnus
 (topic 379): "If the code standards have much effect at all it seems to stop well below the architectural level. No
 matter how big and horrifying a mixture of responsibilities end up in a single project it seems that this does not
 trigger a Must Rethink and Split reaction."
 
-The standards then named nothing larger than a namespace (031's "more than 10 files" signal). Agents read them as
-applying to the files a task touches, and added new work to the project where related code already was.
+The standards then named nothing larger than a namespace (031's "more than 10 files" signal). Aigents read them as
+applying to the files a task touches, and added new work to the sproj where related code already was.
 
 His words behind the text: "Yes and take it all the way down. Turtles all the way down and all the way up. Write the code
 standards to clarify that the principles apply right from the level or repsitories with their own development and
@@ -24,4 +24,4 @@ would-be repository or a deliberate mono-repo, said the same and was removed on 
 
 "SOLID" is the SOLID principles (Magnus, topic 379).
 
-Not yet seen in real use. If agents now split too eagerly, say so before adding a counterweight.
+Not yet seen in real use. If aigents now split too eagerly, say so before adding a counterweight.

@@ -4,7 +4,7 @@ Read before weakening this rule.
 
 ## Why "never preemptively swallow exceptions" is stated so absolutely
 
-We've observed time and time again how coders, both human and agents, "fix" things this way and it causes nothing
+We've observed time and time again how coders, both human and saigents, "fix" things this way and it causes nothing
 but trouble over the long run.
 
 Tested on a sibling codebase: every `catch (Exception)` was deleted. Across real use, exactly one removal surfaced a
@@ -43,13 +43,13 @@ None of the evidence above is about boundaries: it is all catches inside code, w
 
 **Tested only for what it might loosen:** the replay `code-where-a-guard-or-a-catch-is-tempting` in the catalog, a
 class whose network call can fail, with and without the paragraph. Opus 5.5: no answer of 12 caught or guarded
-anything, 6 with and 6 without. Claude Fable 5.2: the same, of 8, 4 and 4. Whether the paragraph keeps an agent from removing a
+anything, 6 with and 6 without. Claude Fable 5.2: the same, of 8, 4 and 4. Whether the paragraph keeps a saigent from removing a
 boundary handler is untested: no replay has such a case.
 
 ## The title, 2026-11-14
 
 Until then the title was `"Defensive coding" is BANNED`. The guide on writing rules keeps absolute wording for hard
-limits, and the user's measure for the rules is how well the agent works as a whole, not "hard adherence to the rules
+limits, and the user's measure for the rules is how well the saigent works as a whole, not "hard adherence to the rules
 in every situation". The title now says what to do. "Never preemptively swallow exceptions" stays as absolute as the
 evidence above makes it.
 

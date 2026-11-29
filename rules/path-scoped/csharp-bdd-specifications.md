@@ -37,13 +37,13 @@ Specifications should verify that things **actually work correctly together**. T
 
 
 
-### Goal: specification names alone must fully describe the expected behavior.
+### Goal: specification fnames alone must fully describe the expected behavior.
 
-**The single most important rule:** Reading *only* the full specification names — from namespace through nested classes to the method name — must be enough to correctly implement the specified behavior. No one should need to read the test code to understand what is being specified. If you cannot implement the behavior from the name alone, the name is wrong.
+**The single most important rule:** Reading *only* the specification fnames — from namespace through nested classes to the method's sname — must be enough to correctly implement the specified behavior. No one should need to read the test code to understand what is being specified. If you cannot implement the behavior from the fname alone, the fname is wrong.
 
-Those names are written in the project's [ubiquitous language](../universal/code-standards/007-ubiquitous-language.md) (DDD) — the *same* words the production code and domain use for each concept, never a test-only synonym. A spec that calls a `preview` a "tile" fractures the language exactly as a mis-named type does, and a renamed concept is not done until its specs speak the new word too (names, folders, and locals).
+Those fnames are written in the fproj's [ubiquitous language](../universal/code-standards/007-ubiquitous-language.md) (DDD) — the *same* words the production code and domain use for each concept, never a test-only synonym. A spec that calls a `preview` a "tile" fractures the language exactly as a mis-named type does, and a renamed concept is not done until its specs speak the new word too (snames, folders, and locals).
 
-This means every name must be **precise and concrete**, not vague or generic:
+This means every sname must be **precise and concrete**, not vague or generic:
 - Bad: `returns_value_when_predicate_is_true` — What value? True about what? You can't implement anything from this.
 - Good: `returns_the_piped_value_when_the_predicate_passes` — Now you know exactly what to return and when.
 - Bad: `with_default_message` — Default message of what? Is something being passed?
@@ -135,8 +135,8 @@ OurApplication
 
 - **Use `[XF]`**, not `[Fact]`: `[Fact]` causes inherited specifications to re-run in every descendant, which only an
   abstract base's facts that every derived class must run want (see [Specification Attributes](#specification-attributes)).
-- **Class names describe context** using lowercase with underscores: `with_invalid_email`, `that_is_empty`, `After_adding_entity`.
-- **Method names describe expected behavior** using lowercase with underscores: `registration_is_rejected`, `error_mentions_email`.
+- **Class snames describe context** using lowercase with underscores: `with_invalid_email`, `that_is_empty`, `After_adding_entity`.
+- **Method snames describe expected behavior** using lowercase with underscores: `registration_is_rejected`, `error_mentions_email`.
 - **Each nested class inherits from its parent** to gain access to shared setup.
 - **Each level's constructor is the "act"** — it performs that level's specific setup.
 - **Specifications at each level are only assertions** — single-expression `=>` bodies calling `Must()`.
@@ -155,7 +155,7 @@ Example: `Specifications.Contracts.AssertionMethods.NotNull` is all namespace/fo
 
 ### File & namespace organization
 
-- **One root-level specification class per file.** The file name must match the root class name: `When_a_user_attempts_to_register.cs` contains `public class When_a_user_attempts_to_register`.
+- **One root-level specification class per file.** The file name must match the root class's sname: `When_a_user_attempts_to_register.cs` contains `public class When_a_user_attempts_to_register`.
 - **Use namespace hierarchy to build readable spec lines.** The full path from namespace through nested classes to specification method should read as a coherent specification sentence. Use subdirectories matching namespace segments.
   - Good: `Specifications.UserAccounts.Registration.When_a_user_attempts_to_register.with_valid_data.registration_succeeds`
   - Bad: `Specifications.When_a_user_attempts_to_register.with_valid_data.registration_succeeds` (too flat — what domain area?)
@@ -163,10 +163,10 @@ Example: `Specifications.Contracts.AssertionMethods.NotNull` is all namespace/fo
 
 ### Naming accuracy
 
-Names are the specification — they must precisely match reality:
+The fnames are the specification — they must precisely match reality:
 
-- **Class names must describe the actual setup**, not an idealized or generalized version. If the constructor registers with an email missing the `@` sign, say `that_is_missing_the_at_sign`, not `with_bad_format`. If it sets up both an invalid email and a weak password, don't call it `verifying_validation` — call it `with_invalid_email_and_weak_password`.
-- **Specification method names must describe what is actually asserted.** If the assertion checks that both email and password errors are returned, don't name it `email_error_is_returned` — name it `both_validation_errors_are_returned`.
+- **Class snames must describe the actual setup**, not an idealized or generalized version. If the constructor registers with an email missing the `@` sign, say `that_is_missing_the_at_sign`, not `with_bad_format`. If it sets up both an invalid email and a weak password, don't call it `verifying_validation` — call it `with_invalid_email_and_weak_password`.
+- **Specification method snames must describe what is actually asserted.** If the assertion checks that both email and password errors are returned, don't name it `email_error_is_returned` — name it `both_validation_errors_are_returned`.
 
 ## Framework & Base Class
 
@@ -212,7 +212,7 @@ object instead, such as its tags, its parsed words or its id. For several object
 in the message: `new { Home = TagsOf(home), School = TagsOf(school) }.Must().Satisfy(...)`.
 
 A custom assertion (`RunAssertion`) earns its place when it names a domain concept many specifications check, and its
-name says more than the predicate would.
+sname says more than the predicate would.
 
 ### Exception assertions
 Import `using static Compze.Must.MustActions;` then:
