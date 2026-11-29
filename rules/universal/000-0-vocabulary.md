@@ -24,7 +24,8 @@ not covered.
     - **saigent**: the standard meaning of agent: any LLM that a harness runs
     - **aigent**: a saigent member of the organisation: can communicate with aigents and the user
       - **raigent**: a standing aigent with permanent ainstructions and its own memory outliving hsessions.
-      - **haigent**: a one task aigent, started by a raigent or user, dies with the hsession
+        - **head**: a raigent that leads a department and reports to Magnus
+      - **haigent**: a one task aigent, started by a raigent or user, that ends once its task is done
     - **subagent**: standard term
 
 
@@ -36,4 +37,3 @@ not covered.
     - agent
     - session
     - helper
-    - head
