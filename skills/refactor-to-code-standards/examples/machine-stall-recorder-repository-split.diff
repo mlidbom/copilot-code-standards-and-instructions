@@ -1,0 +1,159 @@
+A split above the class: the machine stall recorder leaves the Claude tooling for a repository of its own, 2026-11-28.
+Each path starts with its repository: home-claude/ is ~/.claude, the Claude tooling; MachineStalls/ is the new
+C:\Dev\MachineStalls. Trimmed to what makes the point: a line in [brackets] stands for what was cut.
+
+Why a repository, not an sproj or a solution folder of the tooling:
+- No user in the tooling, once two uses were turned around (3, below): ClaudeTooling.Windows read processes through it,
+  which needs nothing of the recorder; and one question, how busy the processors were, a line of JSON now answers.
+- A release cadence of its own: its work no longer went through the tooling's owner, merger and gate.
+- An aigent of its own, with a backlog of its own: the tooling's backlog handed it the recorder's open items.
+
+1. Before and after: the solutions, and the sprojs' references
+
+diff --git a/home-claude/ClaudeTooling.slnx b/home-claude/ClaudeTooling.slnx
+@@ -59,12 +59,7 @@
+   <Project Path="src/RoslynMcp.Specifications/RoslynMcp.Specifications.csproj" />
+-  <Project Path="src/MachineStallRecorder/MachineStallRecorder.csproj" />
+-  <Project Path="src/MachineStalls/MachineStalls.csproj" />
+-  <Project Path="src/MachineStalls.Specifications/MachineStalls.Specifications.csproj" />
+   <Project Path="src/MachineTraces/MachineTraces.csproj" />
+-  <Project Path="src/MachineStallViewer/MachineStallViewer.csproj" />
+-  <Project Path="src/MachineStallViewer.Specifications/MachineStallViewer.Specifications.csproj" />
+diff --git a/home-claude/src/ClaudeTooling/ClaudeTooling.csproj b/home-claude/src/ClaudeTooling/ClaudeTooling.csproj
+@@ -134,8 +134,6 @@
+-      <!-- Reading what the machine stall recorder recorded, and installing and restarting it: the machine-stalls commands. -->
+-      <ProjectReference Include="..\MachineStalls\MachineStalls.csproj" />
+diff --git a/home-claude/src/ClaudeTooling/TheTooling.cs b/home-claude/src/ClaudeTooling/TheTooling.cs
+@@ -82,8 +80,6 @@ sealed class TheTooling(ISourceOfTheSharedPart sharedPartOfTheStatusLine,
+             HubCommands.Create(invocation),
+-            MachineStallCommands.Create(invocation),
+-            WindhawkCommands.Create(invocation),
+             HelperCommands.Create(invocation),
+diff --git a/MachineStalls/MachineStalls.slnx b/MachineStalls/MachineStalls.slnx
+new file
++<Solution>
++  <Project Path="src/MachineStalls/MachineStalls.csproj" />
++  <Project Path="src/MachineStalls.Specifications/MachineStalls.Specifications.csproj" />
++  <Project Path="src/MachineStallRecorder/MachineStallRecorder.csproj" />
++  <Project Path="src/MachineStalls.Commands/MachineStalls.Commands.csproj" />
++  <Project Path="src/MachineStallViewer/MachineStallViewer.csproj" />
++  <Project Path="src/MachineStallViewer.Specifications/MachineStallViewer.Specifications.csproj" />
++  <Project Path="src/GraphsOverTime/GraphsOverTime.csproj" />
++  <Project Path="src/WindowPlaces/WindowPlaces.csproj" />
++  <Project Path="src/ProcessesOfWindows/ProcessesOfWindows.csproj" />
++</Solution>
+diff --git a/MachineStalls/src/MachineStalls.Commands/MachineStalls.Commands.csproj b/MachineStalls/src/MachineStalls.Commands/MachineStalls.Commands.csproj
+new file
++      <!-- machine-stalls.exe: what the machine stall recorder recorded, installing and restarting it, and the gauges beside
++           the clock with their Windhawk mod. Installed beside the recorder. See dev_docs/machine-stall-recorder.md. -->
++      <OutputType>Exe</OutputType>
++      <AssemblyName>machine-stalls</AssemblyName>
+diff --git a/MachineStalls/src/MachineStalls/MachineStalls.csproj b/MachineStalls/src/MachineStalls/MachineStalls.csproj
+@@ -10,11 +10,6 @@
+-      <ProjectReference Include="..\ClaudeTooling.TemporaryFolders\ClaudeTooling.TemporaryFolders.csproj" />
+-      <ProjectReference Include="..\RecordsOfStartedProcesses\RecordsOfStartedProcesses.csproj" />
+       <ProjectReference Include="..\ProcessesOfWindows\ProcessesOfWindows.csproj" />
+@@ -25,13 +20,12 @@
+       <InternalsVisibleTo Include="MachineStallRecorder" />
+-      <InternalsVisibleTo Include="ClaudeTooling.Hub" />
+-      <InternalsVisibleTo Include="ClaudeTooling.Windows" />
++      <InternalsVisibleTo Include="machine-stalls" />
+
+2. What both still needed went into a library first: GraphsOverTime, two days before the split, for Cloyd's graphs too
+
+[home-claude 925e47c7e: src/MachineStallViewer/Graphs/ -> src/GraphsOverTime/: 5 types moved, LineGraph among them, rewritten to draw a GraphOverTime; 7 new beside them]
+diff --git a/home-claude/src/MachineStallViewer/MachineStallViewer.csproj b/home-claude/src/MachineStallViewer/MachineStallViewer.csproj
+@@ -26,6 +26,8 @@
+       <ProjectReference Include="..\MachineStalls\MachineStalls.csproj" />
++      <!-- Its graphs of the last minutes are drawn as Cloyd draws its graphs of the usage over time. -->
++      <ProjectReference Include="..\GraphsOverTime\GraphsOverTime.csproj" />
+At the split, each repository took a copy of its own (Magnus: "copy and own"):
+diff --git a/home-claude/src/GraphsOverTime/GraphsOverTime.csproj b/home-claude/src/GraphsOverTime/GraphsOverTime.csproj
+@@ -1,7 +1,7 @@
+-   <!-- Graphs of figures over time, as Task Manager draws its graphs, for the Avalonia applications here: the machine stall
+-        viewer's graphs of the last minutes, and Cloyd's of the usage of the Claude accounts over the last weeks and the
+-        week ahead. A graph is drawn from a picture of it, GraphOverTime, by LineGraph. -->
++   <!-- Graphs of figures over time, as Task Manager draws its graphs: Cloyd's of the usage of the Claude accounts over the
++        last weeks and the week ahead. A graph is drawn from a picture of it, GraphOverTime, by LineGraph. The machine stall
++        viewer, a repository of its own since 2026-11-28, has a copy of its own. -->
+[ProcessesOfWindows and WindowPlaces: copied the same way, each sproj's comment saying so in both repositories]
+
+3. The tooling's dependencies on it turned around
+
+ClaudeTooling.Windows reads processes itself, not through MachineStalls:
+diff --git a/home-claude/src/ClaudeTooling.Windows/ClaudeTooling.Windows.csproj b/home-claude/src/ClaudeTooling.Windows/ClaudeTooling.Windows.csproj
+@@ -27,8 +27,9 @@
+-      <!-- The machine's processes, briefly listed. -->
+-      <ProjectReference Include="..\MachineStalls\MachineStalls.csproj" />
++      <!-- Windows' lists of the machine's processes, each read in one call: SnapshotOfTheProcesses, and the processes using a
++           file that couldn't be opened. -->
++      <ProjectReference Include="..\ProcessesOfWindows\ProcessesOfWindows.csproj" />
+diff --git a/home-claude/src/ClaudeTooling.Windows/ProcessIdentity.cs b/home-claude/src/ClaudeTooling.Windows/ProcessIdentity.cs
+@@ -30,7 +30,14 @@ public sealed record ProcessIdentity(ProcessId Id, DateTime StartedAt)
+-   [JsonIgnore] public string? CommandLine => MachineStalls.Windows.CommandLineOfAProcess.Of(new MachineStalls.Processes.ProcessIdentity(Id.Value, StartedAt));
++   [JsonIgnore] public string? CommandLine
++   {
++      get
++      {
++         using var opened = ProcessOpenedForReading.Of(Id.Value);
++         return opened is not null && opened.StartedAt == StartedAt ? opened.CommandLine() : null;
++      }
++   }
+[ProcessesUsingAFile: reads ProcessesOfWindows' ListOfTheMachinesProcesses, in place of MachineStalls' ProcessesOfTheMachine]
+diff --git a/home-claude/src/MachineStalls/Windows/ProcessOpenedForReading.cs b/home-claude/src/ClaudeTooling.Windows/ProcessOpenedForReading.cs
+rename from src/MachineStalls/Windows/ProcessOpenedForReading.cs
+rename to src/ClaudeTooling.Windows/ProcessOpenedForReading.cs
+-namespace MachineStalls.Windows;
++namespace ClaudeTooling.Windows;
++/// <remarks>
++/// Copied from the machine stall recorder's, in its own repository since 2026-11-28 (<c>C:\Dev\MachineStalls</c>):
++/// each owns its copy.
++/// </remarks>
+
+The one question left, how busy the processors were, crosses a process boundary as a contract, not a reference:
+diff --git a/home-claude/src/ClaudeTooling/Helpers/WhetherAHelperMayStart.cs b/home-claude/src/ClaudeTooling/Helpers/WhetherAHelperMayStart.cs
+@@ -49,15 +48,11 @@
+-   public static WhetherAHelperMayStart At(DateTimeOffset now, RecordingsFolder recordings, UsageHistory usage)
+-   {
+-      var summaries = recordings.SummariesBetween(now - TheMachinesLastMinutes, now).ToList();
+-      double? busy = summaries.Count > 0 ? summaries.Average(it => it.MeanCpuPercent) : null;
+-      return Of(busy, usage.Since(now - UsageOfTheAccounts.HowFarBackItLooks), now);
+-   }
++   public static WhetherAHelperMayStart At(DateTimeOffset now, InstalledMachineStallRecorder recorder, UsageHistory usage) =>
++      Of(recorder.ProcessorsBusyOverTheLast(TheMachinesLastMinutes), usage.Since(now - UsageOfTheAccounts.HowFarBackItLooks), now);
+diff --git a/home-claude/src/ClaudeTooling/Helpers/InstalledMachineStallRecorder.cs b/home-claude/src/ClaudeTooling/Helpers/InstalledMachineStallRecorder.cs
+new file
++/// <summary>
++/// The machine stall recorder installed on this machine, as the tooling asks it how busy the processors were: through
++/// its <c>machine-stalls.exe processors-busy</c>, which answers with one line of JSON.
++/// </summary>
++/// <remarks>
++/// [...] That line of JSON is its contract with the tooling, changed only by adding to it; how it keeps its recordings
++/// is its own.
++/// </remarks>
++sealed class InstalledMachineStallRecorder(string commands)
+[ProcessorsBusyOverTheLast: runs machine-stalls.exe processors-busy --minutes N, reads "percent" from its line of JSON]
+[MachineStalls 1f72cce and 37c25eb: the processors-busy command, and its specification, When_asking_how_busy_the_processors_were]
+
+4. The pointers that moved: skills and documents
+
+diff --git a/home-claude/skills/machine-stalls/SKILL.md b/home-claude/skills/machine-stalls/SKILL.md
+-# What the machine was doing: `ClaudeTooling.exe machine-stalls`
++# What the machine was doing: `machine-stalls`
+-`~/.claude/bin/ClaudeTooling.exe machine-stalls`:
++repository of its own since 2026-11-28, `C:\Dev\MachineStalls`, installed into `%LOCALAPPDATA%\MachineStalls`. Read it
++with `"$env:LOCALAPPDATA/MachineStalls/bin/machine-stalls.exe"`:
+[home-claude f206bd5d7: 5 more files point to the new repository: the skill profiling-dotnet, 3 documents, .gitignore]
+[home-claude dev_docs/hacks-and-fragile-ways.md: the recorder's 5 entries moved to MachineStalls/dev_docs/hacks-and-fragile-ways.md]
+
+5. The moved files, with their history
+
+[home-claude src/MachineStalls/ -> MachineStalls src/MachineStalls/: 93 files moved, 8 of them edited on arrival; the 94th, ProcessOpenedForReading, copied, above]
+[home-claude src/MachineStalls.Specifications/: 26 files moved, 3 edited]
+[home-claude src/MachineStallRecorder/: 5 files moved, 1 edited]
+[home-claude src/MachineStallViewer/: 21 files moved, 3 edited]
+[home-claude src/MachineStallViewer.Specifications/: 8 files moved, 1 edited]
+[home-claude src/MachineStallGauges.WindhawkMod/: 1 file moved, edited]
+[home-claude src/ClaudeTooling/RecordingMachineStalls/ and src/ClaudeTooling/Windhawk/ -> MachineStalls src/MachineStalls.Commands/: 13 files moved, each edited on arrival; 4 new, Program.cs among them]
+[home-claude dev_docs/machine-stall-*.md: 4 documents moved, edited]
+[home-claude src/install-the-stall-recorder-on-threadripper.ps1: moved, edited]
