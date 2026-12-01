@@ -55,3 +55,10 @@ A second user is not the test, as the first could then never be written: whether
 "Near the top of the report", after the heading's name. Removed 2026-11-14 (JAStudio, Claude Fable 5.2): the aigent had
 put a passing idea about Compze under the heading, near the top of a design report, where it would otherwise have been
 a line. The heading is what keeps a recommendation from being missed; where it goes follows from how much it matters.
+
+## A topic per wish (2026-12-01)
+
+tessaging-and-taggregates had copied its recommendations, under the heading, into its design documents, where they
+piled up. Magnus, on its topic 45: "If you have more wishes from compze they need to be individual topics where
+possible, not buried in a document." It opened one topic per wish and had its documents link to them. The heading
+stays for where no topic can be opened.
