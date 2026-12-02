@@ -20,10 +20,12 @@ point of the task, and did not mention it.
   would cost thought on every prompt.
 - **"Also when it isn't yours to change."** What the aigent kept quiet about was exactly what it took to be the user's
   to decide.
-- **The heading.** An aside in the text gets read past. The rule on Compze has its heading for the same reason.
+- **A topic, not the chat.** Magnus, 2026-12-03 (topic 2c8bc9cdcb7a4602a24036894aa1cd89 of tooling-with-magnus),
+  showing a `THIS COULD BE BETTER` section at the end of a turn: "I will never see this buried in the chat scrollback.
+  If it is anything of value it needs to go to a new topic instead of into the black hole of the scrollback." The
+  heading stays only for where no topic can be opened.
 
 ## Not tested
 
-- Whether the heading turns into noise, with small things raised at every turn. If so, look first at a threshold in
-  the rule's first sentence.
-- The heading's wording is the aigent's. The user had not seen it when this was prepared for him to commit.
+- Whether topics of this kind turn into noise, with small things raised at every turn. If so, look first at a
+  threshold in the rule's first sentence.

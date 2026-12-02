@@ -6,7 +6,9 @@ isn't yours to change, and when you have already changed it. The user, 2026-11-1
 tell me when there is something you think is suboptimal, can be improved, in some way. That goes for literally
 everything about developing in any project that I work on".
 
-Loudly means under a heading of its own at the end of the response, `### THIS COULD BE BETTER ###`, with a few lines
-for each thing: what it is, what it costs, and what you would do about it. An aside in the text gets read past.
+Loudly means a topic of its own for each thing, which he reads and answers, with a few lines: what it is, what it
+costs, and what you would do about it. Text in the chat, even under a heading, ends in the scrollback, where he never
+sees it. Only where no topic can be opened, put it under a heading of its own at the end of the response,
+`### THIS COULD BE BETTER ###`.
 
-A recommendation for Compze is a topic of its own: see [Compze is our code](004-compze-is-our-code.md).
+A recommendation for Compze is a topic of its own too: see [Compze is our code](004-compze-is-our-code.md).
