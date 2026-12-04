@@ -22,9 +22,15 @@ branches_checked_out() {
 # find the work done: whichever does it, it is done, and what is left is done at the next session start.
 git -C "$machine_clone" worktree prune >/dev/null 2>&1
 checked_out=$(branches_checked_out)
-git -C "$machine_clone" for-each-ref --format='%(refname:short)' refs/heads/checkout/ | while IFS= read -r branch; do
+git -C "$machine_clone" for-each-ref --format='%(refname)' refs/heads/checkout/ | while IFS= read -r ref; do
+   branch=${ref#refs/heads/}
    printf '%s\n' "$checked_out" | grep -qxF "$branch" && continue
-   unpublished=$(git -C "$machine_clone" rev-list --count "$branch" --not origin/main)
+   if ! unpublished=$(git -C "$machine_clone" rev-list --count "$ref" --not origin/main 2>&1); then
+      # Another cleanup can delete the branch after for-each-ref lists it. show-ref --exists returns 2 for a missing ref.
+      git -C "$machine_clone" show-ref --exists "$ref" 2>/dev/null
+      [ "$?" -eq 2 ] || printf '%s\n' "$unpublished" >&2
+      continue
+   fi
    if [ "$unpublished" -eq 0 ]; then
       [ "$(git -C "$machine_clone" config --local --bool --get "branch.$branch.cloydKeep")" = true ] && continue
       git -C "$machine_clone" branch --quiet --delete --force "$branch" >/dev/null 2>&1

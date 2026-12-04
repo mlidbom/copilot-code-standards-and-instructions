@@ -317,6 +317,38 @@ must_say_nothing
 branch_must_not_exist "$branch_of_the_deleted"
 end_case
 
+start_case 'Another cleanup removes the catalog branch of a deleted checkout after this cleanup lists it'
+git -C "$machine_clone" branch --quiet "$branch_of_the_deleted" origin/main
+git -C "$machine_clone" branch --quiet "$branch_of_the_deleted-next" origin/main
+said=$(
+   git() {
+      if [ "${3:-}" = for-each-ref ]; then
+         listed=$(command git "$@") || return
+         command git -C "$machine_clone" branch --quiet --delete "$branch_of_the_deleted" || return
+         printf '%s\n' "$listed"
+      else
+         command git "$@"
+      fi
+   }
+   . "$consumer/.claude-shared/git-scripts/sessionstart-hook.clean-up-after-deleted-checkouts.sh" 2>&1
+)
+hook_exit_code=$?
+must_say_nothing
+branch_must_not_exist "$branch_of_the_deleted"
+branch_must_not_exist "$branch_of_the_deleted-next"
+end_case
+
+start_case 'Cleanup reports a missing origin/main and keeps the branch it could not check'
+git -C "$machine_clone" branch --quiet checkout/needs-upstream origin/main
+git -C "$machine_clone" update-ref -d refs/remotes/origin/main
+said=$(sh "$consumer/.claude-shared/git-scripts/sessionstart-hook.clean-up-after-deleted-checkouts.sh" 2>&1)
+hook_exit_code=$?
+must_say 'fatal:'
+must_say 'origin/main'
+branch_must_exist checkout/needs-upstream
+git -C "$machine_clone" fetch --quiet origin
+end_case
+
 start_case 'Cloyd keeps an explicitly retained local branch after its merged checkout is removed'
 git -C "$machine_clone" branch checkout/kept-by-cloyd origin/main
 git -C "$machine_clone" branch checkout/ordinary-merged origin/main
