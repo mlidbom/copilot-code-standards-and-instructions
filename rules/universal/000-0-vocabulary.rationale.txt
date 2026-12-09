@@ -1,0 +1,13 @@
+# Why the vocabulary holds what it holds
+
+## contract, specification, fact; and the banned contract and claim
+
+- **The need (2026-12-09):** a coordinating aigent (Opus 5.5) and its haigents, in the tooling's work on the agent
+  harnesses' cfprojs, wrote to Magnus of "the contract" when they meant the specifications run against both harnesses'
+  doubles, and of "claims" when they meant facts. He couldn't tell what was asked of him.
+- **His words**, on the topic about a run over a control channel in memory: "To me, a contract is something a
+  specification checks. Each fact checking one aspect of an implementation of a contract. But the code doing the checks
+  are not contracts, they are specifications." And: "Do not use contract to mean specification, or claim to mean
+  fact/assertion".
+- **What looks removable but isn't:** "contract" itself stays a term. A namespace in a specification sproj that names
+  the contract its specifications check, such as `TheContractOfARun`, uses it rightly.

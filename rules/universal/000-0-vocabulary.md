@@ -10,6 +10,10 @@ not covered.
   - **sproj**: a source code level project: csproj 
   - **fproj**: full project: with its own repository capable of an independent release cadence and separate dev organization
   - **cfproj**: candidate fproj: could potentially be a fproj but lives in another fproj currently
+- specifications
+  - **contract**: what an implementation of an abstraction promises; specifications check it
+  - **specification**: the code that checks an implementation against what it promises
+  - **fact**: one check of one aspect of an implementation, within a specification
 - AI
   - Configuration
     - **ainstruction**: Any permanent instruction provided to guide a saigent's behavior
@@ -33,6 +37,8 @@ not covered.
 ## banned terms, use of the disambiguated term is required:
   - name: when talking about anything that has a symbol anywhere in code
   - project: whenever talking about our csproj files or repositories/projects
+  - contract: when meaning a specification, or the specifications of a contract
+  - claim: when meaning a fact or an assertion
   - when talking about AI
     - agent
     - session
