@@ -9,5 +9,7 @@
   specification checks. Each fact checking one aspect of an implementation of a contract. But the code doing the checks
   are not contracts, they are specifications." And: "Do not use contract to mean specification, or claim to mean
   fact/assertion".
-- **What looks removable but isn't:** "contract" itself stays a term. A namespace in a specification sproj that names
-  the contract its specifications check, such as `TheContractOfARun`, uses it rightly.
+- **What looks removable but isn't:** "contract" itself stays a term, for what an implementation promises. It names no
+  code of ours, other than a code contract or an API's wire contract: Magnus, on namespaces then called
+  `TheContractOfARun` and sprojs called `Codex.TheContract`, which hold specifications: "Contracts as such, other than
+  code-contracts, have no code-presence to my knowledge, so naming namespaces contracts sounds suspect to me".
