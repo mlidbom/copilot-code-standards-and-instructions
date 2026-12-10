@@ -7,7 +7,8 @@ not covered.
 - basic software terms
   - **sname**: simple/unqualified name
   - **fname**: a fully qualified path:  namespace.type.member
-  - **sproj**: a source code level project: csproj 
+  - **sproj**: a source code level project of unspecified type 
+  - **csproj**: a C# sproj
   - **fproj**: full project: with its own repository capable of an independent release cadence and separate dev organization
   - **cfproj**: candidate fproj: could potentially be a fproj but lives in another fproj currently
 - specifications
