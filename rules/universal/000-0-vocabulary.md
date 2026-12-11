@@ -15,6 +15,9 @@ not covered.
   - **contract**: what an implementation of an abstraction promises; specifications check it
   - **specification**: the code that checks an implementation against what it promises
   - **fact**: one check of one aspect of an implementation, within a specification
+- tessaging and typermedia, whose other t-words Compze's documentation defines
+  - **tapi**: the tessaging and typermedia API of one subsystem or domain, as types: the tommands and tueries it
+    answers, the tevents others can subscribe to, and the values they carry. `Tapi` in snames
 - AI
   - Configuration
     - **ainstruction**: Any permanent instruction provided to guide a saigent's behavior
