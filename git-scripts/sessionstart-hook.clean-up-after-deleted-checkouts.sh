@@ -3,7 +3,7 @@
 #
 # A consuming checkout that is deleted, as agents' worktrees under .claude/worktrees are all the time, leaves its
 # catalog worktree registered in the machine clone, and its branch there. The registration is pruned. The branch is
-# deleted when upstream main has every commit on it, unless Magnus kept the local branch in Cloyd.
+# deleted when upstream main has every commit on it, unless Magnus kept the local branch in Cloyt.
 # Otherwise its commits are the one thing of value a deleted
 # checkout can leave, so the branch is kept, and reported at every session start until someone publishes or deletes
 # it.

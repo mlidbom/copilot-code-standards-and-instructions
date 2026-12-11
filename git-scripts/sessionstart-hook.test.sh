@@ -349,14 +349,14 @@ branch_must_exist checkout/needs-upstream
 git -C "$machine_clone" fetch --quiet origin
 end_case
 
-start_case 'Cloyd keeps an explicitly retained local branch after its merged checkout is removed'
-git -C "$machine_clone" branch checkout/kept-by-cloyd origin/main
+start_case 'Cloyt keeps an explicitly retained local branch after its merged checkout is removed'
+git -C "$machine_clone" branch checkout/kept-by-cloyt origin/main
 git -C "$machine_clone" branch checkout/ordinary-merged origin/main
-git -C "$machine_clone" config --local branch.checkout/kept-by-cloyd.cloydKeep true
+git -C "$machine_clone" config --local branch.checkout/kept-by-cloyt.cloydKeep true
 git -C "$machine_clone" config --local branch.checkout/ordinary-merged.cloydKeep false
 start_a_session_in "$consumer"
 must_say_nothing
-branch_must_exist checkout/kept-by-cloyd
+branch_must_exist checkout/kept-by-cloyt
 branch_must_not_exist checkout/ordinary-merged
 end_case
 
