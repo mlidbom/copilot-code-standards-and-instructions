@@ -70,5 +70,5 @@ A Cloyt haigent (Opus 5.5, most likely) found no collection `NotContain` in Comp
 that exact case as a `Satisfy` since 2026-11-23. Magnus, on the topic: "Maybe they are so used to assertion libraries
 that have zero ability to provide good failure messages without custom assertion methods for every commonly used type of
 check?" The line sits in the missing-API bullet because that is where an aigent decides to ask, and its Contracts
-example is the same pattern. Magnus called the line "probably a good idea". If `Must` gains a predicate overload, as he
-proposed the same day, the example should show it.
+example is the same pattern. Magnus called the line "probably a good idea", and proposed the same day the `Must(predicate)` overload its example
+now shows (Compze.Must 0.18.0-alpha): `Satisfy` at the start of a chain, for brevity and for discoverability.
