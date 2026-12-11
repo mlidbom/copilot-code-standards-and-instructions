@@ -32,7 +32,7 @@ git -C "$machine_clone" for-each-ref --format='%(refname)' refs/heads/checkout/ 
       continue
    fi
    if [ "$unpublished" -eq 0 ]; then
-      [ "$(git -C "$machine_clone" config --local --bool --get "branch.$branch.cloydKeep")" = true ] && continue
+      [ "$(git -C "$machine_clone" config --local --bool --get "branch.$branch.keptByGitCheckouts")" = true ] && continue
       git -C "$machine_clone" branch --quiet --delete --force "$branch" >/dev/null 2>&1
    else
       echo "The machine's clone of the shared Claude config, $machine_clone, has the branch $branch, left by a checkout that no longer exists, with $unpublished commit(s) that are not published upstream. Publish them, or delete the branch if they aren't wanted. They are: git -C $machine_clone log origin/main..$branch"

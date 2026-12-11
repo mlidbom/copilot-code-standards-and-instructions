@@ -352,8 +352,8 @@ end_case
 start_case 'Cloyt keeps an explicitly retained local branch after its merged checkout is removed'
 git -C "$machine_clone" branch checkout/kept-by-cloyt origin/main
 git -C "$machine_clone" branch checkout/ordinary-merged origin/main
-git -C "$machine_clone" config --local branch.checkout/kept-by-cloyt.cloydKeep true
-git -C "$machine_clone" config --local branch.checkout/ordinary-merged.cloydKeep false
+git -C "$machine_clone" config --local branch.checkout/kept-by-cloyt.keptByGitCheckouts true
+git -C "$machine_clone" config --local branch.checkout/ordinary-merged.keptByGitCheckouts false
 start_a_session_in "$consumer"
 must_say_nothing
 branch_must_exist checkout/kept-by-cloyt
