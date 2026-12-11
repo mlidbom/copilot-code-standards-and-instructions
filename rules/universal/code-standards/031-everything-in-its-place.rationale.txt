@@ -42,3 +42,20 @@ type, 22 files: "For tevent declarations, the usual model of using as small file
 the full nested model of what can happen to a taggregate in a single file is hugely helpful to me when reading code."
 The classes beside the interfaces are boilerplate that Compze's planned analyzer with a code fix will write; whether
 they should join the interfaces' file is untested with him.
+
+## A nested type's file whose name hits the limit (2026-12-11)
+
+One file's name can hold 255 characters on NTFS, and nothing lifts that. A file named `Outer.Nested.Deeper.cs` after a
+chain of nested types adds the snames up, so a deep chain of long snames can pass it. In Deskmancer, on 2026-07-13, an
+aigent renamed five specification files to `given_1.cs` and the like for another limit, NCrunch's on a whole path. The
+user, when asked whether such a file might go in a folder per level instead: "Maybe later", and then: "Maybe just add
+'Should the file name length limit be hit, abbreviate the files name but NOT the actual type name. Leave it as is'".
+The sentence in the rule is his, with the apostrophes put in.
+
+- **Why the file's name and not the type's:** the type's fname is what is read wherever the type is used. The file's
+  name is read only in the file tree.
+- **It should be rare:** by the rule for BDD specifications, a level that only sorts is a folder and a namespace, and
+  adds nothing to a file's name. Only a chain in which every level shares setup stays in one dotted name.
+- **Measured the same day:** folders per level worked to 16 levels of 250 characters each, and the CLR takes a type's
+  name of 1,023 characters. Not adopted; kept here in case the abbreviated names turn out hard to find.
+- **Not tested:** how an aigent abbreviates such a name, and whether the file is still found from the type.

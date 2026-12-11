@@ -38,6 +38,9 @@ the bullet's wording that day.
   A build error of the tooling's own then told its reader to give the sproj or the worktree a shorter name.
 - **It is a correction, kept short on purpose.** The fix is in the tooling: long paths made to work, and a
   specification that proves it. The bullet covers what the tooling doesn't yet, and the fprojs that haven't the fix.
+- **The one exception, the same day:** a nested type's file, whose name alone can pass the 255 characters one name may
+  hold. No tooling lifts that, so the file's name gives way and the type's doesn't. The user's wording, and why, are in
+  `031-everything-in-its-place.rationale.txt`.
   tooling-architect proposed it, withdrew it as a rule for one incident, and the user asked for it all the same.
 
 ## Taken out, and not to put back

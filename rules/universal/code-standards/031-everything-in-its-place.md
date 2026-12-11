@@ -33,6 +33,7 @@ place local methods last in the method declaring them.
 ## File per type
 As the general rule, create one file for each type, so that types are easy to browse and find in the filesystem.
 For nested typed, use partial types and OuterType.NestedType.cs as the file names. 
+Should the file name length limit be hit, abbreviate the file's name but NOT the actual type's name: leave that as it is.
 
 **Except a taggregate's tevent declarations:** the whole nested model of a taggregate's tevent interfaces goes in one file,
 and their classes in one file beside it. What can happen to a taggregate is read in one place: "Having the full nested
