@@ -41,7 +41,7 @@ the bullet's wording that day.
 - **The one exception, the same day:** a nested type's file, whose name alone can pass the 255 characters one name may
   hold. No tooling lifts that, so the file's name gives way and the type's doesn't. The user's wording, and why, are in
   `031-everything-in-its-place.rationale.txt`.
-  tooling-architect proposed it, withdrew it as a rule for one incident, and the user asked for it all the same.
+  cloyt-architect proposed it, withdrew it as a rule for one incident, and the user asked for it all the same.
 
 ## Taken out, and not to put back
 

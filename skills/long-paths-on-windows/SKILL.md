@@ -15,7 +15,7 @@ fnames in order to stay under the limit."
 
 Cloyt, the fproj at `C:\Dev\Cloyt`, met each limit below and has a fix for each, proven by its gate. Its full account,
 with the measurements, is `C:\Dev\Cloyt\dev_docs\long-paths.md`, and the files named here are under `C:\Dev\Cloyt\src`.
-Read and copy from there. A change to Cloyt itself goes to its raigent tooling-owner-rep.
+Read and copy from there. A change to Cloyt itself goes to its raigent cloyt-owner-rep.
 
 ## 1. Check the machine first
 
@@ -69,5 +69,5 @@ that way, as `WorkingFolderTooLongForWindowsException` in `cfprojs/WindowsFacili
 ## When nothing here fits
 
 Shorten nothing. Open a topic for Magnus, tagged `paths`: what broke, at what length, and whose limit you think it is.
-Tell tooling-owner-rep too, so that Cloyt's account and this skill take it in. Before building a workaround of your
+Tell cloyt-owner-rep too, so that Cloyt's account and this skill take it in. Before building a workaround of your
 own, have a subagent search the web for a standard fix or the vendor's own word.
