@@ -25,6 +25,21 @@ From 2026-11-18, in Compze's end review of the taggregate-store spike (Opus 5.5)
   first bullet under "Naming". The example is in the rule, not here, because it is the threshold both saigents missed: an
   fname that is true once you know what it does. The user approved it there, 2026-11-19.
 
+From 2026-12-11, behind "Never shortened for a path limit". The user: "This limit keeps biting in different ways and
+causing endless mayhem. Worst: It literally **BADLY** distorts design because it causes aigents to shorten paths, project
+names etc to avoid going over the limit. That is quite literally a major problem for our code standards." And: "I want a
+process in place that never causes aigentst to need to shorten fnames in order to stay under the limit." He said yes to
+the bullet's wording that day.
+
+- **Deskmancer, 2026-07-13:** five specification files renamed to `given_1.cs` and the like, as NCrunch's grid node stops
+  at 259 characters for a whole path. The aigent: most likely the latest Opus then.
+- **The tooling (Cloyt), 2026-12-07 and 2026-12-08:** csprojs named for the wrong real thing to get a program's path
+  under 260, and a scenario's sname shortened for a git library's limit on a folder. Haigents, most likely Opus 5.5.
+  A build error of the tooling's own then told its reader to give the sproj or the worktree a shorter name.
+- **It is a correction, kept short on purpose.** The fix is in the tooling: long paths made to work, and a
+  specification that proves it. The bullet covers what the tooling doesn't yet, and the fprojs that haven't the fix.
+  tooling-architect proposed it, withdrew it as a rule for one incident, and the user asked for it all the same.
+
 ## Taken out, and not to put back
 
 - **Telling the saigent not to trust its own reading** ("your own comprehension is a broken gauge"), built on the user's

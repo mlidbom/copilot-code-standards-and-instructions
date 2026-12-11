@@ -17,6 +17,10 @@ entity, is part of that.
 - **As long as that takes.** "Do not fear typing." Brevity decides only between snames that are equally clear. The user
   hates code "that optimizes for characters typed and just loves variable names like a,b,c,d and ad-hoc abbreviations
   and acronyms": an abbreviation only where every reader certainly knows it.
+- **Never shortened for a path limit:** not an sname, a namespace, a file's or a folder's name, an sproj's or a
+  worktree's. A path that breaks something is a shortfall of the tooling:
+  [tell the user](../006-tell-me-loudly-what-could-be-better.md), and work around it in a way that leaves the names
+  alone. Such limits have had aigents shorten names until they no longer said what they were.
 - **A standard term the reader will understand in context** beats an invented one.
 - **The flowing lambda variable in fluent code is `it`:** in English, the thing we are already talking about.
 - **One word for each concept,** everywhere: the [ubiquitous language](007-ubiquitous-language.md).
