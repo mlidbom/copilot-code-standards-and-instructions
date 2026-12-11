@@ -5,7 +5,9 @@ third-party dependency: hold it to the same standards as the repository you work
 refactoring, a fix or an addition in that repository's own code triggers a recommendation for Compze:
 
 - **A missing API you had to work around.** Compze.Contracts having `True()` and no `False()`, so the code asserts a
-  negation another way.
+  negation another way. A check that Compze.Must's `Satisfy` expresses, such as
+  `items.Must().Satisfy(it => !it.Contains(item))`, is no missing API: Compze.Must keeps its assertions few on purpose,
+  and a failing `Satisfy` shows the predicate and the value.
 - **An API that forces awkward code on its consumers,** or an sname that tells less than the truth.
 - **A bug or surprising behavior.** Disposing an endpoint also disposes the container, on a thread-pool thread, so a
   host cannot stop serving and then tear its graph down on the thread that built it.

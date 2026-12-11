@@ -62,3 +62,13 @@ tessaging-and-taggregates had copied its recommendations, under the heading, int
 piled up. Magnus, on its topic 45: "If you have more wishes from compze they need to be individual topics where
 possible, not buried in a document." It opened one topic per wish and had its documents link to them. The heading
 stays for where no topic can be opened.
+
+## A check `Satisfy` expresses is no missing API (2026-12-11)
+
+A Cloyt haigent (Opus 5.5, most likely) found no collection `NotContain` in Compze.Must, worked around it with
+`Where(...).Must().BeEmpty()`, and opened a topic recommending the assertion, though `Must()`'s own doc comment has given
+that exact case as a `Satisfy` since 2026-11-23. Magnus, on the topic: "Maybe they are so used to assertion libraries
+that have zero ability to provide good failure messages without custom assertion methods for every commonly used type of
+check?" The line sits in the missing-API bullet because that is where an aigent decides to ask, and its Contracts
+example is the same pattern. Magnus called the line "probably a good idea". If `Must` gains a predicate overload, as he
+proposed the same day, the example should show it.
