@@ -13,7 +13,7 @@ paths:
 The preferred way to write specifications is **BDD-style nested specification classes** using `[XF]` (ExclusiveFact).
 Many existing specifications don't yet follow this style, but most new specifications should.
 
-## Prefe Black-box (integration) specifications, not unit tests
+## Prefer Black-box (integration) specifications, not unit tests
 Specifications should verify that things **actually work correctly together**. They are **not** unit tests
 - No mocking frameworks — use real implementations or custom test doubles for components that cannot be made to work well with tests.
 - No direct constructor calls to domain services — resolve services through the container.
