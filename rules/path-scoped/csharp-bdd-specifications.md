@@ -11,28 +11,23 @@ paths:
 ## Preferred Style: BDD-Style Specifications
 
 The preferred way to write specifications is **BDD-style nested specification classes** using `[XF]` (ExclusiveFact).
-Many existing specifications don't yet follow this style, but all new specifications should.
+Many existing specifications don't yet follow this style, but most new specifications should.
 
 **When adding specifications to an existing specification class that uses the older flat style:**
 - If it's relatively easy, refactor the existing specifications in that class to BDD-style nested structure, then add the new specifications in that structure.
 - If refactoring would be complex or risky, create a new specification class using BDD-style structure for the new specifications instead.
 - Do NOT add new specifications to the old flat structure — this only adds to the technical debt
 
-**A flat class without shared setup isn't the older style.** When its specifications build on no setup that they share, flat is
-its right shape: nesting would only categorize, which is what [folders and namespaces](#foldersnamespaces-vs-nested-classes) are
-for. Add to it as it is.
-
 ## Black-box (integration) specifications, not unit tests
 Specifications should verify that things **actually work correctly together**. They are **not** unit tests
 - No mocking frameworks — use real implementations with the real DI container.
-- Use conditional wiring when setting up the DI container to inject test doubles for dependencies that we cannot get to work in the tests. All production components that can work in tests SHOULD be used in the tests, not be replaced by test doubles.
-- No direct constructor calls to domain services — resolve everything through the container.
-- We want to verify the real wiring, not just isolated units. If a specification can't reach something through the container, that's a design signal — fix the design, not the visibility.
-- Use or create base classes that handle setup and teardown and provide helper methods for resolving services, creating test data, and other common tasks. This keeps the specifications focused on the behavior being specified, not on the mechanics of setting up tests.
+- Use conditional wiring when setting up the DI container to inject custom test doubles for dependencies that we cannot get to work well and fast in the tests.
+- No direct constructor calls to domain services — resolve services through the container.
+- Use or create base classes that handle setup/teardown and provide helper methods for resolving services, creating test data, and other common tasks. This keeps the specifications focused on the behavior being specified, not on the mechanics of setting up tests.
 
 **CRITICAL rules:**
 - **Resolve components from the DI container** Do not construct services directly or duplicate the wiring logic in tests.
-- **Never make constructors, fields, or methods public just so tests can access them.** If a test can't reach something through the container, that's a design signal — fix the design, not the visibility.
+- **Don't make constructors, fields, or methods public just so tests can access them.**
 - **Don't duplicate initialization details in tests.** Manually wiring up a component's dependencies in a test is fragile: it breaks when we refactor internals even though the domain code is correct, and it silently diverges from the real wiring over time.
 
 

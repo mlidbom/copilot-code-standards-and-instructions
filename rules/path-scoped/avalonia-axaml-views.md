@@ -6,47 +6,22 @@ paths:
 
 # Avalonia AXAML View Guidelines
 
-**Scope:** All `.axaml` and `.axaml.cs` files  — Views, Controls, Dialogs, and their code-behind.
+**Scope:** `.axaml` and `.axaml.cs` files  — Views, Controls, Dialogs, and their code-behind.
 
 ## User-facing text speaks the ubiquitous language
 
 The labels, dialog copy, and error messages in these views are part of the fproj's
 [ubiquitous language](../universal/code-standards/007-ubiquitous-language.md) (DDD): use the *same* word the
-code and domain use for a concept, never a UI-only synonym. When a concept is renamed, its on-screen text is
+code and domain use for a concept, not a UI-only term. When a concept is renamed, its on-screen text is
 renamed with it.
 
-See [When a view gets a ViewModel](../universal/code-standards/032-when-a-view-gets-a-view-model.md) for the state a view owns and shares.
+## MVVM as the default pattern. 
+Build according to the MVVM pattern unless there is a good reason not to
 
-## Binding & DataContext
-
-### Compiled Bindings
-- Use `x:DataType="vm:XxxViewModel"` on the root element of Windows/Dialogs that have a ViewModel
-- UserControls (`Controls/`) may omit `x:DataType` — they receive their DataContext from the parent
-
-### DataContext Setup
-- **Never** set `DataContext` in AXAML — always set it in the code-behind constructor:
-  ```csharp
-  DataContext = new MyViewModel(services);
-  ```
-- Use `Design.DataContext` separately for the AXAML previewer:
-  ```xml
-  <Design.DataContext>
-      <vm:MyViewModel />
-  </Design.DataContext>
-  ```
-
-### Designer Support
-Views and ViewModels that require constructor parameters must have a parameterless constructor for the XAML designer:
-```csharp
-[Obsolete("For XAML designer/previever only")]
-#pragma warning disable CS8618
-public MyDialog() { InitializeComponent(); }
-#pragma warning restore CS8618
-```
 
 ## Commands vs Event Handlers
-- Prefer **command bindings** (`{Binding MyCommand}`) for all user interactions
-- Use **event handlers** only when commands are impractical (e.g., `DoubleTapped`, focus management)
+- Prefer **command bindings** (`{Binding MyCommand}`) for user interactions
+- Use **event handlers** when commands are impractical (e.g., `DoubleTapped`, focus management)
 - When a command needs `Window.Close()`, declare it as a settable `IRelayCommand`/`IAsyncRelayCommand` on the ViewModel and wire it in code-behind after construction
 
 ## Custom UserControls
