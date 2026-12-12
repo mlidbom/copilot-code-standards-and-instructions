@@ -94,7 +94,9 @@ verify step reports.
 
 The verifier checks that every symlink the consuming repository's committed tree (HEAD) carries under
 `.claude/` is a real, resolving symlink, and on Windows, that one to a folder is no file symlink, and reports the
-broken ones otherwise — silent on success. Two implementations of the same check:
+broken ones otherwise — silent on success. A link whose target the catalog has since deleted or moved is no broken
+checkout: it is reported apart, with the catalog's commit that deleted or moved the target, as a cleanup for the
+repository, to remove the link (`git rm`) or point it at the new place. Two implementations of the same check:
 
 - [git-scripts/verify-claude-symlinks.ps1](git-scripts/verify-claude-symlinks.ps1) — PowerShell, for Windows
   build/setup scripts (throws on failure).
@@ -107,7 +109,8 @@ the agent, and cannot block the session. So the hook runs the verifier through a
 
 - [git-scripts/sessionstart-hook.verify-claude-symlinks.sh](git-scripts/sessionstart-hook.verify-claude-symlinks.sh)
   — runs the `.sh` verifier and, on failure, re-emits its message on stdout (exit 0) so the warning actually
-  lands in the agent's context at session start. It is a step of the catalog's session-start hook (see
+  lands in the agent's context at session start. A broken link (the verifier's exit 2) it frames as a degraded
+  checkout to tell Magnus of; links to what the catalog deleted or moved only (exit 3), as a cleanup for the agent. It is a step of the catalog's session-start hook (see
   [At the start of a session](#at-the-start-of-a-session)).
 
 Wire one into the consuming repo so a degraded checkout fails loudly:

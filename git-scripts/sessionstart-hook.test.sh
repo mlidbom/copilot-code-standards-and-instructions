@@ -98,6 +98,14 @@ publish_a_change_to_an_always_on_rule() {
    publish "A rule of the test changes: $1"
 }
 
+# Commits to the consuming checkout $1 a symlink at its path $2 with the target $3, and has git make it in the working
+# tree, as a clone would.
+commit_a_symlink() {
+   git -C "$1" update-index --add --cacheinfo "120000,$(printf '%s' "$3" | git -C "$1" hash-object -w --stdin),$2"
+   git -C "$1" commit --quiet -m "Links $3"
+   git -C "$1" checkout --quiet -- "$2"
+}
+
 upstream_commit() { git -C "$upstream" rev-parse main; }
 commit_checked_out_in() { git -C "$1" rev-parse HEAD; }
 path_of() { git -C "$1" rev-parse --show-toplevel; }
@@ -515,6 +523,7 @@ if git -C "$consumer" ls-tree HEAD -- .claude/the-shared-universal-rules | grep 
    start_a_session_in "$consumer"
    must_say 'STOP: this checkout is degraded'
    must_say '.claude/the-shared-universal-rules'
+   must_say 'Turn on Windows Developer Mode'
    end_case
    git -C "$consumer" checkout --quiet -- .claude/the-shared-universal-rules
 else
@@ -544,10 +553,50 @@ if is_a_file_symlink_on_windows "$link"; then
    must_say 'STOP: this checkout is degraded'
    must_say "$link_path — a file symlink to a folder"
    must_say "delete it, then git restore --source=HEAD --worktree -- $link_path"
+   must_not_say 'Developer Mode'
    end_case
 else
    echo "  skipped $case_name, and the one after it (git makes no file symlinks here)"
 fi
+
+start_case 'A link to a rule the catalog deleted: the hook says to remove it, as a cleanup for the agent, with no STOP'
+link_path='.claude/rules/the-rule-the-test-removes.md'
+commit_a_symlink "$consumer" "$link_path" "../../.claude-shared/$rule_the_test_removes"
+if [ -L "$consumer/$link_path" ]; then
+   start_a_session_in "$consumer"
+   must_say "Nothing is degraded, and Magnus needn't be told"
+   must_say "$link_path — the shared Claude config deleted its target, $rule_the_test_removes, in"
+   must_say "Fix: git rm -- $link_path ; commit that"
+   must_not_say 'STOP'
+   must_not_say 'Developer Mode'
+   end_case
+else
+   echo "  skipped $case_name (no symlink could be made here)"
+fi
+git -C "$consumer" rm --quiet -- "$link_path"
+git -C "$consumer" commit --quiet -m 'Removes the link to the rule the test removes'
+
+start_case 'A link to a skill the catalog moved: the hook says where it went, as a cleanup for the agent, with no STOP'
+mkdir "$publisher/skills/a-skill-the-test-moves"
+echo 'A skill of the test.' > "$publisher/skills/a-skill-the-test-moves/SKILL.md"
+publish 'A skill the test moves'
+start_a_session_in "$consumer"
+link_path='.claude/skills/shared-a-skill-the-test-moves'
+commit_a_symlink "$consumer" "$link_path" '../../.claude-shared/skills/a-skill-the-test-moves'
+git -C "$publisher" mv skills/a-skill-the-test-moves skills/a-skill-the-test-moved
+publish 'The skill the test moves is moved'
+if [ -L "$consumer/$link_path" ]; then
+   start_a_session_in "$consumer"
+   must_say "$link_path — the shared Claude config moved its target, skills/a-skill-the-test-moves, to skills/a-skill-the-test-moved, in"
+   must_say 'Fix: point each moved one at its new place'
+   must_not_say 'git rm'
+   must_not_say 'STOP'
+   end_case
+else
+   echo "  skipped $case_name (no symlink could be made here)"
+fi
+git -C "$consumer" rm --quiet -- "$link_path"
+git -C "$consumer" commit --quiet -m 'Removes the link to the skill the test moves'
 
 start_case "pull.sh: rebases the checkout's commits and edits onto upstream main, and says what came in"
 publish_a_change_to_an_always_on_rule 'the change pull.sh brings in'
