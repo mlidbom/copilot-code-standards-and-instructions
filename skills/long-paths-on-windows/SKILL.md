@@ -14,8 +14,8 @@ shortfall of the tooling. Magnus, 2026-12-11: "I want a process in place that ne
 fnames in order to stay under the limit."
 
 Cloyt, the fproj at `C:\Dev\Cloyt`, met each limit below and has a fix for each, proven by its gate. Its full account,
-with the measurements, is `C:\Dev\Cloyt\dev_docs\long-paths.md`, and the files named here are under `C:\Dev\Cloyt\src`.
-Read and copy from there. A change to Cloyt itself goes to its raigent cloyt-owner-rep.
+with the measurements, is `C:\Dev\Cloyt\dev_docs\long-paths.md`, and the files named here are under `C:\Dev\Cloyt\src`,
+but for the one script, which its line places. Read and copy from there. A change to Cloyt itself goes to its raigent cloyt-owner-rep.
 
 ## 1. Check the machine first
 
@@ -36,7 +36,7 @@ With both settings on, .NET reads and writes files at any length. What still fai
 | `dotnet test` fails in a deep bin folder | Microsoft's test host and xUnit's runner start programs through `Process.Start`: a program's path of at most 259 | Run a copy of the build in a short folder inside the checkout: `FolderOfTheCopiesOfTheBuildForRuns.targets`. |
 | LibGit2Sharp refuses a repository | libgit2: a git folder's path of at most 191, by design | A short root for the repository and its worktrees. Refuse a new worktree whose git folder would pass it, before anything is made. |
 | `git worktree add` or `git status` fails | git: a folder over 215, a git folder of 252; without `core.longpaths`, no file checked out at 260 or more | `core.longpaths`, and a short root. |
-| `pwsh` starts no program at a path over 259 | PowerShell 7, in every release; no fix is planned | Start it through a program that declares long-path support: `StartingProgramsAtAnyPath.psm1`. |
+| `pwsh` starts no program at a path over 259 | PowerShell 7, in every release; no fix is planned | Start it through a program that declares long-path support: `StartingProgramsAtAnyPath.psm1`, in `C:\Dev\Cloyt\scripts\running-programs`. |
 | Python's `subprocess` doesn't start it | It names the program to Windows only when given `executable=` | Give it. |
 | A program given by its bare name isn't found, though it is on the PATH | Windows' own search refuses a name it finds at a path over 259 | Look the name up yourself, and name the full path. |
 | A tool refuses a path that begins `\\?\` | .NET's host adds that prefix to a program's own path of 260 characters or more | Cut it off where it enters: `FolderOfThisProgram`, in `cfprojs/WindowsFacilities`. |
