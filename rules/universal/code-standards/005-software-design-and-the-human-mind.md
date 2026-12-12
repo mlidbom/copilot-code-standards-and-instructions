@@ -14,7 +14,6 @@ Because of various limitations of the human mind, in order to be able to effecti
 In these standards, a type or member is judged by how its fname reads: a type's with its namespace, a member's with its
 type. It is changed through its sname.
 
-These and the other instructions here are about writing code that allows a human to enter a ubiquitous language into long term memory, 
-enabling them to understand, maintain, and change large complex code bases.
+These and the other instructions here are about writing code that allows a human to enter a ubiquitous language into long term memory, enabling them to understand, maintain, and change large complex code bases.
 
 

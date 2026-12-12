@@ -17,7 +17,7 @@ These abstractions are the application's domain model (DDD). Each is one concept
 Each member, regardless of accessibility modifier, should clearly be part of the responsibility of this abstraction.
 
 ## Methods
-Methods should read like how you would describe what they do in a few words to someone.
+Methods should read similarly to how you would describe what they do in a few words to someone.
 Any line that needs an explanatory comment is a line that should be refactored somehow,
 likely by extracting another method, quite possibly to another class that might need to be created first.
 
@@ -31,9 +31,8 @@ If this makes no sense outside of the current method, make it a local method.
 place local methods last in the method declaring them.
 
 ## File per type
-As the general rule, create one file for each type, so that types are easy to browse and find in the filesystem.
-For nested typed, use partial types and OuterType.NestedType.cs as the file names. 
-Should the file name length limit be hit, abbreviate the file's name but NOT the actual type's name: leave that as it is.
+As the general rule, create one file for each non-nested type, so that types are easy to browse and find in the filesystem.
+For large nested types, use partial types and OuterType.NestedType.cs as the file names.
 
 **Except a taggregate's tevent declarations:** the whole nested model of a taggregate's tevent interfaces goes in one file,
 and their classes in one file beside it. What can happen to a taggregate is read in one place: "Having the full nested
