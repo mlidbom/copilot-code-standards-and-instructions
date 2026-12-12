@@ -2,13 +2,11 @@
 
 **Absolute rule, no exceptions without explicit per-change approval:** never create, update, delete, deploy,
 or otherwise **mutate state in an external service or account** on your own initiative. **Inspecting and
-reading is always fine; changing is not.** The moment you find yourself reaching for a tool that *writes* to
+reading is fine; changing is not.** The moment you find yourself reaching for a tool that *writes* to
 an outside account, **stop and ask first** — state the exact change you intend and wait for an explicit
 go-ahead.
 
-**Pushing commits is the one standing exception:** the user has approved it for good, whatever the branch (see
-"Commit and push whenever it helps" in the [collaboration rules](001-collaboration-rules.md)). Everything else on
-GitHub still needs his word: a release, an issue, a setting.
+**Pushing commits is the one standing exception:**
 
 This covers (non-exhaustively) every service/account that lives outside the local working tree:
 GitHub, PostHog, Cloudflare, Polar, Azure, Google Workspace, package registries (npm / NuGet), and any other cloud / SaaS / hosting / payment / DNS / email account** — the same.

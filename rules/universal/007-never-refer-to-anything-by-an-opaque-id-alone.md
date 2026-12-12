@@ -2,9 +2,7 @@
 
 No one can map ids to what they stand for in a reasonable amount of time: not the user, and not another aigent
 reading what you wrote. So wherever you write, to the user, to another aigent, in a brief, a note or a commit message,
-never refer to a thing by a surrogate id alone. **Always** add a name or description. The user, 2026-12-10: "If the
-numbers help any of you, saying Brief 88: The actual brief title is fine. Just never only Brief 88, step 5, stage 3,
-item 66 etc".
+never refer to a thing by a surrogate id alone. **Always** add a name or description.
 
 The most common cases:
 
