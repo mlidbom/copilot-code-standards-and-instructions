@@ -40,7 +40,7 @@ With both settings on, .NET reads and writes files at any length. What still fai
 | Python's `subprocess` doesn't start it | It names the program to Windows only when given `executable=` | Give it. |
 | A program given by its bare name isn't found, though it is on the PATH | Windows' own search refuses a name it finds at a path over 259 | Look the name up yourself, and name the full path. |
 | A tool refuses a path that begins `\\?\` | .NET's host adds that prefix to a program's own path of 260 characters or more | Cut it off where it enters: `FolderOfThisProgram`, in `cfprojs/WindowsFacilities`. |
-| NCrunch misses tests, or reports OK with nothing built | NCrunch 5.25's .NET Framework programs declare no long-path support | On Magnus's machines the declaration is added by `C:\Dev\NCrunchLongPathsDemo\scripts\Add-NCrunchLongPathSupport.ps1`. An NCrunch update removes it: run the script again. NCrunch in Rider still leaves out source files past 259, and nothing fixes that yet. |
+| NCrunch misses tests, or reports OK with nothing built | NCrunch before 5.26 declares no long-path support in its .NET Framework programs | Update NCrunch to 5.26 or later, where long paths work in every IDE, the console tool, the MCP server and the grid node. |
 | One file's or folder's name passes 255 characters | NTFS | The one limit on a single name. A nested type's file may abbreviate its own name, never the type's. |
 
 ## 3. Shorten the root, never the names
