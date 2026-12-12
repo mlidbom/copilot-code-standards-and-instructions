@@ -20,44 +20,16 @@ Many existing specifications don't yet follow this style, but most new specifica
 
 ## Black-box (integration) specifications, not unit tests
 Specifications should verify that things **actually work correctly together**. They are **not** unit tests
-- No mocking frameworks — use real implementations with the real DI container.
-- Use conditional wiring when setting up the DI container to inject custom test doubles for dependencies that we cannot get to work well and fast in the tests.
+- No mocking frameworks — use real implementations with the real DI container or custom test doubles for components that cannot be made to work well with tests.
+- Use conditional wiring when setting up the DI container to inject custom test doubles.
 - No direct constructor calls to domain services — resolve services through the container.
 - Use or create base classes that handle setup/teardown and provide helper methods for resolving services, creating test data, and other common tasks. This keeps the specifications focused on the behavior being specified, not on the mechanics of setting up tests.
 
-- **Resolve components from the DI container** Do not construct services directly or duplicate the wiring logic in tests.
+- **Resolve components from the DI container reusing most of the production wiring**
 - **Don't make constructors, fields, or methods public just so tests can access them.**
 
 
-### Goal: specification fnames alone must fully describe the expected behavior.
-
-**The single most important rule:** Reading *only* the specification fnames — from namespace through nested classes to the method's sname — must be enough to correctly implement the specified behavior. No one should need to read the test code to understand what is being specified. If you cannot implement the behavior from the fname alone, the fname is wrong.
-
-Those fnames are written in the fproj's [ubiquitous language](../universal/code-standards/007-ubiquitous-language.md) (DDD) — the *same* words the production code and domain use for each concept, never a test-only synonym. A spec that calls a `preview` a "tile" fractures the language exactly as a mis-named type does, and a renamed concept is not done until its specs speak the new word too (snames, folders, and locals).
-
-This means every sname must be **precise and concrete**, not vague or generic:
-- Bad: `returns_value_when_predicate_is_true` — What value? True about what? You can't implement anything from this.
-- Good: `returns_the_piped_value_when_the_predicate_passes` — Now you know exactly what to return and when.
-- Bad: `with_default_message` — Default message of what? Is something being passed?
-- Good: `called_with_only_a_predicate` — Now you know which overload is being specified.
-- Bad: `works_with_type_changing_transformations` — "works" says nothing.
-- Good: `supports_type_changing_transformations` — Clear capability statement.
-
-There is no rigid structural template to follow — no required AAA shape, no mandatory "Given/When/Then" vocabulary. Any sentence structure works as long as the result reads like a specification and the code is simple, clean, and actually ?does what the spec line says.
-
-Example spec lines:
-- `Specifications.Contracts.AssertionMethods.NotNull.Throws_when_argument_is.null_string`
-- `Specifications.UserAccounts.Registration.When_a_user_attempts_to_register.with_valid_data.registration_succeeds`
-- `Specifications.Sql.TeventStore.ReadOrder.Parsing.after_calling_ToString.and_converting_back_to_ReadOrder.the_value_is_identical_to_the_original_value`
-
-### How it works
-
-Specifications are organized using **namespaces/folders** and/or **nested classes**. 
-Each nested class inherits from its parent, and, often, each level's **constructor** performs that level's setup, building upon the parent's setup. 
-Note that there is no requirement that each level has a constructor, a `AssertionMethods.NotNull.Throws_when_called_with.null_string` where NotNull is the root of the nested classes is perfectly fine for specifying the behavior of a method and will probably have zero setup. 
-Specifications declared at a level assert the outcome of the accumulated context.
-
-### Complete example
+### The structure of a specification
 
 ```csharp
 using Compze.Must;
