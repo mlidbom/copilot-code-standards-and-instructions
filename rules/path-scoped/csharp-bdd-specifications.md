@@ -25,11 +25,8 @@ Specifications should verify that things **actually work correctly together**. T
 - No direct constructor calls to domain services — resolve services through the container.
 - Use or create base classes that handle setup/teardown and provide helper methods for resolving services, creating test data, and other common tasks. This keeps the specifications focused on the behavior being specified, not on the mechanics of setting up tests.
 
-**CRITICAL rules:**
 - **Resolve components from the DI container** Do not construct services directly or duplicate the wiring logic in tests.
 - **Don't make constructors, fields, or methods public just so tests can access them.**
-- **Don't duplicate initialization details in tests.** Manually wiring up a component's dependencies in a test is fragile: it breaks when we refactor internals even though the domain code is correct, and it silently diverges from the real wiring over time.
-
 
 
 ### Goal: specification fnames alone must fully describe the expected behavior.
@@ -46,7 +43,7 @@ This means every sname must be **precise and concrete**, not vague or generic:
 - Bad: `works_with_type_changing_transformations` — "works" says nothing.
 - Good: `supports_type_changing_transformations` — Clear capability statement.
 
-There is no rigid structural template to follow — no required AAA shape, no mandatory "Given/When/Then" vocabulary. Any sentence structure works as long as the result reads like a specification and the code is simple, clean, and actually does what the spec line says.
+There is no rigid structural template to follow — no required AAA shape, no mandatory "Given/When/Then" vocabulary. Any sentence structure works as long as the result reads like a specification and the code is simple, clean, and actually ?does what the spec line says.
 
 Example spec lines:
 - `Specifications.Contracts.AssertionMethods.NotNull.Throws_when_argument_is.null_string`
