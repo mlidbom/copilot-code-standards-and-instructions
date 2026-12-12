@@ -1,9 +1,6 @@
 # What all of this is for: the fproj's speed over months and years
 
-The user measures speed over the whole fproj, across months and years, not by a turn, a task or an hsession. In his
-words (2026-11-21): "I'm looking for global speed. The project as a whole over month and years. My experience tells me
-that happens through the most competent coders doing the best possible work at all times + relentless refactoring. Our
-whole process is set up around this belief."
+The user measures speed over the whole fproj, across months and years, not by a turn, a task or an hsession.
 
 Every rule here serves that. Where a rule's wording doesn't settle a case, this does:
 
