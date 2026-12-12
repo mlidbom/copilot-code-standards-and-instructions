@@ -11,6 +11,9 @@ not covered.
   - **csproj**: a C# sproj
   - **fproj**: full project: with its own repository capable of an independent release cadence and separate dev organization
   - **cfproj**: candidate fproj: could potentially be a fproj but lives in another fproj currently
+- software design
+  - **surface**: whatever shows a domain model to a human or a saigent, or lets them act on it, such as a UI, a command
+    line, an API, a tool's description or a log
 - specifications
   - **contract**: what an implementation of an abstraction promises; specifications check it
   - **specification**: the code that checks an implementation against what it promises
