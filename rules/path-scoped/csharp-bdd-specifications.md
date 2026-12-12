@@ -134,8 +134,3 @@ The fnames are the specification — they must precisely match reality:
 
 - Set up state in the **constructor** — not in a `[SetUp]` or separate method. In specifications, each nesting level's constructor adds its own context.
 - Async setup is the exception: tests that need it (e.g. `await Host.StartAsync()`) use the async lifecycle override the base class provides (`InitializeAsyncInternal()` in Compze's `UniversalTestBase`, or xUnit's `IAsyncLifetime`).
-
-## Async Specifications
-
-- Return `Task` or `async Task`.
-- Use `InvokingAsync()` for async exception assertions.
