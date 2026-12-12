@@ -53,3 +53,21 @@ didn't. What had been written for it, naming the argument's other forms, went on
   measured the wording before it; its core sentence, on what qualifies an sname, is unchanged.
 - **Whether the section keeps a saigent from raising a shared word that is a collision,** as in the add-on case. That
   case is rare, and the answer is a sentence: say which fname fits both.
+
+## What is behind the section "Every surface presents the model as is without distortion"
+
+**2026-12-12, in Cloyt.** A piece of work records the aigent it is given to, its assignee. The tree in the UI placed
+each aigent by the folder its process ran in, so a restart in another folder showed an assignee as gone from its piece,
+while the piece still recorded it. The model also let one aigent be the assignee of several pieces, and the tree had
+one row for each aigent. The user: "Where an aigent turns up in the tree should always be determined by the domain,
+taggregate, data, not guesses based on operating system paths we happen to find." And, asked whether the tree should
+show one piece for each aigent though the model allows several: "If that is what the domain currently says, that is what
+the UI should do. That is a basic rule of ubiquitous language and DDD design which we adhere to. If the code says one
+thing and the UI another, one is lying and the confusion will cause problems."
+
+- **The wording is the user's,** with three changes he agreed to. His "they never hide it or distort it" became "a part
+  of it or all of it, and never distort it": "never hide" can be read as "every surface shows the whole model", which no
+  list or summary does. The folder a process runs in stayed as the one concrete case of "something else". "None works".
+- **Left out on purpose:** that a contradiction found outside the model, such as a path that isn't where the model
+  says, is a bug to throw on. The standard on defensive coding covers it.
+- **Not tested** in real use.

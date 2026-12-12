@@ -16,9 +16,9 @@
 
 ## surface
 
-- **The need (2026-12-12):** a section proposed for `code-standards/007-ubiquitous-language.md`, that everything
-  showing the domain model says what the model says, needed one word for all that shows it. The standards had none.
-  cloyt-architect (Fable 5.2) proposed "surface".
+- **The need (2026-12-12):** the section "Every surface presents the model as is without distortion" of
+  `code-standards/007-ubiquitous-language.md` needed one word for all that shows a domain model. The standards had
+  none. cloyt-architect (Fable 5.2) proposed "surface".
 - **His words**, on that proposal: "Please start a vocabulary document in the shared ainstructions repo and add surface
   there." This vocabulary existed, so the term went here.
 - **Untested:** whether an fproj uses the word for something else. Cloyt's `src/Surfaces` holds its UI, API and Peers,
