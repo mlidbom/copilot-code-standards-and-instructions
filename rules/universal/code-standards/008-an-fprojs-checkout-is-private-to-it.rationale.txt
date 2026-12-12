@@ -1,0 +1,20 @@
+# Why this standard exists
+
+2026-12-12, found while Cloyt's development scripts moved from `src` to `scripts`: fprojs ran and named files in each
+other's checkouts. Compze.DbPool imported MachineStalls' `src/Threadripper.psm1` by its full path and called one of Cloyt's
+scripts at a path long gone; a user-level skill told every fproj's aigents to run Cloyt's threadripper scripts by path;
+Cloyt's own hook imported Compze's `DevScripts/Compze.psm1`; documents and comments in other fprojs named Cloyt's
+scripts. cloyt-architect, on Fable 5.2, had the list in hand and proposed rewording the paths.
+
+Magnus (topic 8df36827011145eabf728ed187b705bb): "**No fprjoj EVER reaches into the scripts of another fprojs checkout
+to do ANYTHING**", and on the documents: "This also changes. How in the frigging world do these projects end up caring
+about the internal development process scripts of cloyt?????"
+
+The wording is the one he approved, and he asked that the rule's file hold it and nothing else: "Use that exact
+formulation in a file of its own please. That is all in the file." Two sentences of the draft, that the others use what
+is published by its name, and that what is not published is put to the owner, are left out on that word.
+
+What belongs to no fproj, such as scripts for one machine or the local environment, is not covered here: he said so the
+same day ("a local development enviroment tool, not something that belongs to any fproj").
+
+Not yet seen in real use.
