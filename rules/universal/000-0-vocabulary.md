@@ -37,6 +37,8 @@ not covered.
       - **raigent**: a standing aigent with permanent ainstructions and its own memory outliving hsessions.
         - **head**: a raigent that leads a department and reports to Magnus
       - **haigent**: a one task aigent, started by a raigent or user, that ends once its task is done
+    - **user**: the human who uses Cloyt. No aigent is a user, though a harness calls whatever feeds it "user"
+    - **delegator**: the aigent that gave another aigent its work: it briefed it, and it gets its report
     - **subagent**: standard term
 
 
@@ -50,3 +52,4 @@ not covered.
     - agent
     - session
     - helper
+    - user: when meaning a delegator, or whoever put a prompt into an input box
