@@ -14,8 +14,14 @@ not covered.
 - software design
   - **surface**: whatever shows a domain model to a human or a saigent, or lets them act on it, such as a UI, a command
     line, an API, a tool's description or a log
+  - **port**: the interfaces an application defines at its boundary, which every adapter of it implements together
+    - **driven port**: what the application needs from outside, such as `AgentHarnesses`
+    - **driving port**: what the application offers, such as a tapi
+  - **adapter**: an implementation of a port; a double is one too
+  - **ACL**: anticorruption layer: the sprojs that hide a dependency whose API is no good for our code, which then
+    never uses it directly
+  - **bux**: an sproj of beautifying, simplifying extensions for another library, used beside it; marked BX
 - specifications
-  - **contract**: what an implementation of an abstraction promises; specifications check it
   - **specification**: the code that checks an implementation against what it promises
   - **fact**: one check of one aspect of an implementation, within a specification
 - tessaging and typermedia, whose other t-words Compze's documentation defines
@@ -46,7 +52,7 @@ not covered.
 ## banned terms, use of the disambiguated term is required:
   - name: when talking about anything that has a symbol anywhere in code
   - project: whenever talking about our csproj files or repositories/projects
-  - contract: when meaning a specification, or the specifications of a contract
+  - contract: when a port, a specification or an interface's types say it
   - claim: when meaning a fact or an assertion
   - when talking about AI
     - agent
