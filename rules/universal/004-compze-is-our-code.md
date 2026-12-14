@@ -13,13 +13,13 @@ refactoring, a fix or an addition in that repository's own code triggers a recom
   base class library offers, if only by reading better; and it's something we'd publish to the world. Having nothing
   about this repository in it isn't enough: Compze isn't the home for everything general-purpose. A need that is
   unusual, however general its code, belongs in a helper sproj or namespace of the repository that has it; that holds
-  for SystemCE too (the user, 2026-11-26: "unusual needs are probably not it").
+  for SystemBX too (the user, 2026-11-26: "unusual needs are probably not it").
 
 ## How to recommend it
 
 - **Recommend what Compze would offer every consumer, not what is most convenient for the code in front of you.** When
   the need comes from how this repository's code is shaped, say so, and weigh a refactoring here against the change to
-  Compze. Compze.Internals.SystemCE, Compze's set of small independent conveniences, is the exception: one that reads
+  Compze. Compze.Internals.SystemBX, Compze's set of small independent conveniences, is the exception: one that reads
   better than what the BCL offers is welcome there.
 - **Prominently: a topic of its own for each wish,** saying what to change in Compze, why, and what you did here in
   the meantime. Never one buried in a document, nor several in one topic.
