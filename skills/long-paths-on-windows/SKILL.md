@@ -31,7 +31,7 @@ With both settings on, .NET reads and writes files at any length. What still fai
 
 | What fails | Whose limit | What works |
 |---|---|---|
-| A program at a path of 260 characters or more doesn't start | Windows starts it only if the starter declares long-path support in its manifest, `longPathAware`, and names the program to `CreateProcessW` as the application name. .NET's `Process.Start` gives it only in the command line, until .NET 12. | Every program the fproj builds declares it: `cfprojs/LongPathSupportOfEveryProgram.targets`. Starts go through code that names the program: `ProgramNamedToWindows` and `ProcessToCreate`, in `cfprojs/WindowsFacilities`. |
+| A program at a path of 260 characters or more doesn't start | Windows starts it only if the starter declares long-path support in its manifest, `longPathAware`, and names the program to `CreateProcessW` as the application name. .NET's `Process.Start` gives it only in the command line, until .NET 12. | Every program the fproj builds declares it: `cfprojs/LongPathSupportOfEveryProgram.targets`. Starts go through code that names the program: `ProgramNamedToWindows` and `ProcessToCreate`, in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation`. |
 | A process's working folder is too long | Windows: 258 characters, and nothing lifts it | Work in a short folder and pass the long path as an argument. For what runs in the background: `FolderThatMeansNothing`, in `cfprojs/OperatingSystems`. |
 | `dotnet test` fails in a deep bin folder | Microsoft's test host and xUnit's runner start programs through `Process.Start`: a program's path of at most 259 | Run a copy of the build in a short folder inside the checkout: `FolderOfTheCopiesOfTheBuildForRuns.targets`. |
 | LibGit2Sharp refuses a repository | libgit2: a git folder's path of at most 191, by design | A short root for the repository and its worktrees. Refuse a new worktree whose git folder would pass it, before anything is made. |
@@ -64,7 +64,7 @@ Every limit above counts the characters before a name as well as the name. So:
 ## 5. An error on a path says three things
 
 Which limit was met and whose it is, that no name is to be shortened, and what to do instead. Write errors of your own
-that way, as `WorkingFolderTooLongForWindowsException` in `cfprojs/WindowsFacilities` does.
+that way, as `WorkingFolderTooLongForWindowsException` in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation` does.
 
 ## When nothing here fits
 
