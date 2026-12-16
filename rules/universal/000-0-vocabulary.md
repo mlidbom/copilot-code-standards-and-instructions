@@ -21,6 +21,8 @@ not covered.
   - **ACL**: anticorruption layer: the sprojs that hide a dependency whose API is no good for our code, which then
     never uses it directly
   - **bux**: an sproj of beautifying, simplifying extensions for another library, used beside it; marked BX
+  - **tux**: testing extensions for another library, used by specifications beside it, in an sproj or namespace that
+    mirrors the library's namespaces; marked TX, as `CompzeTX.TessagingTX.TypermediaTX.RemotableTypermediaNavigatorTX`
 - specifications
   - **specification**: the code that checks an implementation against what it promises
   - **fact**: one check of one aspect of an implementation, within a specification
