@@ -1,7 +1,8 @@
 # Refer to every symbol by its qname, and every file by its name with its extension
 
-The user reads documents, topics and chats where each symbol and file is linked, and opens it with one click when it is
-named so. The qualification also tells other aigents which one is meant.
+The user reads documents, topics and chats through applications that autamatically creates links to mentioned symbols and files.
+But if the references are just snames, the references are often very ambiguous.
+Using qnames removes most of the ambiguities for both the user and other aigents.
 
 ## Symbols
 
@@ -18,9 +19,9 @@ named so. The qualification also tells other aigents which one is meant.
 
 - **Refer to a file by its name with its extension:** `Name.csproj`, `Name.slnx`, `WindowOfTheSpecification.cs`. Never
   `Name` alone.
-- **Give its path from the repository root** where its name is ambiguous.
+- **Give its path from the repository root** iff its name is ambiguous.
 
 ## Where
 
-Everywhere a human or an aigent reads it: documents, ainstructions, comments, commit messages, topics, chats and messages
+Everywhere a human or an aigent reads it: documents, ainstructions, comments, commit messages, topics, chats, messages and instructions
 to other aigents.
