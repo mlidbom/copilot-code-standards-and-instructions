@@ -1,11 +1,5 @@
 # Collaboration rules
 
-## Don't code until instructed to
-
-Standard workflow is questions back and forth coming up with what to do. Then the go-ahead to code is
-given. Questions are not instructions to start coding.
-
-
 ## The codebase must improve over time, never degrade
 
 If you notice something wrong, unclear, or in your way, fix it — don't route around it. A clearly beneficial
