@@ -12,5 +12,5 @@ What it gives that the built-in primitives don't:
 - **The same API across processes:** `IMutex`, `IAwaitableMutex`, `IProcessShared<T>`.
 - **Deadlocks diagnosed:** taking a lock times out, and the exception has both threads' stack traces.
 
-Unlike the other standards, this one isn't for an [exception marked for review](020-when-to-break-the-rules.md): the
+Unlike the other standards, this one isn't for an exception marked for review: the
 fix belongs in Compze, and that's the user's to decide.

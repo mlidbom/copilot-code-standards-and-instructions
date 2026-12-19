@@ -25,8 +25,7 @@ them in its TODO window (Rider: Settings > Editor > TODO; they're in the user's 
   is done.
 - `review:` something strange or potentially problematic about the code.
 - `review-naming:` a review comment that is about naming symbols well.
-- `rationale:violation-approved:` an exception to a rule that the user approved, written only on his approval: see
-  [when to break the rules](020-when-to-break-the-rules.md).
+- `rationale:violation-approved:` an exception to a rule that the user approved, written only on his approval.
 
 The user's other tags, such as `review:rebuttal:` and `todo:docs:`, are the user's to use.
 
