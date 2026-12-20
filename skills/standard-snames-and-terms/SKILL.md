@@ -33,6 +33,9 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `Exceptions.EndpointNotReadyWithinPatienceException` | `EndpointNotReadyException` |
 | `McpServer.SurroundingsOfTheTopicsServer` | `TopicsServerDependencies` |
 | `StageOfAnAigentStart`, `OutcomeOfAnAigentStart` | `AigentStartStage`, `AigentStartOutcome` |
+| `MemoryImageStateStore.TaggregateOfAFile`, the class and id of the taggregate a file holds | `TaggregateFileIdentity` |
+| `MemoryImageStateStore.ChangesFoundInStorage` | `StorageChanges` |
+| `Testing.IFileSystemInMemory` | `IInMemoryFileSystem` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -47,6 +50,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITommandHandlingAttempt.RecordAtOnce(record)` | `CommitRecord(record)` |
 | `IRetryPolicy<TTommand>.AfterFailure(tommand, failedAttempt)`, which returns the decision | `Decide(tommand, failedAttempt)` |
 | `TestingEndpointHost.AwaitFatalStopOfAsync(endpoint)` | `AwaitFatalStopAsync(endpoint)` |
+| `ITaggregateTables.RunHoldingTheTablesAsync(purpose, waitingAtMost, batch)` | `RunWithTablesLockedAsync(purpose, timeout, batch)` |
+| `ITaggregateJsonFiles.TaggregateFromFileText(taggregateClass, text)` | `DeserializeTaggregate(taggregateClass, text)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -62,6 +67,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITaggregateJsonFiles.PathOf` | `GetPath` |
 | `ITaggregateJsonFiles.TaggregateWhoseFileIs` | `FindTaggregate` |
 | `ITaggregateStoreBulkReader.ReferencesToAll` | `GetAllReferences` |
+| `ITaggregateJsonFiles.FileTextOf(taggregate)` | `GetFileText(taggregate)` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
@@ -74,6 +80,10 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `EndpointBuilder.TransportProtocol(registerProtocol)`, a bare noun | `ConfigureTransport(registerTransport)` |
 | `ExactlyOnceEndpointBuilder.RetryPolicy(policy)` | `UseRetryPolicy(policy)` |
 | `EndpointBuilder.HandlerAvailabilityTimeout(timeout)` | `SetHandlerAvailabilityTimeout(timeout)` |
+| `MemoryImageStateStoreBuilder.WaitingForAnotherMemoryImageToReleaseTheStorage(atMost)` | `WaitForStorageRelease(timeout)` |
+| `TaggregateFilesBuilder.FolderOf<TTaggregate>(name)` | `UseFolder<TTaggregate>(name)` |
+| `TaggregateFilesBuilder.StartingFromAMemoryPackCache()` | `UseMemoryPackCache()` |
+| `TaggregateFilesBuilderTestingCE.OnAFileSystemInMemory()` | `UseInMemoryFileSystem()` |
 
 **A callback is registered with `On…`.**
 
@@ -109,6 +119,9 @@ rebuilt as a noun or a verb.
 | `ProtocolVersionMismatchException.TheEndpointSpeaks`, `ThisProcessSpeaks` | `EndpointProtocolVersion`, `LocalProtocolVersion` |
 | `HandlingOrder.AsAdmitted`, `HandlingOrder.None` | `Ordered`, `Unordered` |
 | The parameters `asEachClientConnects`, `listenOn`, `orderingPartitionOf` | `onClientConnected`, `listenAddress`, `partitioner` |
+| The parameters `folderWith`, `keysOf`, functions that return the folder and the keys | `getFolder`, `getKeys` |
+| `LoadOnThreads(int atMost)` | `LoadOnThreads(int maxThreads)` |
+| `LoadFromStorage(Action? changeTheStorageFirst)`, an action that runs before the load | `LoadFromStorage(Action? beforeLoad)` |
 | `ITypeMapCE.AssembliesOfItsTypes()`, an extension method | `ITypeMap.Assemblies` |
 | `TommandExecutionPolicy.MaximumConcurrentTries` | `MaximumConcurrentHandlingAttempts` |
 | `Coordinator.Line`, `Coordinator.WorkAwaitingItsTime` | `ReadyQueue`, `DelayedWorkQueue` |
@@ -195,6 +208,10 @@ In a sentence:
 - **The tueries of a typermedia resource, which are nouns:** each is a link that a navigator follows, not a call that
   fetches. `EndpointAdministration.FailedTessagesOf`, `FailedTessagesPage.Next`.
 - **`ForTevent`, `ForTommand` and `ForTuery` on the registrars,** which read as "register a handler for".
+- **A builder's declaration of a thing, named by that thing:** `MemoryImageStateStoreBuilder.Taggregate<TTaggregate>()`
+  and `Index(…)`, beside its options, which are verbs.
+- **A member named as its .NET counterpart has it:** `IInMemoryFileSystem.ReadAllText`, `WriteAllText` and
+  `GetLastWriteTimeUtc`, as `File`'s.
 - **A sname whose length is its warning:**
   `TeventStoreTestingExtensions.ListAllTeventsForTestingPurposesAbsolutelyNotUsableForARealTeventStoreOfAnySize`.
 - **`When_…` specification classes and their facts,** which are sentences.
