@@ -40,6 +40,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `Tevents.IGetSetTaggregateEntityTeventEntityId`, `Tevents.IGetTaggregateEntityTeventEntityId` | `ITeventEntityIdGetterSetter`, `ITeventEntityIdGetter` |
 | `TessageTypes.ICreateMyOwnResultTuery`, a tuery that creates its result where it is, with no call to an endpoint | `IResultCreatingTuery` |
 | `SystemBX.IFailuresReportedOncePerRun`, which reports a run of the same failure once | `IDeduplicatingFailureReporter` |
+| `ProcessLocks.AskingTake`, how a take that requested a handover ended | `HandoverTakeOutcome` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -63,6 +64,10 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IFailuresReportedOncePerRun.ARoundSucceeded()`, `Forget(thing)` | `ReportSuccess()`, `Reset(key)` |
 | `IAsyncLock.SetTimeToWaitForStackTrace(timeToWaitForStackTrace)` | `SetStackTraceFetchTimeout(timeout)` |
 | `TeventStoreRegistrar.TeventStoreForFlexibleTesting(migrations, declare)`, the one registration that takes migrations | `TeventStoreWithMigrations(getMigrations, declare)` |
+| `IDatabaseProcessLocks.TryTakeAskingItsHolderAsync`, which requests the holder to release the lock | `TryTakeWithHandoverAsync` |
+| `SessionScopedLock<T>.Holding(work)`, `IDatabaseProcessLocks.TryRunHoldingAsync(…, whileHeld, …)` | `RunWithLockHeld(work)`, `TryRunWithLockHeldAsync(…, work, …)` |
+| `IPoolableConnection.ThrowAwayItsSession()` | `DiscardSession()` |
+| `IPgSqlConnectionPool.APoolOfItsOwn(…)`, `ASessionScopedLock(…)`, instance methods that create | `CreateDedicatedPool(…)`, `CreateSessionScopedLock(…)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -83,6 +88,9 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITaggregateJsonFiles.FileTextOf(taggregate)` | `GetFileText(taggregate)` |
 | `ITaggregateStoreReader.Reference<TTaggregate>(id)` | `GetReference<TTaggregate>(id)` |
 | `SnapshotRoundTrip.DifferencesBetweenItAndItsCopy(taggregate, createEmpty)` | `FindDifferences(taggregate, createEmpty)` |
+| `IDatabaseProcessLocks.HolderOf(lockName)`, which reads the record of who last took the lock | `FindRecordedHolder(lockName)` |
+| `IDatabaseProcessLocks.WhoAsksForAsync(lockName)`, `TheirDatabase()` | `FindHandoverRequesterAsync(lockName)`, `GetDatabaseDescription()` |
+| `PooledDomainDatabase.NumberOfAnEndpointJoining(endpointId)`, whose first call assigns the number | `GetOrAssignEndpointNumber(endpointId)`: a plain `Get…` would hide the assignment |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
@@ -145,6 +153,8 @@ rebuilt as a noun or a verb.
 | `ProcessIdentity.OfCurrentProcess` | `ProcessIdentity.Current`, as .NET's `Thread.CurrentThread` |
 | The parameters `maxTries`, `theString`, `theTevent`, `assembliesOfTheStoredClasses` | `maxAttempts`, `singular`, `tevent`, `storedClassAssemblies` |
 | The parameters `reportAFailure`, `reportTheRecovery`, `runBeforeHandlers`, callbacks named as clauses | `onFailure`, `onRecovery`, `action` |
+| The parameters `onLostWhileHeld`, `takeTheLock`, `releaseTheLock` | `onLockLost`, `takeLock`, `releaseLock` |
+| `AskingTake.TimeItAsked`, a `TimeSpan` | `HandoverTakeOutcome.RequestDuration` |
 | `Why` | `Reason` |
 
 ## A sname that looks conventional and tells less
