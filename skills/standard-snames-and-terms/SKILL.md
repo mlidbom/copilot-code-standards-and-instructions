@@ -244,12 +244,12 @@ In a sentence:
 
 - **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
   taggregate as its store holds it, `…Reader` and `…Updater` for a taggregate's read and write sides.
-- **A factory method on an interface is `New`,** as `IMonitor.New()`, `IAsyncLock.New(timeout)` and `IThreadGate.NewClosed(timeout)`:
-  the interface hides which class it creates. A value's id is `New()` too: `EntityId.New()`.
-- **Any other factory method** is `From…`, `Create` or `Parse`, not `Of` or `In` alone: `ReadinessTypes.These(types)` became
-  `From(types)`, `ReadinessTypes.InAssemblyContaining<T>()` became `FromAssemblyContaining<T>()`, and
-  `OrderingPartitionId.Named(name)` became `FromName(name)`, and `ISerializationSamples.In(folder, …)` became
-  `FromFolder(folder, …)`.
+- **A factory method on an interface that creates a new thing is `New`,** as `IMonitor.New()`, `IAsyncLock.New(timeout)` and
+  `IThreadGate.NewClosed(timeout)`: the interface hides which class it creates. A value's id is `New()` too: `EntityId.New()`.
+- **A factory method that gives what a source holds is `From…`,** on an interface or a class, and `Create` or `Parse`
+  elsewhere, not `Of` or `In` alone: `ReadinessTypes.These(types)` became `From(types)`,
+  `ReadinessTypes.InAssemblyContaining<T>()` became `FromAssemblyContaining<T>()`, `OrderingPartitionId.Named(name)` became
+  `FromName(name)`, and `ISerializationSamples.In(folder, …)` became `FromFolder(folder, …)`.
 - **New snames are spelled in American English.**
 - **`ReadOnly` is two words in a sname,** as in .NET's `IReadOnlyList`: `GetReadonlyCopyOfVersion` became
   `GetReadOnlyCopyOfVersion`. The user: "If .NET itself is unable to spell readonly, we do what .NET does".
