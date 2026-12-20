@@ -68,6 +68,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `SessionScopedLock<T>.Holding(work)`, `IDatabaseProcessLocks.TryRunHoldingAsync(…, whileHeld, …)` | `RunWithLockHeld(work)`, `TryRunWithLockHeldAsync(…, work, …)` |
 | `IPoolableConnection.ThrowAwayItsSession()` | `DiscardSession()` |
 | `IPgSqlConnectionPool.APoolOfItsOwn(…)`, `ASessionScopedLock(…)`, instance methods that create | `CreateDedicatedPool(…)`, `CreateSessionScopedLock(…)` |
+| `IStoredJson.WhatTheRewriteLost(type, stored, rewritten)`, which returns a line of text for each loss | `DescribeLosses(type, stored, rewritten)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -76,6 +77,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITypeMap.KeepsTheNameOf(type)` | `IsStableNamed(type)` |
 | `IMutableTeventDispatcher.Handles(tevent)`, `SelfGeneratingQueryModel.HandlesTevent(tevent)` | `CanHandle(tevent)`, `CanApplyTevent(tevent)` |
 | `TestEnv.PerformanceTestsAssertTheirTimings`, a property | `PerformanceTimingAssertionsEnabled` |
+| `StoredMember.HoldsAValue`, a property | `HasValue` |
 
 **A method that returns something is `Get…`, or `Find…` when it may find nothing.**
 
@@ -91,6 +93,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IDatabaseProcessLocks.HolderOf(lockName)`, which reads the record of who last took the lock | `FindRecordedHolder(lockName)` |
 | `IDatabaseProcessLocks.WhoAsksForAsync(lockName)`, `TheirDatabase()` | `FindHandoverRequesterAsync(lockName)`, `GetDatabaseDescription()` |
 | `PooledDomainDatabase.NumberOfAnEndpointJoining(endpointId)`, whose first call assigns the number | `GetOrAssignEndpointNumber(endpointId)`: a plain `Get…` would hide the assignment |
+| `IStoredJson.MembersIn(type, json)`, `SerializedDataVersions.VersionOf(assembly)` | `GetStoredMembers(type, json)`, `GetVersion(assembly)` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
@@ -124,6 +127,7 @@ rebuilt as a noun or a verb.
 | `MemoryImageStateStoreBuilder.StoredInTheDomainDatabase` | `StoreInDomainDatabase` |
 | `IFileSystemInMemory.RestartTheMachine` | `RestartMachine` |
 | `TestingEndpointHost.EnvironmentWithoutItsEndpointRegistry` | `EnvironmentWithoutEndpointRegistry` |
+| `TestDatabaseSchemas.SetUpByThePool`, `CreatedByTheirUsers`, an enum's two values | `CreatedByPool`, `CreatedByUsers` |
 
 **A property, a field or a parameter is a noun.**
 
@@ -155,6 +159,9 @@ rebuilt as a noun or a verb.
 | The parameters `reportAFailure`, `reportTheRecovery`, `runBeforeHandlers`, callbacks named as clauses | `onFailure`, `onRecovery`, `action` |
 | The parameters `onLostWhileHeld`, `takeTheLock`, `releaseTheLock` | `onLockLost`, `takeLock`, `releaseLock` |
 | `AskingTake.TimeItAsked`, a `TimeSpan` | `HandoverTakeOutcome.RequestDuration` |
+| `ISerializedDataMigration.From`, `To`, the versions a migration reads at and rewrites at | `SourceVersions`, `TargetVersions` |
+| `StoredMember.OfItsType`, the text `Namespace.Type.Member` | `FullName` |
+| The parameters `isAnAbsenceOfAValue`, `keyOf`, functions | `isNoneType`, `keySelector`, .NET's term |
 | `Why` | `Reason` |
 
 ## A sname that looks conventional and tells less
