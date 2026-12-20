@@ -41,6 +41,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `TessageTypes.ICreateMyOwnResultTuery`, a tuery that creates its result where it is, with no call to an endpoint | `IResultCreatingTuery` |
 | `SystemBX.IFailuresReportedOncePerRun`, which reports a run of the same failure once | `IDeduplicatingFailureReporter` |
 | `ProcessLocks.AskingTake`, how a take that requested a handover ended | `HandoverTakeOutcome` |
+| `Tasks.TaskAwaitableResumingOnTheThreadPool`, `Tasks.AsyncEnumerableResumingOnTheThreadPool<T>` | `ThreadPoolResumingTaskAwaitable`, `ThreadPoolResumingAsyncEnumerable<T>`, as .NET's `ConfiguredTaskAwaitable` |
+| `Exceptions.TakeLockTimeoutException`, `Exceptions.AwaitingConditionTimeoutException` | `LockTimeoutException`, `ConditionWaitTimeoutException` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -68,6 +70,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `SessionScopedLock<T>.Holding(work)`, `IDatabaseProcessLocks.TryRunHoldingAsync(…, whileHeld, …)` | `RunWithLockHeld(work)`, `TryRunWithLockHeldAsync(…, work, …)` |
 | `IPoolableConnection.ThrowAwayItsSession()` | `DiscardSession()` |
 | `IPgSqlConnectionPool.APoolOfItsOwn(…)`, `ASessionScopedLock(…)`, instance methods that create | `CreateDedicatedPool(…)`, `CreateSessionScopedLock(…)` |
+| `IProcessLockFamily.LockNamed(lockName)`, an instance method that creates | `CreateLock(lockName)`: in a lock library "get the lock" reads as acquiring it |
 | `IStoredJson.WhatTheRewriteLost(type, stored, rewritten)`, which returns a line of text for each loss | `DescribeLosses(type, stored, rewritten)` |
 | `IUnitOfWorkResolver.InTheAmbientTransaction(scopeResolver)`, which pairs the scope with the ambient transaction | `JoinAmbientTransaction(scopeResolver)` |
 | `UnitOfWorkId.TryReportAfterCommit(failure)` | `TryReportPostCommitFailure(failure)` |
@@ -100,6 +103,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IUnitOfWorkResolver.ThatBegan(transaction)`, null for a transaction no runner began | `FindManaging(transaction)` |
 | `ITypeIdInterner.InternedIdsOf(typeId)`, `LoadedInternedIdsOf(typeId)` | `GetInternedIds(typeId)`, `GetLoadedInternedIds(typeId)` |
 | `IInternerWriteSession.CurrentNameOf(typeId)`, null when there is no such type | `FindCurrentName(typeId)` |
+| `IProcessLock.LastHoldersDescription()`, null when no holder has written one | `FindLastHolderDescription()` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
