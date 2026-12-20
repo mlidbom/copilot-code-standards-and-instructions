@@ -36,6 +36,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `MemoryImageStateStore.TaggregateOfAFile`, the class and id of the taggregate a file holds | `TaggregateFileIdentity` |
 | `MemoryImageStateStore.ChangesFoundInStorage` | `StorageChanges` |
 | `Testing.IFileSystemInMemory` | `IInMemoryFileSystem` |
+| `Shared.SharedTomponentSlotInAnOwner`, a slot paired with one owner | `BoundSharedTomponentSlot` |
+| `Tevents.IGetSetTaggregateEntityTeventEntityId`, `Tevents.IGetTaggregateEntityTeventEntityId` | `ITeventEntityIdGetterSetter`, `ITeventEntityIdGetter` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -52,6 +54,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `TestingEndpointHost.AwaitFatalStopOfAsync(endpoint)` | `AwaitFatalStopAsync(endpoint)` |
 | `ITaggregateTables.RunHoldingTheTablesAsync(purpose, waitingAtMost, batch)` | `RunWithTablesLockedAsync(purpose, timeout, batch)` |
 | `ITaggregateJsonFiles.TaggregateFromFileText(taggregateClass, text)` | `DeserializeTaggregate(taggregateClass, text)` |
+| `SharedTomponentSlot.In(owner)`, which pairs the slot with an owner | `BindTo(owner)` |
+| `ITaggregateReferenceCE.StillPresent()`, on a sequence of references | `SelectExisting()`, a sequence operator as LINQ's `Select` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -68,6 +72,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITaggregateJsonFiles.TaggregateWhoseFileIs` | `FindTaggregate` |
 | `ITaggregateStoreBulkReader.ReferencesToAll` | `GetAllReferences` |
 | `ITaggregateJsonFiles.FileTextOf(taggregate)` | `GetFileText(taggregate)` |
+| `ITaggregateStoreReader.Reference<TTaggregate>(id)` | `GetReference<TTaggregate>(id)` |
+| `SnapshotRoundTrip.DifferencesBetweenItAndItsCopy(taggregate, createEmpty)` | `FindDifferences(taggregate, createEmpty)` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
@@ -122,6 +128,8 @@ rebuilt as a noun or a verb.
 | The parameters `folderWith`, `keysOf`, functions that return the folder and the keys | `getFolder`, `getKeys` |
 | `LoadOnThreads(int atMost)` | `LoadOnThreads(int maxThreads)` |
 | `LoadFromStorage(Action? changeTheStorageFirst)`, an action that runs before the load | `LoadFromStorage(Action? beforeLoad)` |
+| `ITaggregateReferenceCE.CurrentIfPresent`, an `Option` | `CurrentOrNone`, as .NET's `FirstOrDefault` |
+| `IGetTaggregateEntityTeventEntityId.GetId(tevent)` beside `SetEntityId(tevent, id)` | `GetEntityId(tevent)` |
 | `ITypeMapCE.AssembliesOfItsTypes()`, an extension method | `ITypeMap.Assemblies` |
 | `TommandExecutionPolicy.MaximumConcurrentTries` | `MaximumConcurrentHandlingAttempts` |
 | `Coordinator.Line`, `Coordinator.WorkAwaitingItsTime` | `ReadyQueue`, `DelayedWorkQueue` |
@@ -212,6 +220,7 @@ In a sentence:
   and `Index(…)`, beside its options, which are verbs.
 - **A member named as its .NET counterpart has it:** `IInMemoryFileSystem.ReadAllText`, `WriteAllText` and
   `GetLastWriteTimeUtc`, as `File`'s.
+- **A verb that says when it may be called:** `IEntityCollectionManager.AddByPublishing` and `AddWhileRestoring`.
 - **A sname whose length is its warning:**
   `TeventStoreTestingExtensions.ListAllTeventsForTestingPurposesAbsolutelyNotUsableForARealTeventStoreOfAnySize`.
 - **`When_…` specification classes and their facts,** which are sentences.
@@ -225,6 +234,8 @@ In a sentence:
   `From(types)`, `ReadinessTypes.InAssemblyContaining<T>()` became `FromAssemblyContaining<T>()`, and
   `OrderingPartitionId.Named(name)` became `FromName(name)`.
 - **New snames are spelled in American English.**
+- **`ReadOnly` is two words in a sname,** as in .NET's `IReadOnlyList`: `GetReadonlyCopyOfVersion` became
+  `GetReadOnlyCopyOfVersion`.
 - **A rename changes nothing that is stored or sent:** a SQL column, a JSON key, an enum member stored as text, a file's
   name. The stored spelling is a literal: `public const string Id = "Id"; //Not nameof so that code refactoring does not break storage`.
   Nor a literal that is compared with what an installed build wrote, such as a type's stored name in a SQL `LIKE`.
