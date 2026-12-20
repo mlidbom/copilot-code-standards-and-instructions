@@ -80,6 +80,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IMutableTeventDispatcher.Handles(tevent)`, `SelfGeneratingQueryModel.HandlesTevent(tevent)` | `CanHandle(tevent)`, `CanApplyTevent(tevent)` |
 | `TestEnv.PerformanceTestsAssertTheirTimings`, a property | `PerformanceTimingAssertionsEnabled` |
 | `StoredMember.HoldsAValue`, a property | `HasValue` |
+| `AssemblyTypeMapperAttribute.MapsEveryTypeThatCanBeAValue`, a property an assembly sets | `IsExhaustive`, C#'s word for covering every case |
 
 **A method that returns something is `Get…`, or `Find…` when it may find nothing.**
 
@@ -97,6 +98,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `PooledDomainDatabase.NumberOfAnEndpointJoining(endpointId)`, whose first call assigns the number | `GetOrAssignEndpointNumber(endpointId)`: a plain `Get…` would hide the assignment |
 | `IStoredJson.MembersIn(type, json)`, `SerializedDataVersions.VersionOf(assembly)` | `GetStoredMembers(type, json)`, `GetVersion(assembly)` |
 | `IUnitOfWorkResolver.ThatBegan(transaction)`, null for a transaction no runner began | `FindManaging(transaction)` |
+| `ITypeIdInterner.InternedIdsOf(typeId)`, `LoadedInternedIdsOf(typeId)` | `GetInternedIds(typeId)`, `GetLoadedInternedIds(typeId)` |
+| `IInternerWriteSession.CurrentNameOf(typeId)`, null when there is no such type | `FindCurrentName(typeId)` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
