@@ -38,6 +38,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `Testing.IFileSystemInMemory` | `IInMemoryFileSystem` |
 | `Shared.SharedTomponentSlotInAnOwner`, a slot paired with one owner | `BoundSharedTomponentSlot` |
 | `Tevents.IGetSetTaggregateEntityTeventEntityId`, `Tevents.IGetTaggregateEntityTeventEntityId` | `ITeventEntityIdGetterSetter`, `ITeventEntityIdGetter` |
+| `TessageTypes.ICreateMyOwnResultTuery`, a tuery that creates its result where it is, with no call to an endpoint | `IResultCreatingTuery` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -56,6 +57,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITaggregateJsonFiles.TaggregateFromFileText(taggregateClass, text)` | `DeserializeTaggregate(taggregateClass, text)` |
 | `SharedTomponentSlot.In(owner)`, which pairs the slot with an owner | `BindTo(owner)` |
 | `ITaggregateReferenceCE.StillPresent()`, on a sequence of references | `SelectExisting()`, a sequence operator as LINQ's `Select` |
+| `PublisherTeventCE.Tevents()`, on a sequence of wrappers | `SelectTevents()` |
+| `PublisherTevent.WrapperTypeMatchingAllWrappingsOf(teventType)`, which returns `IPublisherTevent<>` closed over the tevent type | `GetWrapperInterfaceType(teventType)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -221,6 +224,8 @@ In a sentence:
 - **A member named as its .NET counterpart has it:** `IInMemoryFileSystem.ReadAllText`, `WriteAllText` and
   `GetLastWriteTimeUtc`, as `File`'s.
 - **A verb that says when it may be called:** `IEntityCollectionManager.AddByPublishing` and `AddWhileRestoring`.
+- **A marker interface that states a rule about the type that implements it,** and reads as a sentence with that type as
+  its subject: `class RegisterUser : IMustBeSentTransactionally`.
 - **A sname whose length is its warning:**
   `TeventStoreTestingExtensions.ListAllTeventsForTestingPurposesAbsolutelyNotUsableForARealTeventStoreOfAnySize`.
 - **`When_…` specification classes and their facts,** which are sentences.
@@ -235,7 +240,7 @@ In a sentence:
   `OrderingPartitionId.Named(name)` became `FromName(name)`.
 - **New snames are spelled in American English.**
 - **`ReadOnly` is two words in a sname,** as in .NET's `IReadOnlyList`: `GetReadonlyCopyOfVersion` became
-  `GetReadOnlyCopyOfVersion`.
+  `GetReadOnlyCopyOfVersion`. The user: "If .NET itself is unable to spell readonly, we do what .NET does".
 - **A rename changes nothing that is stored or sent:** a SQL column, a JSON key, an enum member stored as text, a file's
   name. The stored spelling is a literal: `public const string Id = "Id"; //Not nameof so that code refactoring does not break storage`.
   Nor a literal that is compared with what an installed build wrote, such as a type's stored name in a SQL `LIKE`.
