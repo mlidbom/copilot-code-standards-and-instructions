@@ -25,6 +25,10 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `Waiting.MessagesWaitingForAnAigent` | `AigentMessageQueue` |
 | `Peers.IPeerMemory`, `Peers.RememberedPeer` | `IKnownPeers`, `KnownPeer` |
 | `Outbox.Forgetting`, the worker that deletes received tessages | `Outbox.Cleanup` |
+| `Typermedia.EndpointSpeaksAnotherProtocolVersionException` | `ProtocolVersionMismatchException` |
+| `Testing.IEndpointThatFailsItsConnections` | `IConnectionFailingEndpoint` |
+| `Administration.IAdministrationTeventsMayHaveBeenMissed` | `IAdministrationTeventsDropped` |
+| `HandlerRegistration.TessageHandlerRoster` | `TessageHandlerMap` |
 | `RemoteCallLifetime.HowItsTokenIsCancelled.OnAThreadOfItsOwn` | `TokenCancellationMode.DedicatedThread` |
 | `Exceptions.EndpointNotReadyWithinPatienceException` | `EndpointNotReadyException` |
 | `McpServer.SurroundingsOfTheTopicsServer` | `TopicsServerDependencies` |
@@ -40,6 +44,9 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `TestingEndpointHost.AwaitEndpointsHaveMetEachOtherAsync` | `AwaitEndpointsHaveDiscoveredEachOtherAsync` |
 | `HandledIn`, `AnsweredFrom`, for what carries out a tommand or a tuery | `Execute` |
 | `WhyItCannotBeATag` | `GetValidationError` |
+| `ITommandHandlingAttempt.RecordAtOnce(record)` | `CommitRecord(record)` |
+| `IRetryPolicy<TTommand>.AfterFailure(tommand, failedAttempt)`, which returns the decision | `Decide(tommand, failedAttempt)` |
+| `TestingEndpointHost.AwaitFatalStopOfAsync(endpoint)` | `AwaitFatalStopAsync(endpoint)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -64,6 +71,9 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `MemoryImageStateStoreBuilder.StoredInJsonFiles` | `StoreInJsonFiles` |
 | `MemoryImageStateStoreBuilder.LoadingOnThreads` | `LoadOnThreads` |
 | `TaggregateFilesBuilder.AcceptingNonAtomicCommitsWithADatabase` | `AllowNonAtomicCommitsWithDatabase` |
+| `EndpointBuilder.TransportProtocol(registerProtocol)`, a bare noun | `ConfigureTransport(registerTransport)` |
+| `ExactlyOnceEndpointBuilder.RetryPolicy(policy)` | `UseRetryPolicy(policy)` |
+| `EndpointBuilder.HandlerAvailabilityTimeout(timeout)` | `SetHandlerAvailabilityTimeout(timeout)` |
 
 **A callback is registered with `On…`.**
 
@@ -92,6 +102,13 @@ rebuilt as a noun or a verb.
 | `HandOverToSuccessorAsync(TimeSpan successorAnnouncesWithin)` | `HandOverToSuccessorAsync(TimeSpan successorAnnouncementTimeout)` |
 | `ITypeMap.TypesMappedToAGuidOfTheirOwn` | `MappedTypes` |
 | `ITypeMap.TypesOfTheAssembliesDeclaredStableNamed` | `StableNamedAssemblyTypes` |
+| `FailedTessage.FailingTime`, a `TimeSpan` | `FailingDuration` |
+| `TommandExecutionPolicy.CancelHandlingAttemptAfter` | `HandlingAttemptTimeout` |
+| `EndpointRegistryServer.ListensAt` | `Address` |
+| `EndpointDeclaration.PeersNotQueuedFor` | `UnqueuedPeers` |
+| `ProtocolVersionMismatchException.TheEndpointSpeaks`, `ThisProcessSpeaks` | `EndpointProtocolVersion`, `LocalProtocolVersion` |
+| `HandlingOrder.AsAdmitted`, `HandlingOrder.None` | `Ordered`, `Unordered` |
+| The parameters `asEachClientConnects`, `listenOn`, `orderingPartitionOf` | `onClientConnected`, `listenAddress`, `partitioner` |
 | `ITypeMapCE.AssembliesOfItsTypes()`, an extension method | `ITypeMap.Assemblies` |
 | `TommandExecutionPolicy.MaximumConcurrentTries` | `MaximumConcurrentHandlingAttempts` |
 | `Coordinator.Line`, `Coordinator.WorkAwaitingItsTime` | `ReadyQueue`, `DelayedWorkQueue` |
@@ -187,7 +204,9 @@ In a sentence:
 
 - **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
   taggregate as its store holds it, `…Reader` and `…Updater` for a taggregate's read and write sides.
-- **A factory method** is `From…`, `Create` or `Parse`, not `Of` or `In` alone.
+- **A factory method** is `From…`, `Create` or `Parse`, not `Of` or `In` alone: `ReadinessTypes.These(types)` became
+  `From(types)`, `ReadinessTypes.InAssemblyContaining<T>()` became `FromAssemblyContaining<T>()`, and
+  `OrderingPartitionId.Named(name)` became `FromName(name)`.
 - **New snames are spelled in American English.**
 - **A rename changes nothing that is stored or sent:** a SQL column, a JSON key, an enum member stored as text, a file's
   name. The stored spelling is a literal: `public const string Id = "Id"; //Not nameof so that code refactoring does not break storage`.
