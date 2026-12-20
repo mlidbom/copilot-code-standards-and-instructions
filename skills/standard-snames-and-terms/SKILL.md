@@ -43,6 +43,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ProcessLocks.AskingTake`, how a take that requested a handover ended | `HandoverTakeOutcome` |
 | `Tasks.TaskAwaitableResumingOnTheThreadPool`, `Tasks.AsyncEnumerableResumingOnTheThreadPool<T>` | `ThreadPoolResumingTaskAwaitable`, `ThreadPoolResumingAsyncEnumerable<T>`, as .NET's `ConfiguredTaskAwaitable` |
 | `Exceptions.TakeLockTimeoutException`, `Exceptions.AwaitingConditionTimeoutException` | `LockTimeoutException`, `ConditionWaitTimeoutException` |
+| `xUnitBDD.ScenarioOfTheClass`, the fixture that holds the scenario a class's facts share | `SharedScenario` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -74,6 +75,9 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IStoredJson.WhatTheRewriteLost(type, stored, rewritten)`, which returns a line of text for each loss | `DescribeLosses(type, stored, rewritten)` |
 | `IUnitOfWorkResolver.InTheAmbientTransaction(scopeResolver)`, which pairs the scope with the ambient transaction | `JoinAmbientTransaction(scopeResolver)` |
 | `UnitOfWorkId.TryReportAfterCommit(failure)` | `TryReportPostCommitFailure(failure)` |
+| `IReservedDatabase.SharedWithAnotherProcess()`, which gives the reservation for another process to join | `ShareReservation()` |
+| `ISharesOneScenario.Once(action)`, `Once(built)` | `RunOnce(action)`, `BuildOnce(build)` |
+| `AssertionPrimitive.RunAssertionThatANullValueFails(…)` | `RunAssertionRequiringValue(…)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -104,6 +108,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITypeIdInterner.InternedIdsOf(typeId)`, `LoadedInternedIdsOf(typeId)` | `GetInternedIds(typeId)`, `GetLoadedInternedIds(typeId)` |
 | `IInternerWriteSession.CurrentNameOf(typeId)`, null when there is no such type | `FindCurrentName(typeId)` |
 | `IProcessLock.LastHoldersDescription()`, null when no holder has written one | `FindLastHolderDescription()` |
+| `IDbPool.DatabaseFor(reservationName)`, which gives a handle and reserves nothing itself | `GetDatabase(reservationName)`, as `IMongoClient.GetDatabase` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
@@ -273,7 +278,8 @@ In a sentence:
 - **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
   taggregate as its store holds it, `…Reader` and `…Updater` for a taggregate's read and write sides.
 - **A factory method on an interface that creates a new thing is `New`,** as `IMonitor.New()`, `IAsyncLock.New(timeout)` and
-  `IThreadGate.NewClosed(timeout)`: the interface hides which class it creates. A value's id is `New()` too: `EntityId.New()`.
+  `IThreadGate.NewClosed(timeout)`: the interface hides which class it creates. `IDbPool.MsSql()` became `IDbPool.NewMsSql()`, and
+  `IMutex.Global(name)` became `IMutex.NewGlobal(name)`. A value's id is `New()` too: `EntityId.New()`.
 - **A factory method that gives what a source holds is `From…`,** on an interface or a class, and `Create` or `Parse`
   elsewhere, not `Of` or `In` alone: `ReadinessTypes.These(types)` became `From(types)`,
   `ReadinessTypes.InAssemblyContaining<T>()` became `FromAssemblyContaining<T>()`, `OrderingPartitionId.Named(name)` became
