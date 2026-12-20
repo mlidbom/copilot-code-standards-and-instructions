@@ -39,6 +39,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `Shared.SharedTomponentSlotInAnOwner`, a slot paired with one owner | `BoundSharedTomponentSlot` |
 | `Tevents.IGetSetTaggregateEntityTeventEntityId`, `Tevents.IGetTaggregateEntityTeventEntityId` | `ITeventEntityIdGetterSetter`, `ITeventEntityIdGetter` |
 | `TessageTypes.ICreateMyOwnResultTuery`, a tuery that creates its result where it is, with no call to an endpoint | `IResultCreatingTuery` |
+| `SystemBX.IFailuresReportedOncePerRun`, which reports a run of the same failure once | `IDeduplicatingFailureReporter` |
 
 **A method is a verb.** A query may be a noun.
 
@@ -59,12 +60,17 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `ITaggregateReferenceCE.StillPresent()`, on a sequence of references | `SelectExisting()`, a sequence operator as LINQ's `Select` |
 | `PublisherTeventCE.Tevents()`, on a sequence of wrappers | `SelectTevents()` |
 | `PublisherTevent.WrapperTypeMatchingAllWrappingsOf(teventType)`, which returns `IPublisherTevent<>` closed over the tevent type | `GetWrapperInterfaceType(teventType)` |
+| `IFailuresReportedOncePerRun.ARoundSucceeded()`, `Forget(thing)` | `ReportSuccess()`, `Reset(key)` |
+| `IAsyncLock.SetTimeToWaitForStackTrace(timeToWaitForStackTrace)` | `SetStackTraceFetchTimeout(timeout)` |
+| `TeventStoreRegistrar.TeventStoreForFlexibleTesting(migrations, declare)`, the one registration that takes migrations | `TeventStoreWithMigrations(getMigrations, declare)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
 | Before | After |
 |---|---|
 | `ITypeMap.KeepsTheNameOf(type)` | `IsStableNamed(type)` |
+| `IMutableTeventDispatcher.Handles(tevent)`, `SelfGeneratingQueryModel.HandlesTevent(tevent)` | `CanHandle(tevent)`, `CanApplyTevent(tevent)` |
+| `TestEnv.PerformanceTestsAssertTheirTimings`, a property | `PerformanceTimingAssertionsEnabled` |
 
 **A method that returns something is `Get…`, or `Find…` when it may find nothing.**
 
@@ -136,6 +142,9 @@ rebuilt as a noun or a verb.
 | `ITypeMapCE.AssembliesOfItsTypes()`, an extension method | `ITypeMap.Assemblies` |
 | `TommandExecutionPolicy.MaximumConcurrentTries` | `MaximumConcurrentHandlingAttempts` |
 | `Coordinator.Line`, `Coordinator.WorkAwaitingItsTime` | `ReadyQueue`, `DelayedWorkQueue` |
+| `ProcessIdentity.OfCurrentProcess` | `ProcessIdentity.Current`, as .NET's `Thread.CurrentThread` |
+| The parameters `maxTries`, `theString`, `theTevent`, `assembliesOfTheStoredClasses` | `maxAttempts`, `singular`, `tevent`, `storedClassAssemblies` |
+| The parameters `reportAFailure`, `reportTheRecovery`, `runBeforeHandlers`, callbacks named as clauses | `onFailure`, `onRecovery`, `action` |
 | `Why` | `Reason` |
 
 ## A sname that looks conventional and tells less
@@ -239,7 +248,8 @@ In a sentence:
   the interface hides which class it creates. A value's id is `New()` too: `EntityId.New()`.
 - **Any other factory method** is `From…`, `Create` or `Parse`, not `Of` or `In` alone: `ReadinessTypes.These(types)` became
   `From(types)`, `ReadinessTypes.InAssemblyContaining<T>()` became `FromAssemblyContaining<T>()`, and
-  `OrderingPartitionId.Named(name)` became `FromName(name)`.
+  `OrderingPartitionId.Named(name)` became `FromName(name)`, and `ISerializationSamples.In(folder, …)` became
+  `FromFolder(folder, …)`.
 - **New snames are spelled in American English.**
 - **`ReadOnly` is two words in a sname,** as in .NET's `IReadOnlyList`: `GetReadonlyCopyOfVersion` became
   `GetReadOnlyCopyOfVersion`. The user: "If .NET itself is unable to spell readonly, we do what .NET does".
