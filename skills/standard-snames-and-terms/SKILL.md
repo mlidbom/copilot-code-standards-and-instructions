@@ -88,6 +88,8 @@ rebuilt as a noun or a verb.
 |---|---|
 | `EndpointBuilder.HandlerAvailabilityPatience(patience)` | `HandlerAvailabilityTimeout(timeout)` |
 | `FailedTessage.FailedTries` | `FailedHandlingAttempts` |
+| `EnableProcessHandover(WaitTimeout waitingAtMost)` | `EnableProcessHandover(WaitTimeout timeout)` |
+| `HandOverToSuccessorAsync(TimeSpan successorAnnouncesWithin)` | `HandOverToSuccessorAsync(TimeSpan successorAnnouncementTimeout)` |
 | `ITypeMap.TypesMappedToAGuidOfTheirOwn` | `MappedTypes` |
 | `ITypeMap.TypesOfTheAssembliesDeclaredStableNamed` | `StableNamedAssemblyTypes` |
 | `ITypeMapCE.AssembliesOfItsTypes()`, an extension method | `ITypeMap.Assemblies` |
@@ -129,6 +131,7 @@ The new sname tells someone who has never used the thing at least as much as the
 | How long a wait may last | timeout | patience |
 | An argument is given to a call | pass | hand |
 | A resource is given up | release | let go of, give back |
+| One process takes over what another ran | handover, the noun. The verb is "hands over" | hand-over |
 | Looking at a state again and again | poll | look |
 | Messages or work wait their turn | queue, enqueue | line, waiting |
 | An endpoint has received another's advertisement | discover | meet |
