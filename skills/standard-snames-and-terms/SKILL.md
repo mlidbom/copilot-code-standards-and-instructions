@@ -69,6 +69,8 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IPoolableConnection.ThrowAwayItsSession()` | `DiscardSession()` |
 | `IPgSqlConnectionPool.APoolOfItsOwn(…)`, `ASessionScopedLock(…)`, instance methods that create | `CreateDedicatedPool(…)`, `CreateSessionScopedLock(…)` |
 | `IStoredJson.WhatTheRewriteLost(type, stored, rewritten)`, which returns a line of text for each loss | `DescribeLosses(type, stored, rewritten)` |
+| `IUnitOfWorkResolver.InTheAmbientTransaction(scopeResolver)`, which pairs the scope with the ambient transaction | `JoinAmbientTransaction(scopeResolver)` |
+| `UnitOfWorkId.TryReportAfterCommit(failure)` | `TryReportPostCommitFailure(failure)` |
 
 **A method that says yes or no is `Is…`, `Has…` or `Can…`.**
 
@@ -94,6 +96,7 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IDatabaseProcessLocks.WhoAsksForAsync(lockName)`, `TheirDatabase()` | `FindHandoverRequesterAsync(lockName)`, `GetDatabaseDescription()` |
 | `PooledDomainDatabase.NumberOfAnEndpointJoining(endpointId)`, whose first call assigns the number | `GetOrAssignEndpointNumber(endpointId)`: a plain `Get…` would hide the assignment |
 | `IStoredJson.MembersIn(type, json)`, `SerializedDataVersions.VersionOf(assembly)` | `GetStoredMembers(type, json)`, `GetVersion(assembly)` |
+| `IUnitOfWorkResolver.ThatBegan(transaction)`, null for a transaction no runner began | `FindManaging(transaction)` |
 
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
@@ -155,6 +158,7 @@ rebuilt as a noun or a verb.
 | `TommandExecutionPolicy.MaximumConcurrentTries` | `MaximumConcurrentHandlingAttempts` |
 | `Coordinator.Line`, `Coordinator.WorkAwaitingItsTime` | `ReadyQueue`, `DelayedWorkQueue` |
 | `ProcessIdentity.OfCurrentProcess` | `ProcessIdentity.Current`, as .NET's `Thread.CurrentThread` |
+| `UnitOfWorkId.OfTheAmbientTransaction()` | `UnitOfWorkId.Current`, a property, as .NET's `Transaction.Current` |
 | The parameters `maxTries`, `theString`, `theTevent`, `assembliesOfTheStoredClasses` | `maxAttempts`, `singular`, `tevent`, `storedClassAssemblies` |
 | The parameters `reportAFailure`, `reportTheRecovery`, `runBeforeHandlers`, callbacks named as clauses | `onFailure`, `onRecovery`, `action` |
 | The parameters `onLostWhileHeld`, `takeTheLock`, `releaseTheLock` | `onLockLost`, `takeLock`, `releaseLock` |
