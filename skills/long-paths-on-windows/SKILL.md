@@ -31,15 +31,15 @@ With both settings on, .NET reads and writes files at any length. What still fai
 
 | What fails | Whose limit | What works |
 |---|---|---|
-| A program at a path of 260 characters or more doesn't start | Windows starts it only if the starter declares long-path support in its manifest, `longPathAware`, and names the program to `CreateProcessW` as the application name. .NET's `Process.Start` gives it only in the command line, until .NET 12. | Every program the fproj builds declares it: `cfprojs/LongPathSupport.targets`. Starts go through code that names the program: `ProgramNamedToWindows` and `ProcessToCreate`, in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation`. |
-| A process's working folder is too long | Windows: 258 characters, and nothing lifts it | Work in a short folder and pass the long path as an argument. For what runs in the background: `FolderThatMeansNothing`, in `cfprojs/OperatingSystems`. |
+| A program at a path of 260 characters or more doesn't start | Windows starts it only if the starter declares long-path support in its manifest, `longPathAware`, and names the program to `CreateProcessW` as the application name. .NET's `Process.Start` gives it only in the command line, until .NET 12. | Every program the fproj builds declares it: `cfprojs/LongPathSupport.targets`. Starts go through code that names the program: `WindowsExecutableResolver` and `WindowsProcessCreationOptions`, in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation`. |
+| A process's working folder is too long | Windows: 258 characters, and nothing lifts it | Work in a short folder and pass the long path as an argument. For what runs in the background: `NeutralWorkingDirectory`, in `cfprojs/OperatingSystems`. |
 | `dotnet test` fails in a deep bin folder | Microsoft's test host and xUnit's runner start programs through `Process.Start`: a program's path of at most 259 | Run a copy of the build in a short folder inside the checkout: `RunBuildCopiesFolder.targets`. |
 | LibGit2Sharp refuses a repository | libgit2: a git folder's path of at most 191, by design | A short root for the repository and its worktrees. Refuse a new worktree whose git folder would pass it, before anything is made. |
 | `git worktree add` or `git status` fails | git: a folder over 215, a git folder of 252; without `core.longpaths`, no file checked out at 260 or more | `core.longpaths`, and a short root. |
 | `pwsh` starts no program at a path over 259 | PowerShell 7, in every release; no fix is planned | Start it through a program that declares long-path support: `LongPathProgramStarter.psm1`, in `C:\Dev\Cloyt\scripts\running-programs`. |
 | Python's `subprocess` doesn't start it | It names the program to Windows only when given `executable=` | Give it. |
 | A program given by its bare name isn't found, though it is on the PATH | Windows' own search refuses a name it finds at a path over 259 | Look the name up yourself, and name the full path. |
-| A tool refuses a path that begins `\\?\` | .NET's host adds that prefix to a program's own path of 260 characters or more | Cut it off where it enters: `FolderOfThisProgram`, in `cfprojs/WindowsFacilities`. |
+| A tool refuses a path that begins `\\?\` | .NET's host adds that prefix to a program's own path of 260 characters or more | Cut it off where it enters: `ProgramDirectory`, in `cfprojs/WindowsFacilities`. |
 | NCrunch misses tests, or reports OK with nothing built | NCrunch before 5.26 declares no long-path support in its .NET Framework programs | Update NCrunch to 5.26 or later, where long paths work in every IDE, the console tool, the MCP server and the grid node. |
 | One file's or folder's name passes 255 characters | NTFS | The one limit on a single name. A nested type's file may abbreviate its own name, never the type's. |
 
@@ -49,7 +49,7 @@ Every limit above counts the characters before a name as well as the name. So:
 
 - **The repository at `C:\Dev\<fproj>`, its worktrees in `C:\Dev\<fproj>.worktrees`.**
 - **A folder that code makes from a name at run time is bounded:** the name whole while it fits, else its beginning and a
-  few hexadecimal digits. `FolderNameMadeFromAName`, in `cfprojs/OperatingSystems`, keeps it to 40 characters.
+  few hexadecimal digits. `BoundedFolderName`, in `cfprojs/OperatingSystems`, keeps it to 40 characters.
 
 ## 4. What an fproj takes from Cloyt
 
@@ -64,7 +64,7 @@ Every limit above counts the characters before a name as well as the name. So:
 ## 5. An error on a path says three things
 
 Which limit was met and whose it is, that no name is to be shortened, and what to do instead. Write errors of your own
-that way, as `WorkingFolderTooLongForWindowsException` in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation` does.
+that way, as `WindowsWorkingFolderTooLongException` in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation` does.
 
 ## When nothing here fits
 
