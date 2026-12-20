@@ -31,12 +31,12 @@ With both settings on, .NET reads and writes files at any length. What still fai
 
 | What fails | Whose limit | What works |
 |---|---|---|
-| A program at a path of 260 characters or more doesn't start | Windows starts it only if the starter declares long-path support in its manifest, `longPathAware`, and names the program to `CreateProcessW` as the application name. .NET's `Process.Start` gives it only in the command line, until .NET 12. | Every program the fproj builds declares it: `cfprojs/LongPathSupport.targets`. Starts go through code that names the program: `ProgramNamedToWindows` and `ProcessToCreate`, in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation`. |
+| A program at a path of 260 characters or more doesn't start | Windows starts it only if the starter declares long-path support in its manifest, `longPathAware`, and names the program to `CreateProcessW` as the application name. .NET's `Process.Start` gives it only in the command line, until .NET 12. | Every program the fproj builds declares it: `cfprojs/LongPathSupportOfEveryProgram.targets`. Starts go through code that names the program: `ProgramNamedToWindows` and `ProcessToCreate`, in `cfprojs/OperatingSystems/OperatingSystems.Windows/Processes/Creation`. |
 | A process's working folder is too long | Windows: 258 characters, and nothing lifts it | Work in a short folder and pass the long path as an argument. For what runs in the background: `FolderThatMeansNothing`, in `cfprojs/OperatingSystems`. |
-| `dotnet test` fails in a deep bin folder | Microsoft's test host and xUnit's runner start programs through `Process.Start`: a program's path of at most 259 | Run a copy of the build in a short folder inside the checkout: `RunBuildCopiesFolder.targets`. |
+| `dotnet test` fails in a deep bin folder | Microsoft's test host and xUnit's runner start programs through `Process.Start`: a program's path of at most 259 | Run a copy of the build in a short folder inside the checkout: `FolderOfTheCopiesOfTheBuildForRuns.targets`. |
 | LibGit2Sharp refuses a repository | libgit2: a git folder's path of at most 191, by design | A short root for the repository and its worktrees. Refuse a new worktree whose git folder would pass it, before anything is made. |
 | `git worktree add` or `git status` fails | git: a folder over 215, a git folder of 252; without `core.longpaths`, no file checked out at 260 or more | `core.longpaths`, and a short root. |
-| `pwsh` starts no program at a path over 259 | PowerShell 7, in every release; no fix is planned | Start it through a program that declares long-path support: `LongPathProgramStarter.psm1`, in `C:\Dev\Cloyt\scripts\running-programs`. |
+| `pwsh` starts no program at a path over 259 | PowerShell 7, in every release; no fix is planned | Start it through a program that declares long-path support: `StartingProgramsAtAnyPath.psm1`, in `C:\Dev\Cloyt\scripts\running-programs`. |
 | Python's `subprocess` doesn't start it | It names the program to Windows only when given `executable=` | Give it. |
 | A program given by its bare name isn't found, though it is on the PATH | Windows' own search refuses a name it finds at a path over 259 | Look the name up yourself, and name the full path. |
 | A tool refuses a path that begins `\\?\` | .NET's host adds that prefix to a program's own path of 260 characters or more | Cut it off where it enters: `FolderOfThisProgram`, in `cfprojs/WindowsFacilities`. |
@@ -54,10 +54,10 @@ Every limit above counts the characters before a name as well as the name. So:
 ## 4. What an fproj takes from Cloyt
 
 - **Two build files, imported from the fproj's `Directory.Build.targets`:**
-  - `cfprojs/LongPathSupport.targets`, with `LongPathSupport.manifest` beside it: every
+  - `cfprojs/LongPathSupportOfEveryProgram.targets`, with `LongPathSupportOfEveryProgram.manifest` beside it: every
     program the fproj builds declares long-path support. A program with a manifest of its own fails its build until that
     manifest declares it.
-  - `cfprojs/LongPathSettings.targets`: the build stops on a machine where Windows' setting is off, and says the
+  - `cfprojs/LongPathsOfTheMachine.targets`: the build stops on a machine where Windows' setting is off, and says the
     command that turns it on. That may not suit a library other people build: the fproj's owner-rep decides.
 - **The rest only where the fproj meets its limit:** "What another fproj copies" in Cloyt's account lists each piece.
 
