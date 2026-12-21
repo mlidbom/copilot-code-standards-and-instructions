@@ -110,6 +110,21 @@ stays as it is. Every pair below is from Compze or Cloyt: the "before" was in th
 | `IProcessLock.LastHoldersDescription()`, null when no holder has written one | `FindLastHolderDescription()` |
 | `IDbPool.DatabaseFor(reservationName)`, which gives a handle and reserves nothing itself | `GetDatabase(reservationName)`, as `IMongoClient.GetDatabase` |
 
+**A tapi's types say their kind, and a tuery or tommand begins with its verb.** `Get…Tuery` returns one thing,
+`List…Tuery` several. The user, of `AccountTuery` beside `GetAccountDetailsTuery`, `GetAccountSummaryTuery` and
+`ListAccountSummariesTuery`: "Which of these do I assume when I see just AccountTuery?"
+
+| Before | After |
+|---|---|
+| `Documentation.AccountTuery` | `GetAccountTuery` |
+| `Documentation.RunningEditorsTuery` | `ListRunningEditorsTuery`, which returns a `RunningEditorsResource` |
+| `Documentation.RegisterAccount`, `Administration.RetryFailedTessage` | `RegisterAccountTommand`, `RetryFailedTessageTommand` |
+| `DocumentDbApi.TueryApi.TryGetDocument` | `TryGetDocumentTuery` |
+| `Administration.FailedTessage` | `FailedTessageResource` |
+| `Administration.FailedTessagesPage` | kept: a page is an alternative to a resource, not something to add `Resource` to |
+| `TeventStoreApi.TueryApi.TaggregateLink`, which gets a taggregate for update | `GetTaggregateForUpdateTuery`: a query against a store, not a link |
+| `Tueries.TaggregateLink`, `Tueries.EntityLink`, `Tueries.NewableResultLink` | kept: a link is a tuery that leads to one specific resource |
+
 **A builder's option is an imperative verb,** as .NET's builders have: `UseSqlServer`, `AddLogging`.
 
 | Before | After |
@@ -260,6 +275,7 @@ In a sentence:
 - **A tevent's nesting,** which reads as a sentence: `IAigentTevent.Running.Began.Resumed`.
 - **The tueries of a typermedia resource, which are nouns:** each is a link that a navigator follows, not a call that
   fetches. `EndpointAdministration.FailedTessagesOf`, `FailedTessagesPage.Next`.
+  Their types have the verb: `EditorsStartResource.RunningEditors` returns a `ListRunningEditorsTuery`.
 - **`ForTevent`, `ForTommand` and `ForTuery` on the registrars,** which read as "register a handler for".
 - **A builder's declaration of a thing, named by that thing:** `MemoryImageStateStoreBuilder.Taggregate<TTaggregate>()`
   and `Index(…)`, beside its options, which are verbs.
@@ -275,7 +291,7 @@ In a sentence:
 
 ## Our conventions
 
-- **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
+- **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` or `…Page` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
   taggregate as its store holds it, `…Reader` and `…Updater` for a taggregate's read and write sides.
 - **A class of extension members for a type of ours is `{TypeName}MI`, for mixin,** when its members are part of the
   type's main API and it is declared beside the type: `ITaggregateReferenceMI`, `IExactlyOnceTommandHandlerRegistrarMI`.
