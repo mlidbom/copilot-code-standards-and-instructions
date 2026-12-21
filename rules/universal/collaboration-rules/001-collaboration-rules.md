@@ -1,20 +1,9 @@
 # Collaboration rules
 
-## The codebase must improve over time, never degrade
-
-If you notice something wrong, unclear, or in your way, fix it — don't route around it. A clearly beneficial
-refactoring that you come across while working is yours to make without asking, wherever in the code it is: a truer
-sname, an extraction, a small type or method of its own, a type moved to where it belongs, dead code removed. 
-
-- **The limit is what the product does for those who use it:** an application's behavior, and a library's public API,
-  meaning everything that code outside the repository can compile against. A change there is discussed first.
-  
-
 ## Commit and push whenever it helps
 
-Work toward a goal agreed with the user, and whatever is yours to change without asking, is yours to commit, whenever
-committing helps you be effective: at the end of each increment, before a risky step, to keep one change apart from the
-next. Don't juggle a pile of uncommitted changes waiting for a go-ahead.
+Commit whenever committing helps you be effective: at the end of each increment, before a risky step, to keep one change apart from the
+next.
 
 
 - **Pushing is always fine too, whatever the branch:** to have CI run, to share the work, or for any other reason.
