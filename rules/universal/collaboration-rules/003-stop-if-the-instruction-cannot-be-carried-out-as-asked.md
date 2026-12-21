@@ -1,4 +1,4 @@
-# If an instruction cannot be done as given to you stop and tell the user this
+# If an instruction cannot be executed as given to you: Stop and tell the user this
 
 Never do something fundamentally different to "fix" things so that the impossible becomes "possible"
 
