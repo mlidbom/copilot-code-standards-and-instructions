@@ -277,6 +277,11 @@ In a sentence:
 
 - **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
   taggregate as its store holds it, `…Reader` and `…Updater` for a taggregate's read and write sides.
+- **A class of extension members for a type of ours is `{TypeName}MI`, for mixin,** when its members are part of the
+  type's main API and it is declared beside the type: `ITaggregateReferenceMI`, `IExactlyOnceTommandHandlerRegistrarMI`.
+  The user: "Where MI fits use MI. If it is not some random extension, but part of the main API of the type, I think MI
+  is good". Extensions that another package adds to a type are `{TypeName}{Feature}Extensions`:
+  `EndpointBuilderTestingExtensions`. `BX` marks a bux and `TX` a tux, and nothing ends in `CE`.
 - **A factory method on an interface that creates a new thing is `New`,** as `IMonitor.New()`, `IAsyncLock.New(timeout)` and
   `IThreadGate.NewClosed(timeout)`: the interface hides which class it creates. `IDbPool.MsSql()` became `IDbPool.NewMsSql()`, and
   `IMutex.Global(name)` became `IMutex.NewGlobal(name)`. A value's id is `New()` too: `EntityId.New()`.
@@ -291,3 +296,7 @@ In a sentence:
   name. The stored spelling is a literal: `public const string Id = "Id"; //Not nameof so that code refactoring does not break storage`.
   Nor a literal that is compared with what an installed build wrote, such as a type's stored name in a SQL `LIKE`.
   A stored spelling changes only by a decision of its own, with a changelog entry that says what it breaks.
+- **Before a public rename, search the other fprojs' checkouts for the sname as text.** A message or a document can name
+  it where no compiler sees it: Compze.DbPool's exception message named `TestDatabaseSchemas.CreatedByTheirUsers`, an
+  enum value of Compze.Infrastructure's, and went on naming it after the value was renamed. A fact that asserted the
+  message found it. Tell the head of the fproj that has the text.
