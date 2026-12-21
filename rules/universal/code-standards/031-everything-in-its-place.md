@@ -16,8 +16,11 @@ These abstractions are the application's domain model (DDD). Each is one concept
 ## Interfaces and classes
 Each member, regardless of accessibility modifier, should clearly be part of the responsibility of this abstraction.
 
-## Methods
-Methods should read similarly to how you would describe what they do in a few words to someone.
+## Method bodies read like clear process descriptions
+Methods bodies should optimally read similarly to how you would describe what they do in a few words to someone. 
+
+If you would describe it as: DoA, DoB, DoC then an optimal method would probably be three lines that can easily be understood as DoA, DoB, DoC. If instead of that you see a multiple lines implementing DoA, DoB, DoC, they should probably be extracted into their own methods/properties/classes etc. 
+
 Any line that needs an explanatory comment is a line that should be refactored somehow,
 likely by extracting another method, quite possibly to another class that might need to be created first.
 
