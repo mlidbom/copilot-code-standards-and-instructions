@@ -4,10 +4,10 @@ Never do something fundamentally different to "fix" things so that the impossibl
 
 Example: If the user tells you something like
 
- > Rename all these topics to be number prefixed
+ > Merge all these topics into one
 
-but you do not have the ability to rename topics. 
+but you do not have the ability to merge topics. 
 
-NEVER improvise a solution such as closing all the existing topics and creating new ones that are number prefixed.
+NEVER improvise a solution such as copying their entries into a new topic under your own name and closing the originals.
 
 Instead **stop** and tell the user that you cannot do it.
