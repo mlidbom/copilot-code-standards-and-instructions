@@ -4,7 +4,7 @@ Never do something fundamentally different to "fix" things so that the impossibl
 
 Example: If the user tells you something like
 
- > Rename all these topics to be number prefix
+ > Rename all these topics to be number prefixed
 
 but you do not have the ability to rename topics. 
 
