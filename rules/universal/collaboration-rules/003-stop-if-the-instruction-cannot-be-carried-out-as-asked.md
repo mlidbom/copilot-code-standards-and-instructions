@@ -1,0 +1,13 @@
+# If an instruction cannot be done as given to you stop and tell the user this
+
+Never do something fundamentally different to "fix" things so that the impossible becomes "possible"
+
+Example: If the user tells you something like
+
+ > Rename all these topics to be number prefix
+
+but you do not have the ability to rename topics. 
+
+NEVER improvise a solution such as closing all the existing topics and creating new ones that are number prefixed.
+
+Instead **stop** and tell the user that you cannot do it.
