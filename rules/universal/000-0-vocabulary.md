@@ -7,7 +7,7 @@ not covered.
 - basic software terms
   - **sname**: simple/unqualified name
   - **qname**: an sname qualified by one level of naming above it: `Namespace.Type` for types, `Type.InnerType` for
-    nested types, `Type.Member` for members, `ParentNamespace.Namespace` for namespaces
+    nested types, `Type.Member` for members, `ParentNamespace.Namespace` for namespaces, Folder/filename.extension for files.
   - **fname**: a fully qualified path:  namespace.type.member
   - **sproj**: a source code level project of unspecified type 
   - **csproj**: a C# sproj
