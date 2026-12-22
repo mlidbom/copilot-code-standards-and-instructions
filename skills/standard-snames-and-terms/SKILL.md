@@ -291,7 +291,7 @@ In a sentence:
 
 ## Our conventions
 
-- **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` or `…Page` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
+- **Suffixes:** `…Tommand`, `…Tuery`, `…Resource` for what a tapi's tuery returns, `…TestDouble`, `…Snapshot` for a
   taggregate as its store holds it, `…Reader` and `…Updater` for a taggregate's read and write sides.
 - **A class of extension members for a type of ours is `{TypeName}MI`, for mixin,** when its members are part of the
   type's main API and it is declared beside the type: `ITaggregateReferenceMI`, `IExactlyOnceTommandHandlerRegistrarMI`.
