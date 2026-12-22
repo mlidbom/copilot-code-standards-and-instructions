@@ -25,3 +25,13 @@ Only a comment that **ends** with a literal imperative is an instruction to star
 > ....
 >
 > Ok. Go Ahead.  |  Go! | Do it :)
+
+
+
+A confirmation that a design or idea looks good to the user is not a go:
+
+None of these is a go:
+
+- LGTM
+- OK
+- Sounds good
