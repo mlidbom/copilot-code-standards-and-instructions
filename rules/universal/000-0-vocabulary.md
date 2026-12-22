@@ -8,7 +8,7 @@ not covered.
   - **sname**: simple/unqualified name
   - **qname**: an sname qualified by one level of naming above it: `Namespace.Type` for types, `Type.InnerType` for
     nested types, `Type.Member` for members, `ParentNamespace.Namespace` for namespaces, Folder/filename.extension for files.
-  - **fname**: a fully qualified path:  namespace.type.member
+  - **fname**: a fully qualified path:  namespace.type.member, the absolute path to a file.
   - **sproj**: a source code level project of unspecified type 
   - **csproj**: a C# sproj
   - **fproj**: full project: with its own repository capable of an independent release cadence and separate dev organization
