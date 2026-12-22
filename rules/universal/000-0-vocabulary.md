@@ -43,7 +43,7 @@ not covered.
     - **hprocess**: the process running an hsession
     - **hsession**: Claude Code's session, Codex's thread etc
     - **saigent**: the standard meaning of agent: any LLM that a harness runs
-    - **psaigent**: a saigent with an id that its starter gives it, which stays the same through its clears and resumes
+    - **psaigent**: a persistent saigent with an id that its starter gives it, which stays the same through its clears and resumes
     - **aigent**: a psaigent member of the organisation, started by Cloyt: can communicate with aigents and the user.
       A saigent started any other way, such as a `claude` typed in a terminal, is never an aigent, and Cloyt records
       nothing of it.
