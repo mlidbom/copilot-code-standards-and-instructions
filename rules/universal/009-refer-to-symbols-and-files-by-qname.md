@@ -1,4 +1,4 @@
-# Refer to every symbol by its qname, and every file by its name with its extension
+# Refer to every symbol and file by its qname
 
 The user reads documents, topics and chats through applications that autamatically creates links to mentioned symbols and files.
 But if the references are just snames, the references are often very ambiguous.
