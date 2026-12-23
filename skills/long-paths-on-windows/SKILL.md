@@ -47,7 +47,7 @@ With both settings on, .NET reads and writes files at any length. What still fai
 
 Every limit above counts the characters before a name as well as the name. So:
 
-- **The repository at `C:\Dev\<repository>`, its worktrees in `C:\Dev\worktrees\<repository>`,** where Cloyt makes them: the folder is Magnus's
+- **The repository at `C:\Dev\<repository>`, its worktrees in `C:\Dev\_worktrees\<repository>`,** where Cloyt makes them: the folder is Magnus's
   choice, in Cloyt's Settings.
 - **A folder that code makes from a name at run time is bounded:** the name whole while it fits, else its beginning and a
   few hexadecimal digits. `BoundedFolderName`, in `cfprojs/OperatingSystems`, keeps it to 40 characters.
