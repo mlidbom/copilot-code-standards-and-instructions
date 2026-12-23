@@ -17,9 +17,7 @@ Using qnames removes most of the ambiguities for both the user and other aigents
 
     - Or the absolute path
 
-- **Never refer to a symbol by its sname,** nor by a synonym or a description: never "word" for `TheNamespace.IWord`.
-- **A tevent is named by its whole nesting:** see
-  [A tevent is named by its whole nesting](code-standards/011-a-tevent-is-named-by-its-whole-nesting.md).
+- **Never refer to a symbol or file by its sname,** nor by a synonym or a description: never "word" for `TheNamespace.IWord`.
 
 
 
