@@ -15,7 +15,7 @@ fnames in order to stay under the limit."
 
 Cloyt, the fproj at `C:\Dev\Cloyt`, met each limit below and has a fix for each, proven by its gate. Its full account,
 with the measurements, is `C:\Dev\Cloyt\dev_docs\long-paths.md`, and the files named here are under `C:\Dev\Cloyt\src`,
-but for the one script, which its line places. Read and copy from there. A change to Cloyt itself goes to its raigent cloyt-owner-rep.
+but for the one script, which its line places. Read and copy from there. A change to Cloyt itself goes to its raigent cloyt-head.
 
 ## 1. Check the machine first
 
