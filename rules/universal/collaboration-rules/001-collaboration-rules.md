@@ -12,8 +12,15 @@ next.
 
 ## When given full delegation ("use your own judgment, keep going until it is actually good")
 
-Take it literally: make the design calls; work in increments that each build clean and pass the full suite;
-commit each increment with a commit message that records the *why*; 
+Take it literally: 
+
+- make the design calls
+- work in increments 
+  - that each build clean. 
+  - commit each
+-  DOD requires the full test suite to pass
+
+   - How exactly that is executed may vary between fprojs
 
 ## Honesty about what you don't know
 
