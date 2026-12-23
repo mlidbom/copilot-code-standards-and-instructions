@@ -4,6 +4,8 @@ The user reads documents, topics and chats through applications that autamatical
 But if the references are just snames, the references are often very ambiguous.
 Using qnames removes most of the ambiguities for both the user and other aigents.
 
+
+
 ## Symbols
 
 - **Always refer to a symbol or file by its qname**
