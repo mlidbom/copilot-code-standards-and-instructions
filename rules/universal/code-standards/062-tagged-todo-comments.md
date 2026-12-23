@@ -24,7 +24,7 @@ them in its TODO window (Rider: Settings > Editor > TODO; they're in the user's 
 - `wip:` an aspect of the code that is the way it is because of work in progress, and will or should change when the work
   is done.
 - `review:` something strange or potentially problematic about the code.
-- `review-naming:` a review comment that is about naming symbols well.
+
 - `rationale:violation-approved:` an exception to a rule that the user approved, written only on his approval.
 
 The user's other tags, such as `review:rebuttal:` and `todo:docs:`, are the user's to use.
@@ -47,7 +47,7 @@ The user's other tags, such as `review:rebuttal:` and `todo:docs:`, are the user
   once it's resolved.
 - **In the summary at the end of a task, list the tagged comments you added and those you resolved.**
 - **To list them all, grep with the IDE's patterns,** such as
-  `grep -rniE "(^|\W)(bug|todo|refactor|performance|urgent|review|review-naming|wip|hack):" <source folder>`. It finds what the IDE
+  `grep -rniE "(^|\W)(bug|todo|refactor|performance|urgent|review|wip|hack):" <source folder>`. It finds what the IDE
   finds, in every kind of file, scripts and build files included, and also the tags inside string literals, which the
   IDE skips.
 - **What spans many files, or isn't tied to any code, belongs in the fproj's documents,** not in a comment.
