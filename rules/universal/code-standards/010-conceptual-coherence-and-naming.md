@@ -9,4 +9,6 @@
   - a type is a noun, 
   - a method a verb, 
   - a yes or no `Is…`, `Has…` or `Can…`. 
-  - A sname is never a clause or a piece of a sentence.
+  - A sname is never a clause or a piece of a sentence
+
+    - Except in BDD style specifications.
