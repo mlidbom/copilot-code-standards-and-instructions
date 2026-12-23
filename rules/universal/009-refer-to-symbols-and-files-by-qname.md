@@ -10,7 +10,9 @@ Using qnames removes most of the ambiguities for both the user and other aigents
 
 - **Always refer to a symbol or file by its qname**
   - `Namespace.Type` for types: classes, interfaces and the rest
-  - `Type.InnerType` for nested types
+  - RootType`.InnerType.`.LeafType for nested types. All levels specified, none omitted
+
+    - The full nesting. No
   - `Type.Member` for members
   - `ParentNamespace.Namespace` for namespaces
   - Folder/Name.Extension for files
@@ -20,6 +22,8 @@ Using qnames removes most of the ambiguities for both the user and other aigents
 - **Never refer to a symbol by its sname,** nor by a synonym or a description: never "word" for `TheNamespace.IWord`.
 - **A tevent is named by its whole nesting:** see
   [A tevent is named by its whole nesting](code-standards/011-a-tevent-is-named-by-its-whole-nesting.md).
+
+
 
 ## Where
 
