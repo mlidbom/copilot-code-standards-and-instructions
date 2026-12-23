@@ -1,7 +1,7 @@
 # Refer to every symbol and file by its qname
 
-The user reads documents, topics and chats through applications that autamatically creates links to mentioned symbols and files.
-But if the references are just snames, the references are often very ambiguous.
+The user reads documents, topics and chats through applications that automatically create links to mentioned symbols and files.
+But references that are just snames are often very ambiguous.
 Using qnames removes most of the ambiguities for both the user and other aigents.
 
 

@@ -6,17 +6,17 @@ paths:
 
 # Avalonia AXAML View Guidelines
 
-**Scope:** `.axaml` and `.axaml.cs` files  — Views, Controls, Dialogs, and their code-behind.
+**Scope:** `.axaml` and `.axaml.cs` files — Views, Controls, Dialogs, and their code-behind.
 
-## User-facing text speaks the ubiquitous language
+## User-facing text uses the ubiquitous language
 
-The labels, dialog copy, and error messages in these views are part of the fproj's
+The labels, dialog text, and error messages in these views are part of the fproj's
 [ubiquitous language](../universal/code-standards/007-ubiquitous-language.md) (DDD): use the *same* word the
-code and domain use for a concept, not a UI-only term. When a concept is renamed, its on-screen text is
-renamed with it.
+code and domain use for a concept, not a UI-only term. When a concept is renamed, rename its on-screen text
+with it.
 
-## MVVM as the default pattern. 
-Build according to the MVVM pattern unless there is a good reason not to
+## MVVM as the default pattern
+Use the MVVM pattern unless there is a good reason not to.
 
 
 ## Commands vs Event Handlers

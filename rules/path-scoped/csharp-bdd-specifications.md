@@ -14,13 +14,13 @@ The preferred way to write specifications is **BDD-style nested specification cl
 Many existing specifications don't yet follow this style, but most new specifications should.
 
 ## Prefer Black-box (integration) specifications, not unit tests
-Specifications should verify that things **actually work correctly together**. They are **not** unit tests
+Specifications should verify that things **actually work correctly together**. They are **not** unit tests.
 - No mocking frameworks — use real implementations or custom test doubles for components that cannot be made to work well with tests.
 - No direct constructor calls to domain services — resolve services through the container.
-- Specifications share most of the production DI wiring, differing only in the wiring of the test doubles that tests may use instead of production components that an intractable to run in the test (hard/impossible to isolate and run in parallel, hard/impossible to get to run sufficiently fast for quick development iteration).
+- Specifications share most of the production DI wiring. They differ only in the wiring of the test doubles that tests may use instead of production components that are intractable to run in the test (hard/impossible to isolate and run in parallel, hard/impossible to run fast enough for quick development iteration).
 - Use or create base classes that handle setup/teardown and provide helper methods for resolving services, creating test data, and other common tasks. This keeps the specifications focused on the behavior being specified, not on the mechanics of setting up tests.
 
-- **Resolve components from the DI container reusing most of the production wiring**
+- **Resolve components from the DI container, reusing most of the production wiring.**
 - **Don't make constructors, fields, or methods public just so tests can access them.**
 
 
@@ -92,8 +92,8 @@ OurApplication
 
 ### Key rules for specifications
 
-- **Use `[XF]`**, not `[Fact]`: `[Fact]` causes inherited specifications to re-run in every descendant, which only an
-  abstract base's facts that every derived class must run want (see [Specification Attributes](#specification-attributes)).
+- **Use `[XF]`**, not `[Fact]`: `[Fact]` causes inherited specifications to re-run in every descendant. This is appropriate only
+  for an abstract base's facts that every derived class must run (see [Specification Attributes](#specification-attributes)).
 - **Class snames describe context** using lowercase with underscores: `with_invalid_email`, `that_is_empty`, `After_adding_entity`.
 - **Method snames describe expected behavior** using lowercase with underscores: `registration_is_rejected`, `error_mentions_email`.
 - **Each nested class inherits from its parent** to gain access to shared setup.
@@ -103,7 +103,7 @@ OurApplication
 
 ### Folders/namespaces vs. nested classes
 
-Use the right tool for each level in the spec path:
+Use the right tool for each level in the specification path:
 
 - **Folders/namespaces** = categorization ("what area are we specifying?"). No executable context — just organization.
 - **Nested classes** = accumulated context ("given this setup, what happens next?"). Each level's constructor builds on the parent's state.
@@ -127,7 +127,7 @@ The fnames are the specification — they must precisely match reality:
 | Attribute | Purpose |
 | --- | --- |
 | `[XF]` | **Exclusive Fact — the default for new specifications.** Only runs in the declaring class (not inherited), enabling BDD-style nested inheritance. |
-| `[Fact]` in an abstract base class | For facts every derived class must run, such as a contract each implementation is held to: each derived class runs them, where an `[XF]` there would run in none. |
+| `[Fact]` in an abstract base class | For facts every derived class must run, such as a contract each implementation must satisfy. Each derived class runs them; an `[XF]` there would run in none. |
 
 
 ## Setup & Teardown

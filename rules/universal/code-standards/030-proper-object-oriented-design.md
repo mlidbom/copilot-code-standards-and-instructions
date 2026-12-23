@@ -1,5 +1,5 @@
-# Object oriented design is the general rule
+# Object-oriented design is the general rule
 
-**Ensure that data and logic goes together.**
+**Keep data and logic together.**
 
-**Avoid C/procedural style code passing dumb data between methods.**
+**Avoid C/procedural-style code passing dumb data between methods.**

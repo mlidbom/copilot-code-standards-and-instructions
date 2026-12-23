@@ -1,7 +1,7 @@
-﻿Use the custom **`Must`** assertion library — not xUnit `Assert` or FluentAssertions:
+Use the custom **`Must`** assertion library, not xUnit `Assert` or FluentAssertions:
 
-Must always provides the code of the assertion as part of the failure message and thus makes most custom assertion methods unnecessary.
-For most usages the `Must` method itself is perfectly sufficient
+Must always includes the code of the assertion in the failure message, which makes most custom assertion methods unnecessary.
+For most uses, the `Must` method itself is sufficient.
  
 ```csharp
 words.Must(it => !it.Contains("は雨だ")); // In the failure message: "words.Must(it => !it.Contains("は雨だ"));"  
@@ -14,13 +14,13 @@ A failing assertion's message shows its own source text and the serialized state
 subject you pick and the assertion you write are the failure message.** In order of preference:
 
 1. **A built-in assertion that fits:** `Be`, `DeepEqual`, `SequenceEqual`, `Contain`, `HaveCount`, `BeGreaterThan`
-   and the rest. Each is there because its message is better for its case, such as `Be`'s diff.
+   and the rest. Each exists because its message is better for its case, such as `Be`'s diff.
 2. **Otherwise a one-line predicate, on the value whose state explains a failure.**
-   `words.Must(it => !it.Contains("は雨だ"))` fails showing the predicate and every word. In the middle of a chain, the same
-   check is `Satisfy`; before Compze.Must 0.18.0-alpha, only `Satisfy` makes it. So a missing
-   built-in, such as `NotContain` for collections, is no gap to work around or ask for, and a condition that's trivial
+   When `words.Must(it => !it.Contains("は雨だ"))` fails, it shows the predicate and every word. In the middle of a chain, the same
+   check is `Satisfy`; before Compze.Must 0.18.0-alpha, only `Satisfy` performs it. Therefore, a missing
+   built-in, such as `NotContain` for collections, is not a gap to work around or ask for, and a condition that is trivial
    to write needs no custom assertion method.
-3. **Never compute a bool and assert on it.** `words.Contains("は雨だ").Must().BeFalse()`. Doing so means the failures messages will just contain false/true instead of the full serialized value of `words` as they would have if you used `words.Must(it => !it.Contains("は雨だ"))` 
+3. **Never compute a bool and assert on it**, as in `words.Contains("は雨だ").Must().BeFalse()`. The failure message then contains only false/true instead of the full serialized value of `words`, as it would with `words.Must(it => !it.Contains("は雨だ"))`.
 
 
 ### Exception assertions

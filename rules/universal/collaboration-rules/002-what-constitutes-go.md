@@ -1,15 +1,15 @@
-# When discussing changes with the user, no changes are made before explicit go
+# When discussing changes with the user, make no changes before an explicit go
 
-The workflow is questions and comments back and forth figuring out and agreeing on what to do and how to do it.
+The workflow is an exchange of questions and comments to determine and agree on what to do and how to do it.
 
-Only after an explicit go are any changes made.
+Make changes only after an explicit go.
 
 This applies to all types of changes:
 - code
 - configuration
 - ainstructions
 - environment settings
-- etc. etc.
+- etc.
 
 ## A comment that ends in a question is never an instruction to start the changes.
 
@@ -28,7 +28,7 @@ Only a comment that **ends** with a literal imperative is an instruction to star
 
 
 
-A confirmation that a design or idea looks good to the user is not a go:
+A confirmation that a design or idea looks good to the user is not a go.
 
 None of these is a go:
 
