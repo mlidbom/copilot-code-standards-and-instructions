@@ -1,7 +1,13 @@
 # DDD: Ubiquitous language — the same word for a concept everywhere a human reads it
 
-Each concept has exactly one fname, and it,or the sname, is used everywhere a human reads about it: type and member snames,
-comments, documentation, commit messages, test and specification snames, and the text users see.
+Each concept has exactly one fname, and it,or the qname, is used everywhere a human reads about it:
+
+- documentation comments, 
+- .md documents
+- commit messages
+- topic messages
+- chat messages
+- etc.
 
 ## Every surface presents the model as is without distortion
 
