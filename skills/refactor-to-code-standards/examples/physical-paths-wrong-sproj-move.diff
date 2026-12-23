@@ -1,38 +1,39 @@
 A type in the wrong sproj: PhysicalPaths moves from ClaudeTooling.Windows to WindowsFilePaths, in the Claude tooling
-(~/.claude, 7463106d2, 2026-11-30). Trimmed to what makes the point: a line in [brackets] stands for what was cut.
+(~/.claude, 7463106d2, 2026-11-30). Trimmed to the relevant parts: a line in [brackets] summarizes omitted content. Some
+snames and comments differ from the commit: they were replaced with conventional ones.
 
-How to tell: read the type's doc comment beside each sproj's.
-- PhysicalPaths' concept has nothing of the tooling in it: where Windows keeps a folder. Any program that calls Windows'
-  file functions could use it as it is.
-- ClaudeTooling.Windows is "Windows, as the tooling deals with it". A general type there is found only by those who
-  already know it is there, and it picks up the tooling's references: PhysicalPaths used ClaudeTooling.Commands' FullPaths.
-- WindowsFilePaths already held this kind of type, and the very type PhysicalPaths wraps, FinalPathOfAFolder.
-- The callers stay where they are: worktree removal is the tooling's concept, and a folder's physical path isn't.
+How to recognize it: compare the type's doc comment with the description of each sproj.
+- The concept of PhysicalPaths, the location where Windows stores a folder, is independent of the tooling. Any program that
+  calls the Windows file functions could use it unchanged.
+- ClaudeTooling.Windows contains the Windows functionality that is specific to the tooling. A general type there is hard to
+  discover, and it depends on the tooling's references: PhysicalPaths used FullPaths from ClaudeTooling.Commands.
+- WindowsFilePaths already contained types of this kind, including FinalFolderPath, which PhysicalPaths wraps.
+- The callers do not move: worktree removal is a concept of the tooling, and the physical path of a folder is not.
 
-Not such a move, though it looked like one:
-- ClaudeTooling.Windows' ProcessesUsingAFile, beside FilesInUse's IdsOfTheProcessesUsingAFile: a layer on top of it,
-  adding what the tooling needs to know of each process, not the same abstraction twice.
-- Codex's WindowsProjectPath.WithoutDriveOrUncDevicePrefix, with the same code as PhysicalPaths' WithoutTheDevicePrefix:
-  it imitates how Codex spells a path, and follows Codex when Codex changes. Same code, another concept: it stays.
+Similar cases where a move would be wrong:
+- FileUserProcesses in ClaudeTooling.Windows and FileUserProcessIds in FilesInUse are not duplicates. FileUserProcesses is
+  a layer above FileUserProcessIds, and adds the information about each process that the tooling requires.
+- Codex's WindowsProjectPath.RemoveDriveOrUncDevicePrefix has the same code as PhysicalPaths.RemoveDevicePrefix, but
+  represents a different concept: it reproduces the path format of Codex, and changes when Codex changes. It does not move.
 
 diff --git a/src/ClaudeTooling.Windows/ClaudeTooling.Windows.csproj b/src/ClaudeTooling.Windows/ClaudeTooling.Windows.csproj
 @@ -1,3 +1,3 @@
  <Project Sdk="Microsoft.NET.Sdk">
-    <!-- Windows, as the tooling deals with it, knowing no agent harness: processes and how to start them, consoles,
-         windows and their pictures, and who holds a path open. See dev_docs/agent-harnesses-in-projects-of-their-own.md. -->
+    <!-- The Windows functionality that the tooling requires, independent of any agent harness: processes and process creation,
+         consoles, windows and screenshots, and open file handles. See dev_docs/agent-harness-projects.md. -->
 @@ -31,7 +31,7 @@
--      <!-- ExtendedLengthPath, for its own calls of CreateFileW, and FinalPathOfAFolder, for PhysicalPaths. -->
-+      <!-- ExtendedLengthPath, for its own calls of CreateFileW. -->
+-      <!-- ExtendedLengthPath, for calls to CreateFileW, and FinalFolderPath, for PhysicalPaths. -->
++      <!-- ExtendedLengthPath, for calls to CreateFileW. -->
        <ProjectReference Include="..\WindowsFilePaths\WindowsFilePaths.csproj" />
 diff --git a/src/WindowsFilePaths/WindowsFilePaths.csproj b/src/WindowsFilePaths/WindowsFilePaths.csproj
 @@ -1,7 +1,8 @@
  <Project Sdk="Microsoft.NET.Sdk">
-    <!-- Paths as Windows' file functions take them and give them, for code that calls those functions directly: at any
-         length (ExtendedLengthPath), as ntdll's take them (NtPath), and a folder's with every link resolved
--        (FinalPathOfAFolder). Plain net11.0, referencing nothing, for FilesInUse and Codex as well as the hub. -->
-+        (FinalPathOfAFolder), also without the device prefix, as where Windows keeps it (PhysicalPaths). Plain net11.0,
-+        referencing nothing, for FilesInUse and Codex as well as the hub. -->
-[src/WindowsFilePaths/: ExtendedLengthPath.cs, FinalPathOfAFolder.cs, NtPath.cs, and now PhysicalPaths.cs]
+    <!-- Path formats of the Windows file functions, for code that calls those functions directly: paths of any length
+         (ExtendedLengthPath), ntdll paths (NtPath), and folder paths with all links resolved
+-        (FinalFolderPath). Targets net11.0 with no references, for use by FilesInUse, Codex and the hub. -->
++        (FinalFolderPath), also without the device prefix (PhysicalPaths). Targets net11.0 with no references, for use by
++        FilesInUse, Codex and the hub. -->
+[src/WindowsFilePaths/: ExtendedLengthPath.cs, FinalFolderPath.cs, NtPath.cs, and now PhysicalPaths.cs]
 diff --git a/src/ClaudeTooling.Windows/PhysicalPaths.cs b/src/WindowsFilePaths/PhysicalPaths.cs
 similarity index 71%
 rename from src/ClaudeTooling.Windows/PhysicalPaths.cs
@@ -45,51 +46,50 @@ rename to src/WindowsFilePaths/PhysicalPaths.cs
 +namespace WindowsFilePaths;
 
  /// <summary>
- /// The physical path of a folder: where Windows keeps it, every link on the way to it resolved, each name in the case it has
- /// on disk, such as <c>C:\Dev\JAStudio</c> for <c>c:\dev\jastudio</c>, or for a junction to it. Two paths name the same
- /// folder when their physical paths are the same.
+ /// Resolves the physical path of a folder, with all links resolved and the casing used on disk. For example,
+ /// <c>c:\dev\jastudio</c>, or a junction to it, resolves to <c>C:\Dev\JAStudio</c>. Equal physical paths identify the same
+ /// folder.
  /// </summary>
 +/// <remarks>
-+/// A path is taken as <see cref="ExtendedLengthPath"/> takes it: made full first, a relative one against the process's
-+/// current directory, as Windows takes a relative path it is given.
++/// Resolves a relative path against the current directory of the process, as Windows and <see cref="ExtendedLengthPath"/> do.
 +/// </remarks>
  public static class PhysicalPaths
  {
     /// <summary>
--   /// The physical path of the folder at <paramref name="path"/>, a full path: its <see cref="FinalPathOfAFolder"/>, without
--   /// its device prefix. Null when Windows can't open it, as when it doesn't exist.
-+   /// The physical path of the folder at <paramref name="path"/>: its <see cref="FinalPathOfAFolder"/>, without its device
-+   /// prefix. Null when Windows can't open it, as when it doesn't exist.
+-   /// Returns the <see cref="FinalFolderPath"/> of the full path <paramref name="path"/> without its device prefix, or null
+-   /// if Windows cannot open the folder, for example because it does not exist.
++   /// Returns the <see cref="FinalFolderPath"/> of <paramref name="path"/> without its device prefix, or null if Windows
++   /// cannot open the folder, for example because it does not exist.
     /// </summary>
-    public static string? OfTheFolder(string path) => FinalPathOfAFolder.Of(path) is {} final ? WithoutTheDevicePrefix(final) : null;
+    public static string? ResolveExistingPath(string path) => FinalFolderPath.Resolve(path) is {} finalPath ? RemoveDevicePrefix(finalPath) : null;
 
-[Of's summary: "a full path" dropped the same way]
-    public static string Of(string path)
+[The summary of Resolve: "full path" removed in the same way]
+    public static string Resolve(string path)
     {
-       if(OfTheFolder(path) is {} physical) return physical;
--      var folder = new DirectoryInfo(WithoutTheDevicePrefix(FullPaths.Normalized(path)));
-+      var folder = new DirectoryInfo(WithoutTheDevicePrefix(Path.GetFullPath(path)));
-       return folder.Parent is null ? folder.FullName : Path.Combine(Of(folder.Parent.FullName), folder.Name);
+       if(ResolveExistingPath(path) is {} physicalPath) return physicalPath;
+-      var folder = new DirectoryInfo(RemoveDevicePrefix(FullPaths.Normalize(path)));
++      var folder = new DirectoryInfo(RemoveDevicePrefix(Path.GetFullPath(path)));
+       return folder.Parent is null ? folder.FullName : Path.Combine(Resolve(folder.Parent.FullName), folder.Name);
     }
-[WithoutTheDevicePrefix, private: unchanged]
+[RemoveDevicePrefix, private: unchanged]
 diff --git a/src/ClaudeTooling/ClaudeTooling.csproj b/src/ClaudeTooling/ClaudeTooling.csproj
 @@ -100,7 +100,7 @@
--      <!-- ExtendedLengthPath, for its own calls of CreateFileW. -->
-+      <!-- ExtendedLengthPath, for its own calls of CreateFileW, and PhysicalPaths, for which folders a worktree's are. -->
+-      <!-- ExtendedLengthPath, for calls to CreateFileW. -->
++      <!-- ExtendedLengthPath, for calls to CreateFileW, and PhysicalPaths, to identify the folders of a worktree. -->
        <ProjectReference Include="..\WindowsFilePaths\WindowsFilePaths.csproj" />
-The callers already make sure of a full path at their own boundary, where the tooling knows what a path is relative to:
-diff --git a/src/ClaudeTooling/Worktrees/Removal/Sessions/WorktreeForRemoval.cs b/src/ClaudeTooling/Worktrees/Removal/Sessions/WorktreeForRemoval.cs
+The callers already validate that the path is absolute at their own boundary, where the base of a relative path is known:
+diff --git a/src/ClaudeTooling/Worktrees/Removal/Sessions/WorktreeRemovalTarget.cs b/src/ClaudeTooling/Worktrees/Removal/Sessions/WorktreeRemovalTarget.cs
 @@ -1,5 +1,5 @@
- using ClaudeTooling.Sessions.Records.OnDisk;
+ using ClaudeTooling.Sessions.Records.Storage;
 -using ClaudeTooling.Windows;
 +using WindowsFilePaths;
 
  namespace ClaudeTooling.Worktrees.Removal.Sessions;
 [...]
-    public WorktreeForRemoval(string path)
+    public WorktreeRemovalTarget(string path)
     {
-       if(!Path.IsPathFullyQualified(path)) throw new ArgumentException($"A worktree's root is named by its absolute path, and '{path}' is not absolute.");
-       if(!Directory.Exists(path)) throw new ArgumentException($"The worktree's root {path} is gone.");
-       Root = PhysicalPaths.Of(path);
-[2 more callers in src/ClaudeTooling/Worktrees/Removal: using WindowsFilePaths added; 1 of them no longer needs ClaudeTooling.Windows]
-[dev_docs/agent-harnesses-in-projects-of-their-own.md: its mention of PhysicalPaths, by its new fname]
+       if(!Path.IsPathFullyQualified(path)) throw new ArgumentException($"The root of a worktree must be an absolute path, but '{path}' is relative.");
+       if(!Directory.Exists(path)) throw new ArgumentException($"The root of the worktree, {path}, does not exist.");
+       Root = PhysicalPaths.Resolve(path);
+[2 more callers in src/ClaudeTooling/Worktrees/Removal: using WindowsFilePaths added; 1 of them no longer requires ClaudeTooling.Windows]
+[dev_docs/agent-harness-projects.md: refers to PhysicalPaths by its new fname]
