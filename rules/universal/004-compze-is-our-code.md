@@ -5,7 +5,7 @@ third-party dependency: hold it to the same standards as the repository you work
 refactoring, a fix or an addition in that repository's own code triggers a recommendation for Compze:
 
 - **A missing API you had to work around.**
-- **An API that forces awkward code on its consumers,** or an sname that tells less than the truth.
+- **An API that forces awkward code on its consumers**.
 - **A bug or surprising behavior.** Disposing an endpoint also disposes the container, on a thread-pool thread, so a
   host cannot stop serving and then tear its graph down on the thread that built it.
 - **Code written here that belongs in one of Compze's libraries:** it fits the domain of a library Compze already has,

@@ -6,20 +6,18 @@ Using qnames removes most of the ambiguities for both the user and other aigents
 
 ## Symbols
 
-- **Always refer to a symbol by its qname,** as the [vocabulary](000-0-vocabulary.md) defines it:
+- **Always refer to a symbol or file by its qname**
   - `Namespace.Type` for types: classes, interfaces and the rest
   - `Type.InnerType` for nested types
   - `Type.Member` for members
   - `ParentNamespace.Namespace` for namespaces
+  - Folder/Name.Extension for files
+
+    - Or the absolute path
+
 - **Never refer to a symbol by its sname,** nor by a synonym or a description: never "word" for `TheNamespace.IWord`.
 - **A tevent is named by its whole nesting:** see
   [A tevent is named by its whole nesting](code-standards/011-a-tevent-is-named-by-its-whole-nesting.md).
-
-## Files
-
-- **Refer to a file by its name with its extension:** `Name.csproj`, `Name.slnx`, `WindowOfTheSpecification.cs`. Never
-  `Name` alone.
-- **Give its path from the repository root** iff its name is ambiguous.
 
 ## Where
 
