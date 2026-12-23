@@ -14,17 +14,19 @@ dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$dir/catalog-checkouts.sh"
 is_a_checkout_of_its_own "$machine_clone" || exit 0
 
-branches_checked_out() {
-   git -C "$machine_clone" worktree list --porcelain | sed -n 's|^branch refs/heads/||p'
+# Prints the ref of each checkout's branch that no worktree has checked out, among empty lines for the others. Git tells
+# that of them all in one call: a process started for each of the machine's checkouts, only to pass over nearly all of
+# them, held up the start of every session by 5 seconds as a rule and up to 30 (62 starts of agents, 2026-12-23).
+branches_of_deleted_checkouts() {
+   git -C "$machine_clone" for-each-ref --format='%(if)%(worktreepath)%(then)%(else)%(refname)%(end)' refs/heads/checkout/
 }
 
 # The hooks of sessions started at once prune and delete at the same moment, and all but one may fail on a lock or
 # find the work done: whichever does it, it is done, and what is left is done at the next session start.
 git -C "$machine_clone" worktree prune >/dev/null 2>&1
-checked_out=$(branches_checked_out)
-git -C "$machine_clone" for-each-ref --format='%(refname)' refs/heads/checkout/ | while IFS= read -r ref; do
+branches_of_deleted_checkouts | while IFS= read -r ref; do
+   [ -n "$ref" ] || continue
    branch=${ref#refs/heads/}
-   printf '%s\n' "$checked_out" | grep -qxF "$branch" && continue
    if ! unpublished=$(git -C "$machine_clone" rev-list --count "$ref" --not origin/main 2>&1); then
       # Another cleanup can delete the branch after for-each-ref lists it. show-ref --exists returns 2 for a missing ref.
       git -C "$machine_clone" show-ref --exists "$ref" 2>/dev/null
