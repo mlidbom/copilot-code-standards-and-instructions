@@ -10,9 +10,7 @@ Using qnames removes most of the ambiguities for both the user and other aigents
 
 - **Always refer to a symbol or file by its qname**
   - `Namespace.Type` for types: classes, interfaces and the rest
-  - RootType`.InnerType.`.LeafType for nested types. All levels specified, none omitted
-
-    - The full nesting. No
+  - `RootType.InnerType.LeafType` for nested types: every level of the nesting, none omitted
   - `Type.Member` for members
   - `ParentNamespace.Namespace` for namespaces
   - Folder/Name.Extension for files
