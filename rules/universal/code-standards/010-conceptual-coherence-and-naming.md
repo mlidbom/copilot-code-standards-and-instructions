@@ -5,3 +5,8 @@
 - **Avoid abbreviations.** Forenmame, not FN
 
 - **The flowing lambda variable in fluent code is `it`:** in English, the thing we are already talking about.
+- **Name each type and member as most .NET code would:** 
+  - a type is a noun, 
+  - a method a verb, 
+  - a yes or no `Is…`, `Has…` or `Can…`. 
+  - A sname is never a clause or a piece of a sentence.
