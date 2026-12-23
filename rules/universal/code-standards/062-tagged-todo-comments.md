@@ -37,8 +37,7 @@ The user's other tags, such as `review:rebuttal:` and `todo:docs:`, are the user
 - One item per comment. Indented lines that follow it are part of the same item.
 
 ```csharp
-//refactor: TagPickerViewModel.CanBeANewTag checks the same two rules. One method in Core, such as
-//   Tags.WhyItCannotBeATagAPersonManages, should say why for both.
+//refactor: This method is far too complex doing to many things.
 ```
 
 ## Working with them
