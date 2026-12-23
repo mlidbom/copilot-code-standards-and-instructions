@@ -37,7 +37,7 @@ The user's other tags, such as `review:rebuttal:` and `todo:docs:`, are the user
 - One item per comment. Indented lines that follow it are part of the same item.
 
 ```csharp
-//refactor: This method is far too complex doing to many things.
+//refactor: This method is far too complex doing too many things.
 ```
 
 ## Working with them
