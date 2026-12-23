@@ -12,8 +12,10 @@ most likely throw an exception, not hide the problem.
 code might throw."
 
 
-A broad catch (Exception, IOException, etc.) is justified only when both of these hold: (1) we have **empirical evidence** of
-the specific exception in real usage *and* have characterized it as not a bug.
+A broad catch (Exception, IOException, etc.) that does not rethrow is justified only when both of these hold:
+
+- we have **empirical evidence** of the specific exception in real usage 
+- the exception does not indicate a a bug.
 
 **Why:** defensive catches turn bugs into silent data corruption. `try { ... } catch { return _defaultValue; }` makes
 "we have a bug producing unexpected exceptions" invisible.
