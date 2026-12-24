@@ -51,8 +51,7 @@ not covered.
     - **user**: the human who uses Cloyt. No aigent is a user, although a harness calls whatever feeds it "user"
     - **delegator**: the aigent that gave another aigent its work: it briefed that aigent and receives its report
     - **subagent**: standard term
-    - **pow**: a piece of work: what an aigent is assigned to do in an fproj, with its worktrees and branches. Write
-      pow or piece of work, never piece alone
+    - **pow**: a piece of work: what an aigent is assigned to do in an fproj.
 
 
 
