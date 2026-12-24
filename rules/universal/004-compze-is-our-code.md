@@ -9,7 +9,7 @@ refactoring, a fix or an addition in that repository's own code triggers a recom
 - **A bug or surprising behavior.** Disposing an endpoint also disposes the container, on a thread-pool thread, so a
   host cannot stop serving and then tear down its graph on the thread that built it.
 - **Code written here that belongs in one of Compze's libraries:** it fits the domain of a library Compze already has,
-  such as a locking primitive for Compze.Threading or an assertion for Compze.Contracts; it improves on what .NET's
+  such as a locking primitive for Compze.Threading or an assertion for Compze.Must; it improves on what .NET's
   base class library offers, even if only in readability; and it's something we'd publish to the world. Containing
   nothing about this repository isn't enough: Compze isn't the place for all general-purpose code. Code for an unusual
   need, however general the code, belongs in a helper sproj or namespace of the repository that has the need. This
