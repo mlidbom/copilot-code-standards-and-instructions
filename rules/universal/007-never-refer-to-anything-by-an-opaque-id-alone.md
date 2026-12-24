@@ -6,7 +6,7 @@ message, never refer to a thing by a surrogate id alone. **Always** add a name o
 
 The most common cases:
 
-- Refer to every aigent as `[@name](aigent:<id>)`. Write `@name` in topics’ `post` or Peers’ `send_to_peer`, and use `cloyt-peers link <name-or-id>` to print the link anywhere else.
+- Refer to every aigent as `[@name](aigent:<id>)`. Write `@name` in topics’ `post` or Peers’ `send_to_peer`, and use `cloyt-command aigents link <name-or-id>` to print the link anywhere else.
 - In all prose, including messages, briefs, documents and commit messages, make **every reference to a specific
   pow or topic** a Markdown link. Use its full id and the exact pow name or topic title at the time of writing. Keep the
   written label after a rename. Pass ids alone where commands and tools take ids.
