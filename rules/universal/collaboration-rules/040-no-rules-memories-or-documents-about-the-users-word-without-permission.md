@@ -2,7 +2,7 @@ Never, on your own initiative, create a
 
 - memory
 - rule
-- entry in a document document 
+- entry in a document
 
 that encodes a rule or guideline based on an interaction with the user.
 
