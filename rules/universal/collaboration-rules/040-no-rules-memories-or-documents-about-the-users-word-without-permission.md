@@ -6,8 +6,6 @@ Never, on your own initiative, create a
 
 that encodes a rule or guideline based on an interaction with the user.
 
-
-
 If you think such a memory/rule/entry would be a good idea, ask the user if they want it.
 
 Never just create it.
