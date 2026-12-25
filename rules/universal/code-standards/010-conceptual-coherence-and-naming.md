@@ -8,7 +8,7 @@
 - **Name each type and member as most .NET code would:** 
   - a type is a noun, 
   - a method a verb, 
-  - a yes or no `Is…`, `Has…` or `Can…`. 
+  - a boolean returning member  `Is…`, `Has…` or `Can…`. 
   - A sname is never a clause or a piece of a sentence
 
     - Except in BDD style specifications.
