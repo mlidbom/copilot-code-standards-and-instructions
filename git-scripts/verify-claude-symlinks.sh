@@ -4,7 +4,7 @@
 #
 # Guards against the silent failure mode where a checkout with core.symlinks=false (or no Developer Mode on
 # Windows) materializes committed symlinks as plain text files containing the target path — which Claude Code
-# would then load as garbage rules/skills without complaint. And against a file symlink to a folder, which Windows
+# would then load as garbage skills without complaint. And against a file symlink to a folder, which Windows
 # can't open.
 #
 # A link whose target the catalog has since deleted or moved is no such failure: the checkout is as it should be, and
@@ -161,7 +161,7 @@ EOF
    if [ -n "$deleted$moved" ]; then
       [ -z "$broken" ] || echo
       printf 'Claude config symlinks lead to what the shared Claude config no longer has:\n%s%s\n' "$deleted" "$moved"
-      [ -z "$deleted" ] || echo "Fix: git rm --$deleted_paths ; commit that, and drop any mention of what these links led to from this repository's own rules."
+      [ -z "$deleted" ] || echo "Fix: git rm --$deleted_paths ; commit that."
       [ -z "$moved" ] || echo "Fix: point each moved one at its new place, and commit that."
    fi
 } >&2

@@ -3,7 +3,7 @@
 #
 # Guards against the silent Windows failure mode: a checkout with core.symlinks=false materializes
 # committed symlinks as plain text files containing the target path — which Claude Code would then
-# load as garbage rules/skills without complaint.
+# load as garbage skills without complaint.
 #
 # A link whose target the catalog has since deleted or moved is no such failure: the checkout is as it should be, and
 # the repository has a link to remove or point at the new place. It is reported apart, with that fix, and with the
@@ -129,7 +129,7 @@ Fix for those the working tree has as a plain file/directory:
 if ($deleted.Count + $moved.Count -gt 0) {
    $section = "Claude config symlinks lead to what the shared Claude config no longer has:`n$(($deleted + $moved) -join "`n")`n"
    if ($deleted.Count -gt 0) {
-      $section += "`nFix: git rm -- $($deletedPaths -join ' ') ; commit that, and drop any mention of what these links led to from this repository's own rules."
+      $section += "`nFix: git rm -- $($deletedPaths -join ' ') ; commit that."
    }
    if ($moved.Count -gt 0) {
       $section += "`nFix: point each moved one at its new place, and commit that."

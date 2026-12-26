@@ -5,8 +5,8 @@
 #
 # ~/.claude's .claude-shared is the machine clone itself. Every other checkout's is a git worktree of it, which this
 # step creates when the checkout has none: a new clone or worktree of a consuming repository, a cloud session, a new
-# machine. A session started there loaded its rules before this ran, without the shared ones, since Claude Code
-# doesn't wait for a SessionStart hook. So the agent is given every always-on shared rule to read.
+# machine. A session started there looked for its skills before this ran, since Claude Code doesn't wait for a
+# SessionStart hook. So the agent is told that the shared ones may be missing.
 #
 # A .claude-shared that is a clone of its own dates from when each repository mounted the catalog as a git submodule:
 #   - while the checkout's branch still mounts it so, it is left as it is, and the agent told not to commit it;
@@ -31,15 +31,15 @@ main() {
       tell_when_the_catalog_is_not_ignored
       if [ "${SHARED_CLAUDE_CONFIG_WAS_JUST_CLONED:-}" = yes ]; then
          remake_the_links_into_the_catalog
-         tell_the_agent_to_read_every_always_on_rule "This machine had no clone of the shared Claude config, so this session started without the shared rules and skills. It is now cloned, at $machine_clone."
+         tell_the_agent_that_the_catalog_is_new_here "This machine had no clone of the shared Claude config, so this session started without the shared skills. It is now cloned, at $machine_clone."
       fi
       return
    fi
 
-   how_the_session_started="This checkout had no checkout of the shared Claude config at .claude-shared, so this session started without the shared rules and skills."
+   how_the_session_started="This checkout had no checkout of the shared Claude config at .claude-shared, so this session started without the shared skills."
    if is_a_checkout_of_its_own "$catalog"; then
       if ! git -C "$catalog" rev-parse --git-dir >/dev/null 2>&1; then
-         echo "STOP: this checkout's .claude-shared is a broken checkout of the shared Claude config: its .git points at a git folder that is gone. So the shared rules and skills may be missing. Do NOT trust loaded rules or skills. Tell Magnus: delete .claude-shared, and start a new session, which attaches the catalog anew."
+         echo "STOP: this checkout's .claude-shared is a broken checkout of the shared Claude config: its .git points at a git folder that is gone. So the shared skills may be missing. Do NOT trust loaded skills. Tell Magnus: delete .claude-shared, and start a new session, which attaches the catalog anew."
          return
       fi
       if the_branch_mounts_the_catalog_as_a_submodule; then
@@ -48,14 +48,14 @@ main() {
       fi
       what_it_holds=$(work_of_its_own_in_a_clone_of_its_own)
       if [ -n "$what_it_holds" ]; then
-         echo "This checkout's .claude-shared is a clone of the shared Claude config of its own, left from when the repository mounted the catalog as a git submodule, and $what_it_holds. So it is left in place, and this session runs under it. Publish that work (sh .claude-shared/git-scripts/push.sh), then delete .claude-shared: the next session start makes it a git worktree of the machine's clone, $machine_clone."
+         echo "This checkout's .claude-shared is a clone of the shared Claude config of its own, left from when the repository mounted the catalog as a git submodule, and $what_it_holds. So it is left in place, and this session uses it. Publish that work (sh .claude-shared/git-scripts/push.sh), then delete .claude-shared: the next session start makes it a git worktree of the machine's clone, $machine_clone."
          return
       fi
       remove_the_clone_of_its_own || return
-      how_the_session_started="This checkout's .claude-shared was a clone of the shared Claude config of its own, left from when the repository mounted the catalog as a git submodule, with no work of its own in it, so it is replaced. This session's rules were loaded from it, and may be older."
+      how_the_session_started="This checkout's .claude-shared was a clone of the shared Claude config of its own, left from when the repository mounted the catalog as a git submodule, with no work of its own in it, so it is replaced. This session's skills were loaded from it, and may be older."
    elif [ -d "$catalog" ]; then
       if [ -n "$(ls -A "$catalog")" ]; then
-         echo "STOP: this checkout's .claude-shared is a folder that is no checkout of the shared Claude config, so the shared rules and skills are missing. Do NOT trust loaded rules or skills. Tell Magnus: move the folder aside, and start a new session, which attaches the catalog."
+         echo "STOP: this checkout's .claude-shared is a folder that is no checkout of the shared Claude config, so the shared skills are missing. Do NOT trust loaded skills. Tell Magnus: move the folder aside, and start a new session, which attaches the catalog."
          return
       fi
       # The empty folder of a submodule that was never initialized.
@@ -65,7 +65,7 @@ main() {
    remake_the_links_into_the_catalog
    forget_the_submodule_once_the_branch_no_longer_mounts_it
    tell_when_the_catalog_is_not_ignored
-   tell_the_agent_to_read_every_always_on_rule "$how_the_session_started It now has one: a git worktree of the machine's clone, $machine_clone, $on_which_branch."
+   tell_the_agent_that_the_catalog_is_new_here "$how_the_session_started It now has one: a git worktree of the machine's clone, $machine_clone, $on_which_branch."
 }
 
 # Adds the worktree, and sets on_which_branch to a description of the branch it is on. A checkout that was deleted
@@ -90,7 +90,7 @@ attach_a_worktree_of_the_machine_clone() {
       # reusing, or held a lock this one needed.
       is_a_checkout_of_the_machine_clone "$catalog" && return 0
       if [ "$attempt" -ge 3 ]; then
-         echo "STOP: this checkout has no checkout of the shared Claude config at .claude-shared, and making it a git worktree of the machine's clone, $machine_clone, failed. Do NOT trust loaded rules or skills. Tell Magnus, with what git said: $what_git_said"
+         echo "STOP: this checkout has no checkout of the shared Claude config at .claude-shared, and making it a git worktree of the machine's clone, $machine_clone, failed. Do NOT trust loaded skills. Tell Magnus, with what git said: $what_git_said"
          return 1
       fi
       sleep "$attempt"
@@ -214,11 +214,9 @@ tell_when_the_catalog_is_not_ignored() {
    echo "This repository's .gitignore doesn't ignore .claude-shared, so git sees the catalog's checkout there as untracked files. Add the line  /.claude-shared  to it, and commit that."
 }
 
-# Prints the line $1, which says why, and every always-on shared rule, for the agent to read.
-tell_the_agent_to_read_every_always_on_rule() {
+# Prints the line $1, which says why, and what that means for the session.
+tell_the_agent_that_the_catalog_is_new_here() {
    echo "$1"
-   echo 'Read each of these always-on shared rules now:'
-   git -C "$catalog" ls-files -- rules/universal | grep '\.md$' | while IFS= read -r rule; do printf '  %s/%s\n' "$catalog" "$rule"; done
    echo 'The shared skills, named shared-*, may be missing from your skills until the next session.'
 }
 

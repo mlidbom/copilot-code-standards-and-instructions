@@ -39,9 +39,8 @@ mkdir -p "$HOME"
 showing_what_the_hook_said=false
 [ "${1:-}" = --showing-what-the-hook-said ] && showing_what_the_hook_said=true
 
-rule_the_test_changes='rules/universal/900-a-rule-the-test-changes.md'
-rule_the_test_removes='rules/universal/901-a-rule-the-test-removes.md'
-rule_the_test_adds='rules/universal/902-a-rule-the-test-adds.md'
+skill_the_test_changes='skills/a-skill-the-test-changes'
+skill_the_test_removes='skills/a-skill-the-test-removes'
 name_of_the_hook='attach-shared-claude-config.sessionstart-hook.sh'
 
 # ---- The scratch repositories ----
@@ -55,12 +54,14 @@ set_up_the_upstream_and_the_publisher() {
    git clone --quiet "$upstream" "$publisher"
 
    # The scripts under test are this working tree's, so they are published to the scratch upstream as they stand,
-   # with two rules that are the test's own to change and to remove.
+   # with two skills that are the test's own to change and to remove.
    rm -rf "$publisher/git-scripts"
    cp -R "$this_catalog/git-scripts" "$publisher/git-scripts"
-   echo 'A rule of the test.' > "$publisher/$rule_the_test_changes"
-   echo 'A rule of the test.' > "$publisher/$rule_the_test_removes"
-   publish 'The git scripts under test, and two rules of the test'
+   for skill in "$skill_the_test_changes" "$skill_the_test_removes"; do
+      mkdir "$publisher/$skill"
+      echo 'A skill of the test.' > "$publisher/$skill/SKILL.md"
+   done
+   publish 'The git scripts under test, and two skills of the test'
 }
 
 # Makes a consuming repository at $1 that ignores .claude-shared and keeps the current copy of the hook, unless $2 is
@@ -93,9 +94,9 @@ publish() {
    git -C "$publisher" push --quiet origin main
 }
 
-publish_a_change_to_an_always_on_rule() {
-   echo "A line added by: $1." >> "$publisher/$rule_the_test_changes"
-   publish "A rule of the test changes: $1"
+publish_a_change_to_a_skill() {
+   echo "A line added by: $1." >> "$publisher/$skill_the_test_changes/SKILL.md"
+   publish "A skill of the test changes: $1"
 }
 
 # Commits to the consuming checkout $1 a symlink at its path $2 with the target $3, and has git make it in the working
@@ -147,11 +148,7 @@ show_what_the_hook_said() {
 must_say() { case "$said" in *"$1"*) ;; *) went_wrong "the hook did not say: $1" ;; esac; }
 must_not_say() { case "$said" in *"$1"*) went_wrong "the hook said: $1" ;; esac; }
 must_say_nothing() { [ -z "$said" ] || went_wrong 'the hook said something'; }
-must_list_every_always_on_rule() {
-   must_say 'Read each of these always-on shared rules now:'
-   must_say "/.claude-shared/$rule_the_test_changes"
-   must_say '/.claude-shared/rules/universal/005-pull-the-shared-catalog-before-editing-it-push-after.md'
-}
+must_say_that_skills_may_be_missing() { must_say 'The shared skills, named shared-*, may be missing from your skills until the next session.'; }
 the_catalog_of_must_be_at() { [ "$(commit_checked_out_in "$1/.claude-shared")" = "$2" ] || went_wrong "the catalog of $1 is at $(commit_checked_out_in "$1/.claude-shared"), not at $2"; }
 must_be_a_worktree_of_the_machine_clone_on_its_branch() {
    is_a_checkout_of_the_machine_clone "$1/.claude-shared" || { went_wrong "the .claude-shared of $1 is no worktree of the machine clone"; return; }
@@ -180,11 +177,11 @@ set_up_the_upstream_and_the_publisher
 home_claude="$HOME/.claude"
 consumer="$scratch/consumer"
 
-start_case "A new machine: ~/.claude's own hook clones the machine clone, as its .claude-shared, and lists every always-on rule"
+start_case "A new machine: ~/.claude's own hook clones the machine clone, as its .claude-shared, and says that skills may be missing"
 make_a_consumer "$home_claude"
 start_a_session_in "$home_claude"
 must_say 'This machine had no clone of the shared Claude config'
-must_list_every_always_on_rule
+must_say_that_skills_may_be_missing
 is_a_checkout_of_its_own "$machine_clone" || went_wrong 'there is no machine clone'
 [ "$(git -C "$machine_clone" symbolic-ref --quiet --short HEAD)" = main ] || went_wrong 'the machine clone is not on main'
 end_case
@@ -194,12 +191,12 @@ start_a_session_in "$home_claude"
 must_say_nothing
 end_case
 
-start_case "A checkout with no catalog: the hook makes it a worktree of the machine clone, on the checkout's own branch, and lists every always-on rule"
+start_case "A checkout with no catalog: the hook makes it a worktree of the machine clone, on the checkout's own branch, and says that skills may be missing"
 make_a_consumer "$consumer"
 start_a_session_in "$consumer"
 must_say 'This checkout had no checkout of the shared Claude config at .claude-shared'
 must_say 'It now has one: a git worktree of the machine'
-must_list_every_always_on_rule
+must_say_that_skills_may_be_missing
 must_be_a_worktree_of_the_machine_clone_on_its_branch "$consumer"
 the_catalog_of_must_be_at "$consumer" "$(upstream_commit)"
 must_have_committed_nothing_in "$consumer" 1
@@ -210,21 +207,13 @@ start_a_session_in "$consumer"
 must_say_nothing
 end_case
 
-start_case 'Behind: the hook pulls it, lists the always-on rules that changed, commits nothing, and brings the machine clone along'
-echo 'A line the test adds.' >> "$publisher/$rule_the_test_changes"
-git -C "$publisher" rm --quiet "$rule_the_test_removes"
-echo 'A rule the test adds.' > "$publisher/$rule_the_test_adds"
-echo 'What only someone changing the rule needs.' > "$publisher/rules/universal/900-a-rule-the-test-changes.rationale.txt"
-echo 'A line the test adds.' >> "$publisher/README.md"
-publish 'A rule changes, one is removed, one is added, and so is a sidecar'
+start_case 'Behind: the hook pulls it, says what came in, commits nothing, and brings the machine clone along'
+echo 'A line the test adds.' >> "$publisher/$skill_the_test_changes/SKILL.md"
+git -C "$publisher" rm -r --quiet "$skill_the_test_removes"
+publish 'A skill changes, and one is removed'
 start_a_session_in "$consumer"
 must_say 'were 1 commit behind their upstream, and have now been pulled'
-must_say "/$rule_the_test_changes"
-must_say "/$rule_the_test_adds"
-must_say 'were removed, and no longer apply'
-must_say "  $rule_the_test_removes"
-must_not_say 'rationale.txt'
-must_say 'A rule changes, one is removed, one is added, and so is a sidecar'
+must_say 'A skill changes, and one is removed'
 the_catalog_of_must_be_at "$consumer" "$(upstream_commit)"
 the_catalog_of_must_be_at "$home_claude" "$(upstream_commit)"
 must_have_committed_nothing_in "$consumer" 1
@@ -235,25 +224,16 @@ start_a_session_in "$consumer"
 must_say_nothing
 end_case
 
-start_case 'Behind by a change to no always-on rule: the hook pulls it and says that none changed'
-echo 'Another line the test adds.' >> "$publisher/README.md"
-publish 'The README changes'
-start_a_session_in "$consumer"
-must_say 'have now been pulled'
-must_say 'No always-on rule changed.'
-the_catalog_of_must_be_at "$consumer" "$(upstream_commit)"
-end_case
-
-start_case "~/.claude behind: its own hook pulls the machine clone and lists what changed"
-publish_a_change_to_an_always_on_rule "the change ~/.claude's hook pulls"
+start_case "~/.claude behind: its own hook pulls the machine clone and says what came in"
+publish_a_change_to_a_skill "the change ~/.claude's hook pulls"
 start_a_session_in "$home_claude"
 must_say 'have now been pulled'
-must_say "/$rule_the_test_changes"
+must_say "A skill of the test changes: the change ~/.claude's hook pulls"
 the_catalog_of_must_be_at "$home_claude" "$(upstream_commit)"
 end_case
 start_a_session_in "$consumer"
 
-publish_a_change_to_an_always_on_rule 'the change that the cases below leave unpulled'
+publish_a_change_to_a_skill 'the change that the cases below leave unpulled'
 level_with_the_upstream_before_that_change=$(commit_checked_out_in "$consumer/.claude-shared")
 
 start_case 'Behind, and the catalog here has uncommitted edits: the hook leaves the pull alone and says why'
@@ -274,7 +254,7 @@ must_say 'it has commits that are not published upstream'
 end_case
 git -C "$consumer/.claude-shared" reset --quiet --hard "$level_with_the_upstream_before_that_change"
 
-start_case "Behind, and the upstream can't be reached: the hook says that the rules may be behind"
+start_case "Behind, and the upstream can't be reached: the hook says that the skills may be behind"
 git -C "$machine_clone" remote set-url origin "$scratch/no-such-upstream.git"
 start_a_session_in "$consumer"
 must_say 'could not be compared with their upstream'
@@ -392,7 +372,7 @@ git -C "$mounting" add .gitignore
 git -C "$mounting" commit --quiet -m 'Removes the submodule'
 start_a_session_in "$mounting"
 must_say 'was a clone of the shared Claude config of its own'
-must_list_every_always_on_rule
+must_say_that_skills_may_be_missing
 must_be_a_worktree_of_the_machine_clone_on_its_branch "$mounting"
 [ ! -e "$mounting/.git/modules/.claude-shared" ] || went_wrong "the submodule's git folder is still there"
 the_catalog_submodules_section_in_the_config_of "$mounting" && went_wrong "the repository's config still has the submodule's section"
@@ -511,30 +491,30 @@ git -C "$consumer" mv ".claude/$the_name_it_had_before" ".claude/$name_of_the_ho
 git -C "$consumer" commit --quiet -m 'The hook under its name' -- .claude
 
 start_case 'A symlink into the catalog that the checkout left as a plain file: the hook tells the agent to stop'
-symlink="$consumer/.claude/the-shared-universal-rules"
-MSYS=winsymlinks:nativestrict ln -s ../.claude-shared/rules/universal "$symlink" 2>/dev/null
+symlink="$consumer/.claude/the-shared-skill"
+MSYS=winsymlinks:nativestrict ln -s ../.claude-shared/skills/refactor-to-code-standards "$symlink" 2>/dev/null
 git -C "$consumer" add --all
-git -C "$consumer" commit --quiet -m 'Adopts the universal rules'
-if git -C "$consumer" ls-tree HEAD -- .claude/the-shared-universal-rules | grep -q '^120000 '; then
+git -C "$consumer" commit --quiet -m 'Adopts a skill'
+if git -C "$consumer" ls-tree HEAD -- .claude/the-shared-skill | grep -q '^120000 '; then
    start_a_session_in "$consumer"
    must_say_nothing
    rm "$symlink"
-   echo '../.claude-shared/rules/universal' > "$symlink"
+   echo '../.claude-shared/skills/refactor-to-code-standards' > "$symlink"
    start_a_session_in "$consumer"
    must_say 'STOP: this checkout is degraded'
-   must_say '.claude/the-shared-universal-rules'
+   must_say '.claude/the-shared-skill'
    must_say 'Turn on Windows Developer Mode'
    end_case
-   git -C "$consumer" checkout --quiet -- .claude/the-shared-universal-rules
+   git -C "$consumer" checkout --quiet -- .claude/the-shared-skill
 else
    echo "  skipped $case_name (no symlink could be made here)"
 fi
 
 start_case 'A new checkout whose link into the catalog git made as a file symlink, the catalog missing: attaching the catalog makes it again, as a folder symlink'
 make_a_consumer "$scratch/linking"
-link_path='.claude/rules/01-universal-shared'
-git -C "$scratch/linking" update-index --add --cacheinfo "120000,$(printf '../../.claude-shared/rules/universal' | git -C "$scratch/linking" hash-object -w --stdin),$link_path"
-git -C "$scratch/linking" commit --quiet -m 'Links the universal rules, with no symlink=dir for them'
+link_path='.claude/skills/shared-refactor-to-code-standards'
+git -C "$scratch/linking" update-index --add --cacheinfo "120000,$(printf '../../.claude-shared/skills/refactor-to-code-standards' | git -C "$scratch/linking" hash-object -w --stdin),$link_path"
+git -C "$scratch/linking" commit --quiet -m 'Links a skill, with no symlink=dir for it'
 git clone --quiet "$scratch/linking" "$scratch/linking-clone"
 link="$scratch/linking-clone/$link_path"
 if is_a_file_symlink_on_windows "$link"; then
@@ -547,7 +527,7 @@ if is_a_file_symlink_on_windows "$link"; then
 
    start_case 'A file symlink to a folder made in a checkout whose catalog is there: the hook tells the agent to stop, naming it and the fix'
    rm "$link"
-   cmd //c mklink "$(cygpath -w "$link")" "$(cygpath -w "$scratch/linking-clone/.claude-shared/rules/universal")" >/dev/null
+   cmd //c mklink "$(cygpath -w "$link")" "$(cygpath -w "$scratch/linking-clone/.claude-shared/skills/refactor-to-code-standards")" >/dev/null
    is_a_file_symlink_on_windows "$link" || went_wrong 'the test could not make a file symlink to a folder'
    start_a_session_in "$scratch/linking-clone"
    must_say 'STOP: this checkout is degraded'
@@ -559,13 +539,13 @@ else
    echo "  skipped $case_name, and the one after it (git makes no file symlinks here)"
 fi
 
-start_case 'A link to a rule the catalog deleted: the hook says to remove it, as a cleanup for the agent, with no STOP'
-link_path='.claude/rules/the-rule-the-test-removes.md'
-commit_a_symlink "$consumer" "$link_path" "../../.claude-shared/$rule_the_test_removes"
+start_case 'A link to a skill the catalog deleted: the hook says to remove it, as a cleanup for the agent, with no STOP'
+link_path='.claude/skills/shared-a-skill-the-test-removes'
+commit_a_symlink "$consumer" "$link_path" "../../.claude-shared/$skill_the_test_removes"
 if [ -L "$consumer/$link_path" ]; then
    start_a_session_in "$consumer"
    must_say "Nothing is degraded, and Magnus needn't be told"
-   must_say "$link_path — the shared Claude config deleted its target, $rule_the_test_removes, in"
+   must_say "$link_path — the shared Claude config deleted its target, $skill_the_test_removes, in"
    must_say "Fix: git rm -- $link_path ; commit that"
    must_not_say 'STOP'
    must_not_say 'Developer Mode'
@@ -574,7 +554,7 @@ else
    echo "  skipped $case_name (no symlink could be made here)"
 fi
 git -C "$consumer" rm --quiet -- "$link_path"
-git -C "$consumer" commit --quiet -m 'Removes the link to the rule the test removes'
+git -C "$consumer" commit --quiet -m 'Removes the link to the skill the test removes'
 
 start_case 'A link to a skill the catalog moved: the hook says where it went, as a cleanup for the agent, with no STOP'
 mkdir "$publisher/skills/a-skill-the-test-moves"
@@ -599,7 +579,7 @@ git -C "$consumer" rm --quiet -- "$link_path"
 git -C "$consumer" commit --quiet -m 'Removes the link to the skill the test moves'
 
 start_case "pull.sh: rebases the checkout's commits and edits onto upstream main, and says what came in"
-publish_a_change_to_an_always_on_rule 'the change pull.sh brings in'
+publish_a_change_to_a_skill 'the change pull.sh brings in'
 git -C "$consumer/.claude-shared" commit --quiet --allow-empty -m 'A commit of the consumer'
 echo 'An edit in progress.' >> "$consumer/.claude-shared/README.md"
 said=$(sh "$consumer/.claude-shared/git-scripts/pull.sh" 2>&1)
@@ -651,7 +631,7 @@ end_case
 git -C "$machine_clone" checkout --quiet -- git-scripts/sessionstart-hook.clean-up-after-deleted-checkouts.sh
 
 start_case 'Sessions starting at once in eight checkouts, the upstream ahead: every hook attaches or pulls, and none fails'
-publish_a_change_to_an_always_on_rule 'the change the sessions starting at once pull'
+publish_a_change_to_a_skill 'the change the sessions starting at once pull'
 at_once="$consumer $scratch/one/Deskmancer $scratch/another/Deskmancer $deleted"
 for number in 1 2 3 4; do
    make_a_consumer "$scratch/at-once-$number"

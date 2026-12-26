@@ -31,4 +31,4 @@ machine's, and the repositories he commits in himself are more than JAStudio.
 - **The open dialog.** A message written while the dialog was open was found empty afterwards. That the file may hold a
   message he started is inferred from that, not tested.
 
-How a commit message is written, for every commit, is a user-level rule: `~/.claude/rules/claude-tooling/commit-messages.md`.
+How a commit message is written, for every commit, was a user-level rule, `claude-tooling/commit-messages`.

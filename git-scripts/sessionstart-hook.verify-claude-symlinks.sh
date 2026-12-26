@@ -24,7 +24,7 @@ case $? in
       ;;
    *)
       printf '%s\n%s\n' \
-        'STOP: this checkout is degraded — .claude/ symlinks into the shared Claude config are broken. Do NOT trust loaded rules or skills; tell Magnus immediately and surface the message below.' \
+        'STOP: this checkout is degraded — .claude/ symlinks into the shared Claude config are broken. Do NOT trust loaded skills; tell Magnus immediately and surface the message below.' \
         "$report"
       ;;
 esac

@@ -1,25 +1,21 @@
 # Shared Claude Code configuration
 
-Shared Claude Code configuration — rules, skills, and the scripts to manage them — checked out at
+Shared skills for Claude Code and Codex, and the scripts to manage them, checked out at
 `.claude-shared/` in every repository that consumes it. Each machine has one clone of the catalog, the **machine
 clone**, at `~/.claude/.claude-shared`, and every other checkout's `.claude-shared/` is a **git worktree** of it, which
 the session-start hook creates and keeps up to date. No consuming repository records a commit of the catalog: every
-checkout works under the latest rules. Each consuming repository symlinks the parts it adopts from `.claude-shared/`
+checkout has the latest skills. Each consuming repository symlinks the parts it adopts from `.claude-shared/`
 into its own `.claude/`; the catalog itself auto-loads nothing.
+
+The airules aren't here: they are in Cloyt's library, which gives each aigent its own.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `rules/universal/` | Always-on rules (no `paths:` frontmatter) — collaboration rules and the code standards, with `.rationale.txt` sidecars |
-| `rules/path-scoped/` | Rules with `paths:` frontmatter — injected only when matching files are touched |
 | `skills/` | Skills, one folder per skill |
-| `rule-testing/` | `replay-a-rule-change.py`, which replays a situation in fresh sessions under several versions of the rules, the replays it runs, and `todo.md`, what is still to build |
 | `git-scripts/` | The scripts that attach the catalog to a checkout and keep it up to date, publish edits to it, verify the symlinks, and run at the start of a session |
 | `git-scripts/copy-into-consuming-repository/` | The one file each consuming repository keeps its own copy of |
-
-How the rules loader works — include order, the sidecar convention, what loads when — is documented in
-[rules/path-scoped/rules-folder.md](rules/path-scoped/rules-folder.md).
 
 ## Adding to a repository
 
@@ -36,8 +32,8 @@ How the rules loader works — include order, the sidecar convention, what loads
 ### New clones and worktrees of a consuming repository
 
 Nothing to do: the first session started in one attaches the catalog, as a worktree of the machine clone on a branch
-of the checkout's own, `checkout/` and the checkout's path. That session loaded its rules before the hook ran, so the
-hook lists every always-on shared rule for the agent to read. A build that checks the symlinks before any session has
+of the checkout's own, `checkout/` and the checkout's path. That session looked for its skills before the hook ran, so the
+hook tells the agent that the shared ones may be missing until the next session. A build that checks the symlinks before any session has
 run, such as Compze's `C-Build`, says to run the hook by hand.
 
 A machine with no machine clone, a new one or a cloud session, gets one from the repository's own hook, which clones
@@ -45,16 +41,7 @@ the catalog from GitHub.
 
 ## Selecting what a project adopts
 
-Symlink the parts you want into the project's `.claude/`. Directory links by default — they carry the
-`.rationale.txt` sidecars along; per-file links only where finer grain is genuinely needed. The link name is
-project-local, so each project slots shared folders into its own numeric ordering scheme. A project that
-adopts the code standards but not, say, the specification style simply doesn't create that link.
-
-**For rules, make shared vs local visible in the names**: put the links behind `…-shared` entries — a
-single `01-universal-shared` directory link for the universal rules, and a `01-shared/` folder of per-file
-links for the adopted path-scoped rules. Rules discovery is recursive and frontmatter-gated, so such
-grouping folders are pure organization. Project-local rules live alongside as regular files and folders, so
-the split is obvious at a glance.
+Symlink the folder of each skill you want into the project's `.claude/skills/`.
 
 **Skills cannot be grouped, and the link folder's name IS the skill's name** (verified empirically):
 discovery is one folder level deep, so a link inside `skills/01-shared/` is not found at session start —
@@ -65,8 +52,6 @@ skill's name, marking it as shared at invocation time too. The catalog keeps can
 names.
 
 ```powershell
-New-Item -ItemType SymbolicLink .claude\rules\01-universal-shared -Target ..\..\.claude-shared\rules\universal
-New-Item -ItemType SymbolicLink .claude\rules\path-scoped\01-shared\csharp-bdd-specifications.md -Target ..\..\..\..\.claude-shared\rules\path-scoped\csharp-bdd-specifications.md
 New-Item -ItemType SymbolicLink .claude\skills\shared-team-review-and-fix-code-standard-issues -Target ..\..\.claude-shared\skills\team-review-and-fix-code-standard-issues
 ```
 
@@ -76,7 +61,6 @@ and Git for Windows makes a link it has no hint for a file symlink, which Window
 covers every shared skill, those adopted later included:
 
 ```gitattributes
-.claude/rules/01-universal-shared symlink=dir
 .claude/skills/shared-* symlink=dir
 ```
 
@@ -118,7 +102,7 @@ Wire one into the consuming repo so a degraded checkout fails loudly:
 - **Build/setup script** — call the `.ps1` (it throws on failure). If `.claude-shared/` may be missing at that
   point, check for that first and say so: the call itself would otherwise fail with a bare "file not found".
 - **`SessionStart` hook** — catches a degraded checkout the moment a session starts, before the agent acts on
-  garbage rules. The hook must work while the checkout has no catalog yet, and nothing stored inside the
+  garbage skills. The hook must work while the checkout has no catalog yet, and nothing stored inside the
   catalog can run then — so each consuming repository keeps its own copy of
   [git-scripts/copy-into-consuming-repository/attach-shared-claude-config.sessionstart-hook.sh](git-scripts/copy-into-consuming-repository/attach-shared-claude-config.sessionstart-hook.sh)
   at `.claude/attach-shared-claude-config.sessionstart-hook.sh`. It clones the machine clone when the machine
@@ -153,8 +137,8 @@ starts. It runs five steps, each of which tells the agent what it needs to know 
    ([git-scripts/sessionstart-hook.attach-the-catalog.sh](git-scripts/sessionstart-hook.attach-the-catalog.sh)): when
    the checkout has no `.claude-shared/`, it makes one, a worktree of the machine clone on the checkout's own branch.
    When an earlier checkout at the same path left that branch, it is reused, with any commits of its own.
-   - **The agent is given every always-on shared rule to read:** Claude Code loads the rules without waiting for the
-     hook, so the session started without them.
+   - **The agent is told that the shared skills may be missing:** Claude Code looks for the skills without waiting for
+     the hook.
    - **A `.claude-shared/` left from when the repository mounted the catalog as a git submodule** is left alone while
      the checkout's branch still mounts it so (see [below](#a-branch-that-still-mounts-the-catalog-as-a-submodule)).
      Once the branch no longer does, it is replaced by a worktree, unless it has work of its own, which is reported.
@@ -162,11 +146,9 @@ starts. It runs five steps, each of which tells the agent what it needs to know 
    ([git-scripts/sessionstart-hook.pull-when-behind.sh](git-scripts/sessionstart-hook.pull-when-behind.sh)): it
    fetches the upstream and, when behind, fast-forwards the checkout, and the machine clone along with it. Nothing is
    committed in the consuming repository.
-   - **The agent is told which always-on rules changed, to read them:** the session may have them as they were
-     before the pull.
    - **The pull is left alone, and reported as due,** when the checkout has work of its own in progress: uncommitted
      edits, or commits not published upstream.
-   - **When the upstream can't be reached,** as when offline, the agent is told that the rules may be behind.
+   - **When the upstream can't be reached,** as when offline, the agent is told that the skills may be behind.
 3. **It clears away what deleted checkouts left in the machine clone**
    ([git-scripts/sessionstart-hook.clean-up-after-deleted-checkouts.sh](git-scripts/sessionstart-hook.clean-up-after-deleted-checkouts.sh)):
    their worktrees' registrations, and their branches when upstream `main` has every commit on them.
@@ -232,8 +214,8 @@ the commit checked out in it, and so commits it moved, not removed.
   bash's fixed stack and crashed (segfault, exit 139) once enough of the catalog's history had been merged in, first
   in Compze and then in Deskmancer.
 - **A git submodule** came next. It records the commit of the catalog that each commit of the consuming repository
-  works with: right for a dependency the code has to match, and wrong for the rules agents work under now.
-  - An old commit, another branch or a new worktree came with old rules: on 2026-11-19, the worktrees on other
+  works with: right for a dependency the code has to match, and wrong for the skills that aigents work with now.
+  - An old commit, another branch or a new worktree came with an old catalog: on 2026-11-19, the worktrees on other
     branches ran 29 commits behind.
   - Every pull of the catalog was a commit in every consuming repository: 15 to 31 a repository in the first 19 days
     of November 2026.
@@ -242,5 +224,4 @@ the commit checked out in it, and so commits it moved, not removed.
 - **One clone per machine, and a worktree of it in each checkout:** every checkout comes up to the latest at each
   session start, nothing is recorded in the consuming repositories, and a commit made in any checkout is in the
   machine clone. A worktree rather than a link to the one clone, because each checkout's edits in progress then stay
-  in its own working tree, and because Claude Code treats a rules symlink that points outside the project as an
-  external import, which each project has to approve.
+  in its own working tree.

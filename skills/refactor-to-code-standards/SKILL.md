@@ -9,7 +9,7 @@ description: >-
 # How to do the refactoring
 
 * Read each of the files in [the examples folder](examples) in full
-* Consider carefully how they relate to the instructions in our [Code Standards](../../../.claude/rules/01-universal-shared/code-standards)
+* Consider carefully how they relate to our code standards: the airules in the folder `Shared/universal/code-standards`, which you have as instructions
 
 * Apply the insights you reach to the code you just wrote, or to the code you were instructed to refactor
 * Keep iterating until the code is as cleanly split into well defined responsibilities as the code in the diffs
