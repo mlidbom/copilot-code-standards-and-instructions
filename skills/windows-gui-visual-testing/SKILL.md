@@ -49,7 +49,7 @@ app-specific capture details. **Read that doc first** — it tells you how THIS 
 re-deriving (or worse, re-adding) the plumbing.
 
 If the fproj has no binding doc, the harness isn't wired yet. Wire it: copy
-[reference/AgentHarness.cs](reference/AgentHarness.cs) into the app (adapt the namespace), gate it behind a
+`~/.claude/tools/windows-gui-visual-testing/AgentHarness.cs` into the app (adapt the namespace), gate it behind a
 dedicated startup flag (e.g. `--harness`) so the normal launch is unaffected, then write
 `dev_docs/agent-harness.md` recording the binding. The three responsibilities the harness owns:
 
@@ -67,10 +67,11 @@ dedicated startup flag (e.g. `--harness`) so the normal launch is unaffected, th
 ## Capturing (each iteration)
 
 The app is driven by two files next to the exe: it watches for `capture.trigger`, and writes `capture.png`.
+The scripts are in `~/.claude/tools/windows-gui-visual-testing`; run them with `pwsh`.
 
-- Easiest: `scripts/capture.ps1 -Dir <exeDir>` — removes the old png, drops the trigger, waits for the new
+- Easiest: `capture.ps1 -Dir <exeDir>` — removes the old png, drops the trigger, waits for the new
   png, prints its path. Then `Read` that path.
-- Turnkey full loop: `scripts/build-run-capture.ps1 -Csproj <proj> -Exe <exe>` — stops the old instance,
+- Turnkey full loop: `build-run-capture.ps1 -Csproj <proj> -Exe <exe>` — stops the old instance,
   builds, relaunches detached with the harness flag (default `--harness`; override via `-AppArgs`, which
   also takes any extra app flags), captures, and tails the log.
 
@@ -93,7 +94,7 @@ A still frame can't tell you whether something is *updating*. Capture two frames
 diff them:
 
 ```
-scripts/frame_diff.ps1 -A frame1.png -B frame2.png
+pwsh ~/.claude/tools/windows-gui-visual-testing/frame_diff.ps1 -A frame1.png -B frame2.png
 ```
 
 It prints the count of changed pixels and their **bounding box**, and can crop that region. A localized
@@ -115,11 +116,13 @@ the whole window looks similar.
 
 ## Files
 
-- `reference/AgentHarness.cs` — reference implementation of the harness: file log, single-instance guard,
+All of them are in `~/.claude/tools/windows-gui-visual-testing`.
+
+- `AgentHarness.cs` — reference implementation of the harness: file log, single-instance guard,
   topmost-and-foreground pinning, and the trigger-driven self-capture (BitBlt → PNG). Copy it into the app you are
   instrumenting and adapt its UI-framework types; the copy living inside each fproj is the one its app
   actually runs (the fproj's `dev_docs/agent-harness.md` says where).
-- `scripts/capture.ps1` — drive one capture against an already-running app.
-- `scripts/build-run-capture.ps1` — stop + build + relaunch detached + capture + tail log, in one call.
-- `scripts/frame_diff.ps1` — diff two frames (changed-pixel count, bounding box, optional crop) for
+- `capture.ps1` — drive one capture against an already-running app.
+- `build-run-capture.ps1` — stop + build + relaunch detached + capture + tail log, in one call.
+- `frame_diff.ps1` — diff two frames (changed-pixel count, bounding box, optional crop) for
   liveness/animation checks.
